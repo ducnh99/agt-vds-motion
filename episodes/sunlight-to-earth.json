@@ -1,0 +1,1004 @@
+{
+  "id": "sunlight-to-earth",
+  "title": "Ánh Sáng Từ Mặt Trời Mất Bao Lâu Để Đến Trái Đất?",
+  "description": "Video giáo dục 2D giải thích hành trình của ánh sáng từ Mặt Trời tới Trái Đất qua khoảng cách 149,6 triệu km với tốc độ gần 300.000 km/s.",
+  "category": "space",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 1111,
+  "research": {
+    "summary": "Ánh sáng di chuyển trong chân không với vận tốc chính xác 299.792,458 km/s. Với khoảng cách trung bình từ Mặt Trời tới Trái Đất là 149.597.870,7 km (1 AU), tia sáng mất trung bình khoảng 499 giây — tức khoảng 8 phút 19–20 giây để đến Trái Đất.",
+    "keyFacts": [
+      {
+        "claim": "Khoảng cách trung bình từ Mặt Trời đến Trái Đất (1 đơn vị thiên văn - AU) là 149.597.870,7 km (~149,6 triệu km).",
+        "classification": "verified_fact",
+        "unit": "triệu km",
+        "value": 149.6,
+        "referenceIds": [
+          "nasa-sun-facts",
+          "iau-au-2012"
+        ]
+      },
+      {
+        "claim": "Vận tốc ánh sáng trong chân không là 299.792,458 km/s (~300.000 km/s).",
+        "classification": "verified_fact",
+        "unit": "km/s",
+        "value": 299792.458,
+        "referenceIds": [
+          "nist-speed-of-light"
+        ]
+      },
+      {
+        "claim": "Thời gian trung bình ánh sáng đi từ Mặt Trời đến Trái Đất là ~499 giây (8 phút 19 giây, thường làm tròn 8 phút 20 giây; dao động 8 phút 10 giây đến 8 phút 27 giây do quỹ đạo elip).",
+        "classification": "verified_fact",
+        "value": "8 phút 20 giây",
+        "referenceIds": [
+          "nasa-sun-facts"
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "misconceptions": [
+      "Nhiều người nghĩ ánh sáng từ Mặt Trời đến Trái Đất gần như tức thời, nhưng thực tế chúng ta luôn quan sát hình ảnh Mặt Trời từ hơn 8 phút trước."
+    ],
+    "scaleDisclaimer": "Minh họa kích thước Mặt Trời, Trái Đất và khoảng cách không theo tỷ lệ thực tế"
+  },
+  "references": [
+    {
+      "id": "nasa-sun-facts",
+      "title": "Sun: Facts",
+      "source": "NASA Science",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "iau-au-2012",
+      "title": "Resolution B2 on the re-definition of the astronomical unit of length",
+      "source": "International Astronomical Union (IAU)",
+      "url": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nist-speed-of-light",
+      "title": "CODATA Value: speed of light in vacuum",
+      "source": "NIST",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức.",
+    "segments": [
+      {
+        "id": "seg-hook",
+        "title": "Mở đầu",
+        "narration": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức.",
+        "estimatedDurationSec": 6,
+        "keywords": [
+          "tia nắng",
+          "ánh sáng"
+        ],
+        "visualCue": "Mặt Trời tỏa nắng vector 2D cùng tiêu đề câu hỏi lớn."
+      },
+      {
+        "id": "seg-journey",
+        "title": "Hành trình vượt không gian",
+        "narration": "Mặt Trời cách Trái Đất trung bình 149,6 triệu km. Dù ánh sáng bay nhanh gần 300.000 km/s trong chân không, nó vẫn cần thời gian để vượt qua khoảng không bao la này.",
+        "estimatedDurationSec": 11,
+        "keywords": [
+          "149,6 triệu",
+          "300.000",
+          "Mặt Trời",
+          "Trái Đất"
+        ],
+        "visualCue": "Animation tia sáng photon bay từ Mặt Trời sang Trái Đất kèm bộ đếm khoảng cách và chú thích tỷ lệ."
+      },
+      {
+        "id": "seg-answer",
+        "title": "Đáp án 8 phút 20 giây",
+        "narration": "Kết quả là ánh sáng mất khoảng 8 phút 20 giây để chạm tới Trái Đất. Nói cách khác, chúng ta luôn nhìn thấy Mặt Trời của quá khứ hơn 8 phút trước.",
+        "estimatedDurationSec": 9,
+        "keywords": [
+          "8 phút 20 giây",
+          "quá khứ",
+          "Trái Đất"
+        ],
+        "visualCue": "Hiển thị nổi bật con số 8 phút 20 giây cùng công thức chia khoảng cách cho vận tốc."
+      },
+      {
+        "id": "seg-outro",
+        "title": "Kết thúc",
+        "narration": "Một con số nhỏ bé nhưng nhắc ta nhớ vũ trụ rộng lớn đến nhường nào.",
+        "estimatedDurationSec": 4,
+        "keywords": [
+          "vũ trụ"
+        ],
+        "visualCue": "Outro kèm nguồn tham khảo NASA Science, IAU và NIST."
+      }
+    ],
+    "fullNarration": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức. Mặt Trời cách Trái Đất trung bình 149,6 triệu km. Dù ánh sáng bay nhanh gần 300.000 km/s trong chân không, nó vẫn cần thời gian để vượt qua khoảng không bao la này. Kết quả là ánh sáng mất khoảng 8 phút 20 giây để chạm tới Trái Đất. Nói cách khác, chúng ta luôn nhìn thấy Mặt Trời của quá khứ hơn 8 phút trước. Một con số nhỏ bé nhưng nhắc ta nhớ vũ trụ rộng lớn đến nhường nào.",
+    "wordCount": 103
+  },
+  "storyboard": [
+    {
+      "sceneId": "scene-hook",
+      "beatSummary": "Đặt câu hỏi mở đầu về ánh sáng Mặt Trời",
+      "layoutNotes": "Mặt Trời phát sáng phía trên, tiêu đề chính ở trung tâm, phụ đề ở safe area dưới",
+      "motionNotes": "Tia sáng Mặt Trời quay nhẹ theo frame, camera zoom-in chậm"
+    },
+    {
+      "sceneId": "scene-journey",
+      "beatSummary": "Minh họa tia sáng di chuyển từ Mặt Trời tới Trái Đất",
+      "layoutNotes": "Mặt Trời bên trái, Trái Đất bên phải, đường truyền ánh sáng ở giữa, 2 thẻ số liệu phía trên, chú thích tỷ lệ góc dưới phải",
+      "motionNotes": "Chùm photon di chuyển đều từ Mặt Trời đến Trái Đất theo tiến độ thực của cảnh"
+    },
+    {
+      "sceneId": "scene-answer",
+      "beatSummary": "Công bố đáp án 8 phút 20 giây và ý nghĩa vật lý",
+      "layoutNotes": "Con số 8 phút 20 giây ở trung tâm trên, thẻ công thức tính toán và dải thời gian ở dưới",
+      "motionNotes": "Spring pop-in cho kết quả và progress bar từ 00:00 đến 08:20"
+    },
+    {
+      "sceneId": "scene-outro",
+      "beatSummary": "Đúc kết và ghi nguồn khoa học",
+      "layoutNotes": "Outro căn giữa kèm trích dẫn NASA Science, IAU, NIST",
+      "motionNotes": "Fade-in mượt và camera pull-back nhẹ"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-hook",
+      "name": "Mở Đầu - Câu Hỏi",
+      "startFrame": 0,
+      "durationInFrames": 207,
+      "narration": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức.",
+      "visualDescription": "Mặt Trời vector 2D tỏa sáng trên nền vũ trụ cùng tiêu đề tiếng Việt nổi bật.",
+      "components": [
+        "AnimatedTitle",
+        "CameraZoom",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.06,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 14
+      },
+      "assets": []
+    },
+    {
+      "id": "scene-journey",
+      "name": "Hành Trình Tia Sáng",
+      "startFrame": 207,
+      "durationInFrames": 408,
+      "narration": "Mặt Trời cách Trái Đất trung bình 149,6 triệu km. Dù ánh sáng bay nhanh gần 300.000 km/s trong chân không, nó vẫn cần thời gian để vượt qua khoảng không bao la này.",
+      "visualDescription": "Sơ đồ SVG Mặt Trời bên trái và Trái Đất bên phải với animation chùm tia sáng di chuyển xuyên không gian, kèm chú thích tỷ lệ.",
+      "components": [
+        "AnimatedNumber",
+        "CameraZoom",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 0.98,
+        "toScale": 1.04,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "slide-left",
+        "durationInFrames": 14
+      },
+      "assets": []
+    },
+    {
+      "id": "scene-answer",
+      "name": "Đáp Án 8 Phút 20 Giây",
+      "startFrame": 615,
+      "durationInFrames": 323,
+      "narration": "Kết quả là ánh sáng mất khoảng 8 phút 20 giây để chạm tới Trái Đất. Nói cách khác, chúng ta luôn nhìn thấy Mặt Trời của quá khứ hơn 8 phút trước.",
+      "visualDescription": "Hiển thị kết quả 8 phút 20 giây (~499 giây), phép tính 149,6 triệu km chia 299.792 km/s và mốc thời gian từ 00:00 đến 08:20.",
+      "components": [
+        "AnimatedTitle",
+        "AnimatedText",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "snappy",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "static",
+        "fromScale": 1,
+        "toScale": 1,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "zoom",
+        "durationInFrames": 14
+      },
+      "assets": []
+    },
+    {
+      "id": "scene-outro",
+      "name": "Kết Thúc & Nguồn Tham Khảo",
+      "startFrame": 938,
+      "durationInFrames": 173,
+      "narration": "Một con số nhỏ bé nhưng nhắc ta nhớ vũ trụ rộng lớn đến nhường nào.",
+      "visualDescription": "Outro hiện đại với thông điệp đúc kết và nguồn dữ liệu NASA Science, IAU, NIST.",
+      "components": [
+        "Outro",
+        "CameraZoom",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-out",
+        "fromScale": 1.04,
+        "toScale": 1,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": []
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 0.95,
+    "provider": "edge-tts",
+    "segments": [
+      {
+        "sceneId": "scene-hook",
+        "text": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức.",
+        "normalizedText": "Mỗi sáng khi bạn cảm nhận tia nắng ấm áp, ánh sáng đó thực ra không hề đến ngay lập tức.",
+        "startFrame": 10,
+        "durationInFrames": 183
+      },
+      {
+        "sceneId": "scene-journey",
+        "text": "Mặt Trời cách Trái Đất trung bình 149,6 triệu km. Dù ánh sáng bay nhanh gần 300.000 km/s trong chân không, nó vẫn cần thời gian để vượt qua khoảng không bao la này.",
+        "normalizedText": "Mặt Trời cách Trái Đất trung bình 149,6 triệu ki-lô-mét. Dù ánh sáng bay nhanh gần 300.000 ki-lô-mét trên giây trong chân không, nó vẫn cần thời gian để vượt qua khoảng không bao la này.",
+        "startFrame": 217,
+        "durationInFrames": 384
+      },
+      {
+        "sceneId": "scene-answer",
+        "text": "Kết quả là ánh sáng mất khoảng 8 phút 20 giây để chạm tới Trái Đất. Nói cách khác, chúng ta luôn nhìn thấy Mặt Trời của quá khứ hơn 8 phút trước.",
+        "normalizedText": "Kết quả là ánh sáng mất khoảng 8 phút 20 giây để chạm tới Trái Đất. Nói cách khác, chúng ta luôn nhìn thấy Mặt Trời của quá khứ hơn 8 phút trước.",
+        "startFrame": 625,
+        "durationInFrames": 299
+      },
+      {
+        "sceneId": "scene-outro",
+        "text": "Một con số nhỏ bé nhưng nhắc ta nhớ vũ trụ rộng lớn đến nhường nào.",
+        "normalizedText": "Một con số nhỏ bé nhưng nhắc ta nhớ vũ trụ rộng lớn đến nhường nào.",
+        "startFrame": 948,
+        "durationInFrames": 149
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "vo-scene-hook",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth/scene-hook.mp3",
+      "startFrame": 10,
+      "durationInFrames": 183,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Microsoft Edge TTS (Experimental Online Service)"
+    },
+    {
+      "id": "vo-scene-journey",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth/scene-journey.mp3",
+      "startFrame": 217,
+      "durationInFrames": 384,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Microsoft Edge TTS (Experimental Online Service)"
+    },
+    {
+      "id": "vo-scene-answer",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth/scene-answer.mp3",
+      "startFrame": 625,
+      "durationInFrames": 299,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Microsoft Edge TTS (Experimental Online Service)"
+    },
+    {
+      "id": "vo-scene-outro",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth/scene-outro.mp3",
+      "startFrame": 948,
+      "durationInFrames": 149,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Microsoft Edge TTS (Experimental Online Service)"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "scene-hook-sub-1",
+      "startFrame": 12,
+      "endFrame": 147,
+      "text": "Mỗi sáng khi bạn cảm nhận tia nắng ấm\náp ánh sáng đó thực ra không hề đến",
+      "highlights": [
+        "tia nắng",
+        "ánh sáng"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "Mỗi",
+          "startFrame": 12,
+          "endFrame": 23
+        },
+        {
+          "word": "sáng",
+          "startFrame": 23,
+          "endFrame": 33
+        },
+        {
+          "word": "khi",
+          "startFrame": 33,
+          "endFrame": 38
+        },
+        {
+          "word": "bạn",
+          "startFrame": 38,
+          "endFrame": 44
+        },
+        {
+          "word": "cảm",
+          "startFrame": 44,
+          "endFrame": 51
+        },
+        {
+          "word": "nhận",
+          "startFrame": 51,
+          "endFrame": 59
+        },
+        {
+          "word": "tia",
+          "startFrame": 59,
+          "endFrame": 66
+        },
+        {
+          "word": "nắng",
+          "startFrame": 66,
+          "endFrame": 75
+        },
+        {
+          "word": "ấm",
+          "startFrame": 75,
+          "endFrame": 81
+        },
+        {
+          "word": "áp",
+          "startFrame": 81,
+          "endFrame": 87
+        },
+        {
+          "word": "ánh",
+          "startFrame": 96,
+          "endFrame": 101
+        },
+        {
+          "word": "sáng",
+          "startFrame": 101,
+          "endFrame": 109
+        },
+        {
+          "word": "đó",
+          "startFrame": 109,
+          "endFrame": 115
+        },
+        {
+          "word": "thực",
+          "startFrame": 115,
+          "endFrame": 122
+        },
+        {
+          "word": "ra",
+          "startFrame": 122,
+          "endFrame": 127
+        },
+        {
+          "word": "không",
+          "startFrame": 127,
+          "endFrame": 134
+        },
+        {
+          "word": "hề",
+          "startFrame": 134,
+          "endFrame": 140
+        },
+        {
+          "word": "đến",
+          "startFrame": 140,
+          "endFrame": 147
+        }
+      ]
+    },
+    {
+      "id": "scene-hook-sub-2",
+      "startFrame": 147,
+      "endFrame": 166,
+      "text": "ngay lập tức",
+      "highlights": [],
+      "precision": "word",
+      "words": [
+        {
+          "word": "ngay",
+          "startFrame": 147,
+          "endFrame": 153
+        },
+        {
+          "word": "lập",
+          "startFrame": 153,
+          "endFrame": 159
+        },
+        {
+          "word": "tức",
+          "startFrame": 159,
+          "endFrame": 166
+        }
+      ]
+    },
+    {
+      "id": "scene-journey-sub-1",
+      "startFrame": 219,
+      "endFrame": 400,
+      "text": "Mặt Trời cách Trái Đất trung bình\n149,6 triệu ki-lô-mét Dù ánh sáng bay",
+      "highlights": [
+        "ánh sáng",
+        "149,6 triệu",
+        "Mặt Trời",
+        "Trái Đất"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "Mặt",
+          "startFrame": 219,
+          "endFrame": 230
+        },
+        {
+          "word": "Trời",
+          "startFrame": 230,
+          "endFrame": 238
+        },
+        {
+          "word": "cách",
+          "startFrame": 238,
+          "endFrame": 244
+        },
+        {
+          "word": "Trái",
+          "startFrame": 244,
+          "endFrame": 251
+        },
+        {
+          "word": "Đất",
+          "startFrame": 251,
+          "endFrame": 257
+        },
+        {
+          "word": "trung",
+          "startFrame": 257,
+          "endFrame": 266
+        },
+        {
+          "word": "bình",
+          "startFrame": 266,
+          "endFrame": 272
+        },
+        {
+          "word": "149,6",
+          "startFrame": 272,
+          "endFrame": 319
+        },
+        {
+          "word": "triệu",
+          "startFrame": 319,
+          "endFrame": 326
+        },
+        {
+          "word": "ki-lô-mét",
+          "startFrame": 326,
+          "endFrame": 344
+        },
+        {
+          "word": "Dù",
+          "startFrame": 370,
+          "endFrame": 380
+        },
+        {
+          "word": "ánh",
+          "startFrame": 380,
+          "endFrame": 385
+        },
+        {
+          "word": "sáng",
+          "startFrame": 385,
+          "endFrame": 394
+        },
+        {
+          "word": "bay",
+          "startFrame": 394,
+          "endFrame": 400
+        }
+      ]
+    },
+    {
+      "id": "scene-journey-sub-2",
+      "startFrame": 400,
+      "endFrame": 523,
+      "text": "nhanh gần 300.000 ki-lô-mét trên giây\ntrong chân không nó vẫn cần thời gian",
+      "highlights": [
+        "300.000"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "nhanh",
+          "startFrame": 400,
+          "endFrame": 408
+        },
+        {
+          "word": "gần",
+          "startFrame": 408,
+          "endFrame": 415
+        },
+        {
+          "word": "300.000",
+          "startFrame": 415,
+          "endFrame": 434
+        },
+        {
+          "word": "ki-lô-mét",
+          "startFrame": 434,
+          "endFrame": 451
+        },
+        {
+          "word": "trên",
+          "startFrame": 451,
+          "endFrame": 457
+        },
+        {
+          "word": "giây",
+          "startFrame": 457,
+          "endFrame": 463
+        },
+        {
+          "word": "trong",
+          "startFrame": 463,
+          "endFrame": 470
+        },
+        {
+          "word": "chân",
+          "startFrame": 470,
+          "endFrame": 475
+        },
+        {
+          "word": "không",
+          "startFrame": 475,
+          "endFrame": 484
+        },
+        {
+          "word": "nó",
+          "startFrame": 490,
+          "endFrame": 497
+        },
+        {
+          "word": "vẫn",
+          "startFrame": 497,
+          "endFrame": 504
+        },
+        {
+          "word": "cần",
+          "startFrame": 504,
+          "endFrame": 510
+        },
+        {
+          "word": "thời",
+          "startFrame": 510,
+          "endFrame": 514
+        },
+        {
+          "word": "gian",
+          "startFrame": 514,
+          "endFrame": 523
+        }
+      ]
+    },
+    {
+      "id": "scene-journey-sub-3",
+      "startFrame": 523,
+      "endFrame": 573,
+      "text": "để vượt qua khoảng không bao la này",
+      "highlights": [],
+      "precision": "word",
+      "words": [
+        {
+          "word": "để",
+          "startFrame": 523,
+          "endFrame": 527
+        },
+        {
+          "word": "vượt",
+          "startFrame": 527,
+          "endFrame": 533
+        },
+        {
+          "word": "qua",
+          "startFrame": 533,
+          "endFrame": 537
+        },
+        {
+          "word": "khoảng",
+          "startFrame": 537,
+          "endFrame": 547
+        },
+        {
+          "word": "không",
+          "startFrame": 547,
+          "endFrame": 554
+        },
+        {
+          "word": "bao",
+          "startFrame": 554,
+          "endFrame": 560
+        },
+        {
+          "word": "la",
+          "startFrame": 560,
+          "endFrame": 565
+        },
+        {
+          "word": "này",
+          "startFrame": 565,
+          "endFrame": 573
+        }
+      ]
+    },
+    {
+      "id": "scene-answer-sub-1",
+      "startFrame": 627,
+      "endFrame": 785,
+      "text": "Kết quả là ánh sáng mất khoảng 8 phút\n20 giây để chạm tới Trái Đất Nói cách",
+      "highlights": [
+        "ánh sáng",
+        "Trái Đất",
+        "8 phút 20 giây"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "Kết",
+          "startFrame": 627,
+          "endFrame": 635
+        },
+        {
+          "word": "quả",
+          "startFrame": 635,
+          "endFrame": 643
+        },
+        {
+          "word": "là",
+          "startFrame": 643,
+          "endFrame": 649
+        },
+        {
+          "word": "ánh",
+          "startFrame": 649,
+          "endFrame": 655
+        },
+        {
+          "word": "sáng",
+          "startFrame": 655,
+          "endFrame": 664
+        },
+        {
+          "word": "mất",
+          "startFrame": 664,
+          "endFrame": 668
+        },
+        {
+          "word": "khoảng",
+          "startFrame": 668,
+          "endFrame": 677
+        },
+        {
+          "word": "8",
+          "startFrame": 677,
+          "endFrame": 685
+        },
+        {
+          "word": "phút",
+          "startFrame": 685,
+          "endFrame": 691
+        },
+        {
+          "word": "20",
+          "startFrame": 691,
+          "endFrame": 700
+        },
+        {
+          "word": "giây",
+          "startFrame": 700,
+          "endFrame": 709
+        },
+        {
+          "word": "để",
+          "startFrame": 709,
+          "endFrame": 713
+        },
+        {
+          "word": "chạm",
+          "startFrame": 713,
+          "endFrame": 722
+        },
+        {
+          "word": "tới",
+          "startFrame": 722,
+          "endFrame": 728
+        },
+        {
+          "word": "Trái",
+          "startFrame": 728,
+          "endFrame": 736
+        },
+        {
+          "word": "Đất",
+          "startFrame": 736,
+          "endFrame": 742
+        },
+        {
+          "word": "Nói",
+          "startFrame": 769,
+          "endFrame": 780
+        },
+        {
+          "word": "cách",
+          "startFrame": 780,
+          "endFrame": 785
+        }
+      ]
+    },
+    {
+      "id": "scene-answer-sub-2",
+      "startFrame": 785,
+      "endFrame": 897,
+      "text": "khác chúng ta luôn nhìn thấy Mặt\nTrời của quá khứ hơn 8 phút trước",
+      "highlights": [
+        "Mặt Trời",
+        "quá khứ"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "khác",
+          "startFrame": 785,
+          "endFrame": 794
+        },
+        {
+          "word": "chúng",
+          "startFrame": 800,
+          "endFrame": 807
+        },
+        {
+          "word": "ta",
+          "startFrame": 807,
+          "endFrame": 814
+        },
+        {
+          "word": "luôn",
+          "startFrame": 814,
+          "endFrame": 819
+        },
+        {
+          "word": "nhìn",
+          "startFrame": 819,
+          "endFrame": 826
+        },
+        {
+          "word": "thấy",
+          "startFrame": 826,
+          "endFrame": 831
+        },
+        {
+          "word": "Mặt",
+          "startFrame": 831,
+          "endFrame": 838
+        },
+        {
+          "word": "Trời",
+          "startFrame": 838,
+          "endFrame": 846
+        },
+        {
+          "word": "của",
+          "startFrame": 846,
+          "endFrame": 850
+        },
+        {
+          "word": "quá",
+          "startFrame": 850,
+          "endFrame": 858
+        },
+        {
+          "word": "khứ",
+          "startFrame": 858,
+          "endFrame": 865
+        },
+        {
+          "word": "hơn",
+          "startFrame": 865,
+          "endFrame": 873
+        },
+        {
+          "word": "8",
+          "startFrame": 873,
+          "endFrame": 882
+        },
+        {
+          "word": "phút",
+          "startFrame": 882,
+          "endFrame": 888
+        },
+        {
+          "word": "trước",
+          "startFrame": 888,
+          "endFrame": 897
+        }
+      ]
+    },
+    {
+      "id": "scene-outro-sub-1",
+      "startFrame": 950,
+      "endFrame": 1070,
+      "text": "Một con số nhỏ bé nhưng nhắc ta\nnhớ vũ trụ rộng lớn đến nhường nào",
+      "highlights": [
+        "vũ trụ"
+      ],
+      "precision": "word",
+      "words": [
+        {
+          "word": "Một",
+          "startFrame": 950,
+          "endFrame": 961
+        },
+        {
+          "word": "con",
+          "startFrame": 961,
+          "endFrame": 966
+        },
+        {
+          "word": "số",
+          "startFrame": 966,
+          "endFrame": 972
+        },
+        {
+          "word": "nhỏ",
+          "startFrame": 972,
+          "endFrame": 979
+        },
+        {
+          "word": "bé",
+          "startFrame": 979,
+          "endFrame": 988
+        },
+        {
+          "word": "nhưng",
+          "startFrame": 988,
+          "endFrame": 995
+        },
+        {
+          "word": "nhắc",
+          "startFrame": 995,
+          "endFrame": 1002
+        },
+        {
+          "word": "ta",
+          "startFrame": 1002,
+          "endFrame": 1008
+        },
+        {
+          "word": "nhớ",
+          "startFrame": 1008,
+          "endFrame": 1017
+        },
+        {
+          "word": "vũ",
+          "startFrame": 1017,
+          "endFrame": 1024
+        },
+        {
+          "word": "trụ",
+          "startFrame": 1024,
+          "endFrame": 1030
+        },
+        {
+          "word": "rộng",
+          "startFrame": 1030,
+          "endFrame": 1039
+        },
+        {
+          "word": "lớn",
+          "startFrame": 1039,
+          "endFrame": 1048
+        },
+        {
+          "word": "đến",
+          "startFrame": 1048,
+          "endFrame": 1054
+        },
+        {
+          "word": "nhường",
+          "startFrame": 1054,
+          "endFrame": 1060
+        },
+        {
+          "word": "nào",
+          "startFrame": 1060,
+          "endFrame": 1070
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "renderConfig": {
+    "compositionId": "SunlightToEarth",
+    "outputFile": "output/sunlight-to-earth.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "space",
+    "enableSubtitles": true,
+    "enableAudio": true
+  }
+}

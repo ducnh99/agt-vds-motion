@@ -1,0 +1,257 @@
+{
+  "id": "solar-system-demo",
+  "title": "Hệ Mặt Trời: Hành Trình Qua 8 Hành Tinh",
+  "description": "Video demo hoạt hình 2D giới thiệu tổng quan Hệ Mặt Trời, chuyển động quỹ đạo của 8 hành tinh và so sánh kích thước, khoảng cách tiêu biểu.",
+  "category": "space",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 360,
+  "research": {
+    "summary": "Hệ Mặt Trời hình thành khoảng 4,6 tỷ năm trước từ sự suy sụp hấp dẫn của một đám mây phân tử khổng lồ, gồm Mặt Trời ở trung tâm và 8 hành tinh chuyển động trên quỹ đạo ngược chiều kim đồng hồ khi nhìn từ cực Bắc hoàng đạo.",
+    "keyFacts": [
+      {
+        "claim": "Hệ Mặt Trời có 8 hành tinh chính thức theo định nghĩa của IAU (2006).",
+        "classification": "verified_fact",
+        "value": 8,
+        "unit": "hành tinh",
+        "referenceIds": ["nasa-solar-system"]
+      },
+      {
+        "claim": "Tuổi ước tính của Hệ Mặt Trời là khoảng 4,6 tỷ năm.",
+        "classification": "verified_fact",
+        "value": 4.6,
+        "unit": "tỷ năm",
+        "referenceIds": ["nasa-solar-system"]
+      },
+      {
+        "claim": "Khoảng cách trung bình từ Trái Đất đến Mặt Trời khoảng 149,6 triệu km (1 đơn vị thiên văn - AU).",
+        "classification": "verified_fact",
+        "value": 149.6,
+        "unit": "triệu km",
+        "referenceIds": ["nasa-earth-facts"]
+      },
+      {
+        "claim": "Đường kính xích đạo trung bình: Trái Đất ~12.742 km, Sao Thổ ~116.460 km, Sao Mộc ~139.820 km.",
+        "classification": "verified_fact",
+        "referenceIds": ["nasa-solar-system"]
+      }
+    ],
+    "hypotheses": [
+      "Giả thuyết về Hành tinh thứ Chín (Planet Nine) ở rìa ngoài Hệ Mặt Trời vẫn đang được các nhà thiên văn nghiên cứu."
+    ],
+    "misconceptions": [
+      "Trong thực tế, khoảng cách giữa các hành tinh lớn hơn rất nhiều so với kích thước của chúng so với các sơ đồ minh họa thông thường."
+    ],
+    "scaleDisclaimer": "Minh họa quỹ đạo và kích thước không theo tỷ lệ thực tế"
+  },
+  "references": [
+    {
+      "id": "nasa-solar-system",
+      "title": "Our Solar System: Facts",
+      "source": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/facts/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nasa-earth-facts",
+      "title": "Earth: Facts",
+      "source": "NASA Science",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Quanh Mặt Trời là 8 thế giới hoàn toàn khác biệt đang chuyển động không ngừng.",
+    "segments": [
+      {
+        "id": "seg-intro",
+        "title": "Mở đầu",
+        "narration": "Chào mừng bạn đến với Hệ Mặt Trời — ngôi nhà vũ trụ hơn 4,6 tỷ năm tuổi.",
+        "estimatedDurationSec": 3,
+        "keywords": ["Hệ Mặt Trời", "4,6 tỷ năm"],
+        "visualCue": "Tiêu đề nổi bật trên nền vũ trụ sao lấp lánh với biểu tượng hành tinh."
+      },
+      {
+        "id": "seg-orbits",
+        "title": "8 Hành Tinh Chuyển Động",
+        "narration": "8 hành tinh quay quanh Mặt Trời theo quỹ đạo ngược chiều kim đồng hồ.",
+        "estimatedDurationSec": 4.5,
+        "keywords": ["8 hành tinh", "Mặt Trời"],
+        "visualCue": "Mô phỏng 2D Hệ Mặt Trời với camera zoom mượt và nhãn tiếng Việt."
+      },
+      {
+        "id": "seg-scale",
+        "title": "Kích Thước Và Khoảng Cách",
+        "narration": "Sao Mộc lớn gấp khoảng 11 lần Trái Đất, còn Trái Đất cách Mặt Trời 149,6 triệu km.",
+        "estimatedDurationSec": 2.7,
+        "keywords": ["Sao Mộc", "149,6 triệu km"],
+        "visualCue": "So sánh kích thước hành tinh và thanh khoảng cách 1 AU."
+      },
+      {
+        "id": "seg-outro",
+        "title": "Kết thúc",
+        "narration": "Còn rất nhiều bí ẩn vũ trụ đang chờ chúng ta khám phá.",
+        "estimatedDurationSec": 1.8,
+        "keywords": ["khám phá"],
+        "visualCue": "Outro sạch sẽ kèm trích dẫn nguồn NASA Science."
+      }
+    ],
+    "fullNarration": "Chào mừng bạn đến với Hệ Mặt Trời — ngôi nhà vũ trụ hơn 4,6 tỷ năm tuổi. 8 hành tinh quay quanh Mặt Trời theo quỹ đạo ngược chiều kim đồng hồ. Sao Mộc lớn gấp khoảng 11 lần Trái Đất, còn Trái Đất cách Mặt Trời 149,6 triệu km. Còn rất nhiều bí ẩn vũ trụ đang chờ chúng ta khám phá.",
+    "wordCount": 60
+  },
+  "storyboard": [
+    {
+      "sceneId": "scene-intro",
+      "beatSummary": "Giới thiệu chủ đề Hệ Mặt Trời",
+      "layoutNotes": "Căn giữa tiêu đề lớn, icon hành tinh phía trên, nền sao sâu",
+      "motionNotes": "Spring scale vào nhẹ nhàng kèm camera zoom 1.0 -> 1.06"
+    },
+    {
+      "sceneId": "scene-orbits",
+      "beatSummary": "Mô phỏng quỹ đạo 8 hành tinh",
+      "layoutNotes": "Hệ Mặt Trời ở trung tâm, thẻ thông số góc trên trái, chú thích tỷ lệ góc dưới phải",
+      "motionNotes": "Quỹ đạo quay ngược chiều kim đồng hồ, camera zoom mượt vào tâm"
+    },
+    {
+      "sceneId": "scene-scale",
+      "beatSummary": "So sánh kích thước hành tinh và khoảng cách 1 AU",
+      "layoutNotes": "Phía trên so sánh 3 hành tinh, phía dưới thanh khoảng cách Mặt Trời - Trái Đất",
+      "motionNotes": "Stagger pop-in từng hành tinh và vẽ thanh khoảng cách theo frame"
+    },
+    {
+      "sceneId": "scene-outro",
+      "beatSummary": "Thông điệp kết và nguồn dữ liệu",
+      "layoutNotes": "Căn giữa Outro kèm dòng nguồn NASA Science",
+      "motionNotes": "Fade-in mượt và giữ ổn định cuối video"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-intro",
+      "name": "Intro Hệ Mặt Trời",
+      "startFrame": 0,
+      "durationInFrames": 90,
+      "narration": "Chào mừng bạn đến với Hệ Mặt Trời — ngôi nhà vũ trụ hơn 4,6 tỷ năm tuổi.",
+      "visualDescription": "Tiêu đề tiếng Việt hiện đại trên nền vũ trụ với hiệu ứng hạt và camera zoom chậm.",
+      "components": ["Intro", "AnimatedBackground", "ParticleEffect", "CameraZoom", "SceneTransition"],
+      "animation": { "preset": "smooth", "staggerFrames": 5 },
+      "camera": { "type": "zoom-in", "fromScale": 1, "toScale": 1.07, "fromX": 0, "toX": 0, "fromY": 0, "toY": 0 },
+      "transition": { "type": "fade", "durationInFrames": 15 },
+      "assets": []
+    },
+    {
+      "id": "scene-orbits",
+      "name": "Chuyển Động 8 Hành Tinh",
+      "startFrame": 90,
+      "durationInFrames": 135,
+      "narration": "8 hành tinh quay quanh Mặt Trời theo quỹ đạo ngược chiều kim đồng hồ.",
+      "visualDescription": "Mô phỏng đồ họa vector 2D Hệ Mặt Trời với 8 hành tinh quay quanh Mặt Trời, kèm thẻ số liệu và chú thích tỷ lệ.",
+      "components": ["SolarSystem", "Planet", "Orbit", "AnimatedNumber", "CameraZoom", "SceneTransition"],
+      "animation": { "preset": "smooth", "staggerFrames": 6 },
+      "camera": { "type": "zoom-in", "fromScale": 0.96, "toScale": 1.08, "fromX": 0, "toX": 0, "fromY": 0, "toY": 0 },
+      "transition": { "type": "zoom", "durationInFrames": 15 },
+      "assets": []
+    },
+    {
+      "id": "scene-scale",
+      "name": "So Sánh Kích Thước & Khoảng Cách",
+      "startFrame": 225,
+      "durationInFrames": 80,
+      "narration": "Sao Mộc lớn gấp khoảng 11 lần Trái Đất, còn Trái Đất cách Mặt Trời 149,6 triệu km.",
+      "visualDescription": "So sánh kích thước Trái Đất, Sao Thổ, Sao Mộc và thanh khoảng cách 1 AU từ Mặt Trời tới Trái Đất.",
+      "components": ["SizeComparison", "DistanceComparison", "AnimatedTitle", "SceneTransition"],
+      "animation": { "preset": "snappy", "staggerFrames": 6 },
+      "camera": { "type": "static", "fromScale": 1, "toScale": 1, "fromX": 0, "toX": 0, "fromY": 0, "toY": 0 },
+      "transition": { "type": "slide-up", "durationInFrames": 14 },
+      "assets": []
+    },
+    {
+      "id": "scene-outro",
+      "name": "Outro",
+      "startFrame": 305,
+      "durationInFrames": 55,
+      "narration": "Còn rất nhiều bí ẩn vũ trụ đang chờ chúng ta khám phá.",
+      "visualDescription": "Màn hình kết thúc gọn gàng với trích dẫn nguồn khoa học NASA Science.",
+      "components": ["Outro", "SceneTransition"],
+      "animation": { "preset": "gentle", "staggerFrames": 5 },
+      "camera": { "type": "zoom-out", "fromScale": 1.05, "toScale": 1, "fromX": 0, "toX": 0, "fromY": 0, "toY": 0 },
+      "transition": { "type": "fade", "durationInFrames": 12 },
+      "assets": []
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 1.0,
+    "provider": "none",
+    "segments": [
+      {
+        "sceneId": "scene-intro",
+        "text": "Chào mừng bạn đến với Hệ Mặt Trời — ngôi nhà vũ trụ hơn 4,6 tỷ năm tuổi.",
+        "startFrame": 8,
+        "durationInFrames": 76
+      },
+      {
+        "sceneId": "scene-orbits",
+        "text": "8 hành tinh quay quanh Mặt Trời theo quỹ đạo ngược chiều kim đồng hồ.",
+        "startFrame": 96,
+        "durationInFrames": 120
+      },
+      {
+        "sceneId": "scene-scale",
+        "text": "Sao Mộc lớn gấp khoảng 11 lần Trái Đất, còn Trái Đất cách Mặt Trời 149,6 triệu km.",
+        "startFrame": 232,
+        "durationInFrames": 68
+      },
+      {
+        "sceneId": "scene-outro",
+        "text": "Còn rất nhiều bí ẩn vũ trụ đang chờ chúng ta khám phá.",
+        "startFrame": 310,
+        "durationInFrames": 44
+      }
+    ]
+  },
+  "audio": [],
+  "subtitles": [
+    {
+      "id": "sub-1",
+      "startFrame": 8,
+      "endFrame": 84,
+      "text": "Hệ Mặt Trời — ngôi nhà vũ trụ hơn 4,6 tỷ năm tuổi.",
+      "highlights": ["Hệ Mặt Trời", "4,6 tỷ năm"]
+    },
+    {
+      "id": "sub-2",
+      "startFrame": 96,
+      "endFrame": 216,
+      "text": "8 hành tinh quay quanh Mặt Trời ngược chiều kim đồng hồ.",
+      "highlights": ["8 hành tinh", "Mặt Trời"]
+    },
+    {
+      "id": "sub-3",
+      "startFrame": 232,
+      "endFrame": 300,
+      "text": "Sao Mộc lớn gấp ~11 lần Trái Đất; khoảng cách 1 AU ≈ 149,6 triệu km.",
+      "highlights": ["Sao Mộc", "149,6 triệu km"]
+    },
+    {
+      "id": "sub-4",
+      "startFrame": 310,
+      "endFrame": 354,
+      "text": "Còn rất nhiều bí ẩn vũ trụ đang chờ chúng ta khám phá.",
+      "highlights": ["khám phá"]
+    }
+  ],
+  "assets": [],
+  "renderConfig": {
+    "compositionId": "SolarSystemDemo",
+    "outputFile": "output/solar-system-demo.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "space",
+    "enableSubtitles": true,
+    "enableAudio": false
+  }
+}

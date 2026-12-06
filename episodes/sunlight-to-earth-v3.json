@@ -1,0 +1,857 @@
+{
+  "id": "sunlight-to-earth-v3",
+  "title": "Ánh Sáng Từ Mặt Trời Mất Bao Lâu Để Đến Trái Đất? (Cinematic Documentary V3)",
+  "description": "Phiên bản V3 theo phong cách Cinematic Semi-Realistic Documentary (Image-First 85/10/5) với hình ảnh thiên văn chi tiết cao, hoạt ảnh 2.5D nhiều lớp, phụ đề tối giản bật mặc định và sẵn sàng đồng bộ giọng nam miền Bắc VieNeu-TTS.",
+  "category": "space",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 880,
+  "research": {
+    "summary": "Ánh sáng truyền trong chân không với vận tốc 299.792,458 km/s qua khoảng cách trung bình 149.597.870,7 km (1 AU) từ Mặt Trời tới Trái Đất, mất trung bình khoảng 499 giây (8 phút 19–20 giây).",
+    "keyFacts": [
+      {
+        "claim": "Khoảng cách trung bình từ Mặt Trời đến Trái Đất (1 AU) là khoảng 149,6 triệu km (chính xác 149.597.870,7 km).",
+        "classification": "verified_fact",
+        "unit": "triệu km",
+        "value": 149.6,
+        "referenceIds": [
+          "nasa-sun-facts",
+          "iau-au-2012"
+        ]
+      },
+      {
+        "claim": "Vận tốc ánh sáng trong chân không là 299.792,458 km/s (gần 300.000 km/s).",
+        "classification": "verified_fact",
+        "unit": "km/s",
+        "value": 299792.458,
+        "referenceIds": [
+          "nist-speed-of-light"
+        ]
+      },
+      {
+        "claim": "Thời gian trung bình ánh sáng truyền từ Mặt Trời đến Trái Đất là khoảng 8 phút 20 giây (~499 giây).",
+        "classification": "verified_fact",
+        "value": "8 phút 20 giây",
+        "referenceIds": [
+          "nasa-sun-facts"
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "misconceptions": [
+      "Ánh sáng không đến Trái Đất tức thời; chúng ta luôn quan sát hình ảnh Mặt Trời của hơn 8 phút trước."
+    ],
+    "scaleDisclaimer": "Minh họa kích thước, khoảng cách và tia sáng không theo tỷ lệ thực tế"
+  },
+  "references": [
+    {
+      "id": "nasa-sun-facts",
+      "title": "Sun: Facts",
+      "source": "NASA Science",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "iau-au-2012",
+      "title": "Resolution B2 on the re-definition of the astronomical unit",
+      "source": "International Astronomical Union (IAU)",
+      "url": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nist-speed-of-light",
+      "title": "CODATA Value: speed of light in vacuum",
+      "source": "NIST",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức.",
+    "segments": [
+      {
+        "id": "seg-1",
+        "title": "Mặt Trời",
+        "narration": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức.",
+        "estimatedDurationSec": 5,
+        "keywords": [
+          "tia nắng",
+          "Mặt Trời"
+        ],
+        "visualCue": "Cận cảnh điện ảnh Mặt Trời bán hiện thực với plasma sôi động và nhật hoa rực cháy."
+      },
+      {
+        "id": "seg-2",
+        "title": "Ánh sáng khởi hành",
+        "narration": "Nhưng tia sáng ấy vừa rời bề mặt Mặt Trời, lao đi gần 300.000 km mỗi giây.",
+        "estimatedDurationSec": 5.5,
+        "keywords": [
+          "300.000 km"
+        ],
+        "visualCue": "Mép Mặt Trời phóng luồng ánh sáng vàng rực xuyên màn đêm không gian."
+      },
+      {
+        "id": "seg-3",
+        "title": "Vượt qua không gian",
+        "narration": "Phía trước nó là khoảng không rộng lớn dài gần 150 triệu km.",
+        "estimatedDurationSec": 5,
+        "keywords": [
+          "150 triệu km"
+        ],
+        "visualCue": "Ánh sáng băng qua không gian sâu giữa các hành tinh vòng trong."
+      },
+      {
+        "id": "seg-4",
+        "title": "Trái Đất",
+        "narration": "Chỉ khi vượt qua bóng tối vũ trụ và chạm tới bầu khí quyển, Trái Đất mới bừng sáng.",
+        "estimatedDurationSec": 5.5,
+        "keywords": [
+          "Trái Đất",
+          "khí quyển"
+        ],
+        "visualCue": "Trái Đất chân thực với đại dương, lục địa, mây, ranh giới ngày đêm và ánh đèn ban đêm."
+      },
+      {
+        "id": "seg-5",
+        "title": "8 phút 20 giây",
+        "narration": "Cả hành trình mất khoảng 8 phút 20 giây — nghĩa là ta luôn nhìn thấy Mặt Trời của quá khứ.",
+        "estimatedDurationSec": 6,
+        "keywords": [
+          "8 phút 20 giây"
+        ],
+        "visualCue": "Sơ đồ trực quan tinh gọn nối Mặt Trời và Trái Đất với 3 con số cốt lõi."
+      },
+      {
+        "id": "seg-6",
+        "title": "Kết thúc kỳ vĩ",
+        "narration": "Một khoảng trễ nhỏ bé, nhưng đủ để nhắc ta vũ trụ rộng lớn đến nhường nào.",
+        "estimatedDurationSec": 5,
+        "keywords": [
+          "vũ trụ"
+        ],
+        "visualCue": "Toàn cảnh kỳ vĩ Mặt Trời và Trái Đất trong vũ trụ sâu thẳm."
+      }
+    ],
+    "fullNarration": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức. Nhưng tia sáng ấy vừa rời bề mặt Mặt Trời, lao đi gần 300.000 km mỗi giây. Phía trước nó là khoảng không rộng lớn dài gần 150 triệu km. Chỉ khi vượt qua bóng tối vũ trụ và chạm tới bầu khí quyển, Trái Đất mới bừng sáng. Cả hành trình mất khoảng 8 phút 20 giây — nghĩa là ta luôn nhìn thấy Mặt Trời của quá khứ. Một khoảng trễ nhỏ bé, nhưng đủ để nhắc ta vũ trụ rộng lớn đến nhường nào.",
+    "wordCount": 111
+  },
+  "storyboard": [
+    {
+      "sceneId": "v3-scene-1-sun",
+      "beatSummary": "Cảnh 1: Mặt Trời bán hiện thực trong không gian sâu",
+      "layoutNotes": "Mặt Trời chi tiết ở 1/3 phải, tiêu đề tối giản bên trái, phụ đề chữ trắng sát đáy",
+      "motionNotes": "Dolly-in chậm về phía Mặt Trời, bụi plasma trôi ở tiền cảnh",
+      "narrativePurpose": "Mở đầu bằng cảm giác choáng ngợp của nguồn sáng Mặt Trời",
+      "visualStorytellingObjective": "Cho thấy cấu trúc plasma, granulation và nhật hoa chân thực",
+      "mainSubject": "Mặt Trời bán hiện thực có granulation, vết đen và vòng nhật hoa",
+      "environment": "Không gian vũ trụ sâu có tinh vân xanh lam mờ",
+      "foreground": "Bụi ánh sáng vàng trôi chậm",
+      "midground": "Ảnh Mặt Trời 1920x1080 chi tiết cao",
+      "background": "Trường sao dày và tinh vân sâu",
+      "visualMetaphor": "Lò phản ứng nhiệt hạch vĩ đại tỏa sáng giữa vũ trụ",
+      "cameraShot": "establishing",
+      "cameraMovement": "Slow dolly-in hướng về tâm Mặt Trời",
+      "objectAnimation": "Ánh sáng nhật hoa thở nhẹ theo frame",
+      "secondaryAnimation": "Bụi plasma chuyển động parallax",
+      "lighting": "Ánh sáng vàng cam tự nhiên tỏa mạnh từ Mặt Trời",
+      "colorPalette": [
+        "#02040D",
+        "#1E3A5F",
+        "#F59E0B",
+        "#FEF08A"
+      ],
+      "onScreenText": [
+        "ÁNH SÁNG TỪ MẶT TRỜI"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene1-sun-establishing.png"
+      ],
+      "imageGenerationPrompts": [
+        "Cinematic semi-realistic Sun with plasma granulation and coronal loops"
+      ],
+      "assetReferences": [
+        "v3-scene1-sun"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered, max 2 lines, no box background",
+      "transition": "Cross-fade mượt vào cận cảnh mép Mặt Trời",
+      "audioTiming": "Sẽ đồng bộ tự động bằng FFprobe sau khi chọn giọng VieNeu-TTS",
+      "requiredAssets": [
+        "v3-scene1-sun"
+      ],
+      "scientificAccuracyNotes": "Minh họa quang cầu, granulation và vòng từ trường nhật hoa dựa trên ảnh thiên văn."
+    },
+    {
+      "sceneId": "v3-scene-2-light-journey",
+      "beatSummary": "Cảnh 2: Ánh sáng rời mép Mặt Trời bắt đầu hành trình",
+      "layoutNotes": "Mép Mặt Trời chiếm 1/3 trái, luồng tia sáng minh họa lan tỏa sang phải",
+      "motionNotes": "Close-up pan nhẹ theo hướng tia sáng phóng sang phải",
+      "narrativePurpose": "Minh họa trực quan thời khắc ánh sáng khởi hành ở vận tốc ~300.000 km/s",
+      "visualStorytellingObjective": "Kết hợp ảnh cận cảnh bề mặt Mặt Trời thật với tia sáng minh họa có chủ đích",
+      "mainSubject": "Mép Mặt Trời rực lửa và luồng ánh sáng lan truyền",
+      "environment": "Không gian cận Mặt Trời",
+      "foreground": "Hạt sáng bay tốc độ cao",
+      "midground": "Ảnh mép Mặt Trời + chùm sáng minh họa LightBeamSequence",
+      "background": "Không gian sâu lấp lánh sao",
+      "visualMetaphor": "Làn sóng ánh sáng rời nguồn phát lao vào bóng đêm",
+      "cameraShot": "close-up",
+      "cameraMovement": "Camera trượt nhẹ theo hướng ánh sáng sang phải",
+      "objectAnimation": "Chùm sáng minh họa mở rộng từ trái sang phải",
+      "secondaryAnimation": "Hạt sáng và ánh sáng volumetric rung động nhẹ",
+      "lighting": "Bloom sáng ấm ở mép Mặt Trời",
+      "colorPalette": [
+        "#02040D",
+        "#C2410C",
+        "#FDE047",
+        "#FFFFFF"
+      ],
+      "onScreenText": [
+        "≈ 300.000 km/s",
+        "* Hiệu ứng tia sáng mang tính minh họa"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene2-sun-limb-eruption.png"
+      ],
+      "imageGenerationPrompts": [
+        "Close-up fiery limb of the Sun erupting volumetric light rays"
+      ],
+      "assetReferences": [
+        "v3-scene2-sun-limb"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade sang không gian rộng lớn",
+      "audioTiming": "Sẽ đồng bộ bằng FFprobe",
+      "requiredAssets": [
+        "v3-scene2-sun-limb"
+      ],
+      "scientificAccuracyNotes": "Ghi chú rõ hiệu ứng chùm tia sáng chỉ mang tính minh họa trực quan, không phải ảnh quan sát thật."
+    },
+    {
+      "sceneId": "v3-scene-3-across-space",
+      "beatSummary": "Cảnh 3: Hành trình xuyên không gian bao la gần 150 triệu km",
+      "layoutNotes": "Bối cảnh không gian sâu có Sao Thủy & Sao Kim xa, chùm sáng cắt ngang trung tâm",
+      "motionNotes": "Camera tracking pan chậm tạo cảm giác khoảng cách khổng lồ",
+      "narrativePurpose": "Truyền tải cảm giác khoảng cách 149,6 triệu km",
+      "visualStorytellingObjective": "Đặt luồng sáng nhỏ bé giữa biển sao mênh mông",
+      "mainSubject": "Ánh sáng đang băng qua không gian liên hành tinh",
+      "environment": "Không gian sâu giữa các hành tinh vòng trong",
+      "foreground": "Hạt bụi vũ trụ lướt nhanh theo parallax",
+      "midground": "Luồng sáng minh họa & đường thước khoảng cách mảnh",
+      "background": "Ảnh không gian sâu có Sao Thủy & Sao Kim",
+      "visualMetaphor": "Dải ánh sáng vượt đại dương bóng tối",
+      "cameraShot": "tracking",
+      "cameraMovement": "Tracking pan mượt từ trái sang phải",
+      "objectAnimation": "Đầu photon di chuyển dọc khung hình",
+      "secondaryAnimation": "Bụi sao trôi ngược hướng tạo cảm giác tốc độ",
+      "lighting": "Tương phản giữa nguồn sáng vàng và tinh vân xanh tối",
+      "colorPalette": [
+        "#02040D",
+        "#1E293B",
+        "#FDE047",
+        "#7DD3FC"
+      ],
+      "onScreenText": [
+        "≈ 150 triệu km (1 AU)"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene3-deep-space-expanse.png"
+      ],
+      "imageGenerationPrompts": [
+        "Vast interplanetary deep space with distant Mercury and Venus"
+      ],
+      "assetReferences": [
+        "v3-scene3-space-expanse"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade sang Trái Đất",
+      "audioTiming": "Sẽ đồng bộ bằng FFprobe",
+      "requiredAssets": [
+        "v3-scene3-space-expanse"
+      ],
+      "scientificAccuracyNotes": "Kích thước và khoảng cách hành tinh không theo tỷ lệ thực tế."
+    },
+    {
+      "sceneId": "v3-scene-4-earth",
+      "beatSummary": "Cảnh 4: Trái Đất chân thực đón nhận ánh sáng Mặt Trời",
+      "layoutNotes": "Trái Đất chi tiết ở 1/3 phải với ranh giới ngày đêm và Mặt Trăng ở xa, tia sáng chạm từ bên trái",
+      "motionNotes": "Dolly-in nhẹ kèm hiệu ứng ánh sáng bừng lên khi tia sáng tới bầu khí quyển",
+      "narrativePurpose": "Kết nối hành trình ánh sáng với hành tinh xanh của chúng ta",
+      "visualStorytellingObjective": "Phô diễn đại dương, lục địa, mây, khí quyển và ranh giới ngày-đêm chân thực",
+      "mainSubject": "Trái Đất bán hiện thực có ranh giới ngày đêm và ánh đèn thành phố",
+      "environment": "Quỹ đạo Trái Đất trong không gian sâu",
+      "foreground": "Hạt sáng tán xạ xanh lam",
+      "midground": "Ảnh Trái Đất chi tiết + luồng sáng tới từ cạnh trái",
+      "background": "Trường sao sâu và Mặt Trăng",
+      "visualMetaphor": "Bình minh vũ trụ chạm tới khí quyển Trái Đất",
+      "cameraShot": "medium",
+      "cameraMovement": "Slow dolly-in tiến gần Trái Đất",
+      "objectAnimation": "Độ sáng tổng thể tăng mượt khi ánh sáng chạm tới bầu khí quyển",
+      "secondaryAnimation": "Ánh sáng tán xạ khí quyển và bụi sao chuyển động nhẹ",
+      "lighting": "Ánh sáng ấm từ bên trái tương phản với bán cầu đêm bên phải",
+      "colorPalette": [
+        "#02040D",
+        "#0284C7",
+        "#10B981",
+        "#FDE047"
+      ],
+      "onScreenText": [
+        "Trái Đất"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene4-earth-orbital.png"
+      ],
+      "imageGenerationPrompts": [
+        "Orbital semi-realistic Earth with oceans, continents, clouds, day-night terminator"
+      ],
+      "assetReferences": [
+        "v3-scene4-earth-orbital"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Cross-fade sang cảnh 8 phút 20 giây",
+      "audioTiming": "Sẽ đồng bộ bằng FFprobe",
+      "requiredAssets": [
+        "v3-scene4-earth-orbital"
+      ],
+      "scientificAccuracyNotes": "Minh họa ranh giới ngày đêm và bầu khí quyển Trái Đất."
+    },
+    {
+      "sceneId": "v3-scene-5-eight-minutes",
+      "beatSummary": "Cảnh 5: 8 phút 20 giây — 3 con số cốt lõi trên nền Mặt Trời và Trái Đất",
+      "layoutNotes": "Nền toàn cảnh Mặt Trời (trái) và Trái Đất (phải), cung thời gian vàng mảnh nối hai thiên thể, hiển thị gọn 3 số liệu quan trọng",
+      "motionNotes": "Cung thời gian vẽ dần từ 00:00 đến 08:20, không hộp card",
+      "narrativePurpose": "Neo 3 số liệu khoa học quan trọng nhất: ~150 triệu km, ~300.000 km/s, ~8 phút 20 giây",
+      "visualStorytellingObjective": "Giữ trọn hình ảnh bán hiện thực làm nền, chỉ thêm cung đường dẫn khoa học mảnh và 3 con số",
+      "mainSubject": "Cung thời gian ánh sáng nối Mặt Trời và Trái Đất",
+      "environment": "Toàn cảnh không gian giữa Mặt Trời và Trái Đất",
+      "foreground": "Điểm sáng chạy dọc cung thời gian",
+      "midground": "Cung sáng SVG mảnh + 3 nhãn số liệu tối giản",
+      "background": "Ảnh toàn cảnh Mặt Trời & Trái Đất bán hiện thực",
+      "visualMetaphor": "Cây cầu thời gian 8 phút 20 giây",
+      "cameraShot": "wide",
+      "cameraMovement": "Slow subtle zoom-in",
+      "objectAnimation": "Cung ánh sáng quét từ Mặt Trời tới Trái Đất",
+      "secondaryAnimation": "Bụi vũ trụ trôi nhẹ",
+      "lighting": "Hài hòa ánh sáng ấm bên trái và xanh lam bên phải",
+      "colorPalette": [
+        "#02040D",
+        "#F59E0B",
+        "#FEF08A",
+        "#7DD3FC"
+      ],
+      "onScreenText": [
+        "≈ 8 phút 20 giây",
+        "≈ 150 triệu km",
+        "≈ 300.000 km/s"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene6-sun-earth-wide.png"
+      ],
+      "imageGenerationPrompts": [
+        "Wide panorama of detailed Sun on left and Earth on right"
+      ],
+      "assetReferences": [
+        "v3-scene6-sun-earth-wide"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade mượt sang cảnh kết",
+      "audioTiming": "Sẽ đồng bộ bằng FFprobe",
+      "requiredAssets": [
+        "v3-scene6-sun-earth-wide"
+      ],
+      "scientificAccuracyNotes": "Giá trị chính xác: 149.597.870,7 km ÷ 299.792,458 km/s ≈ 499,0 giây (8 phút 19 giây, thường làm tròn 8 phút 20 giây)."
+    },
+    {
+      "sceneId": "v3-scene-6-ending",
+      "beatSummary": "Cảnh 6: Kết thúc toàn cảnh kỳ vĩ trong vũ trụ",
+      "layoutNotes": "Toàn cảnh rộng Mặt Trời & Trái Đất, dòng chú thích tỷ lệ và nguồn NASA/IAU/NIST kín đáo góc trên",
+      "motionNotes": "Dolly-out chậm tạo cảm giác bao la và khám phá",
+      "narrativePurpose": "Kết phim điện ảnh, để lại ấn tượng về quy mô vũ trụ",
+      "visualStorytellingObjective": "Để hình ảnh vũ trụ kỳ vĩ tự lên tiếng, không dùng màn hình chữ Outro kiểu slide",
+      "mainSubject": "Mặt Trời và Trái Đất trong vũ trụ rộng lớn",
+      "environment": "Toàn cảnh không gian sâu",
+      "foreground": "Bụi sao trôi chậm",
+      "midground": "Ảnh toàn cảnh Mặt Trời và Trái Đất",
+      "background": "Ngân hà xa",
+      "visualMetaphor": "Con người nhỏ bé giữa đại dương ánh sáng và thời gian",
+      "cameraShot": "wide",
+      "cameraMovement": "Slow dolly-out",
+      "objectAnimation": "Chùm sáng dịu nối hai thiên thể",
+      "secondaryAnimation": "Hạt bụi vũ trụ và vignette điện ảnh",
+      "lighting": "Tự nhiên, cân bằng ấm-lạnh",
+      "colorPalette": [
+        "#02040D",
+        "#F59E0B",
+        "#38BDF8",
+        "#F8FAFC"
+      ],
+      "onScreenText": [
+        "* Minh họa kích thước và khoảng cách không theo tỷ lệ thực tế",
+        "NASA Science • IAU • NIST"
+      ],
+      "requiredImageAssets": [
+        "images/sunlight-to-earth-v3/scene6-sun-earth-wide.png"
+      ],
+      "imageGenerationPrompts": [
+        "Wide panorama of detailed Sun on left and Earth on right"
+      ],
+      "assetReferences": [
+        "v3-scene6-sun-earth-wide"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade-out êm cuối phim",
+      "audioTiming": "Sẽ đồng bộ bằng FFprobe",
+      "requiredAssets": [
+        "v3-scene6-sun-earth-wide"
+      ],
+      "scientificAccuracyNotes": "Ghi chú rõ minh họa không theo tỷ lệ thực tế."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "v3-scene-1-sun",
+      "name": "Scene 1 — The Sun",
+      "startFrame": 0,
+      "durationInFrames": 123,
+      "narration": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức.",
+      "visualDescription": "Mặt Trời bán hiện thực chi tiết cao với granulation, nhật hoa và camera dolly-in chậm.",
+      "components": [
+        "CinematicScene25D",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.12,
+        "fromX": 0,
+        "toX": -28,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene1-sun"
+      ]
+    },
+    {
+      "id": "v3-scene-2-light-journey",
+      "name": "Scene 2 — Light Begins Its Journey",
+      "startFrame": 123,
+      "durationInFrames": 156,
+      "narration": "Nhưng tia sáng ấy vừa rời bề mặt Mặt Trời, lao đi gần 300.000 km mỗi giây.",
+      "visualDescription": "Cận cảnh mép Mặt Trời bùng phát tia sáng lan truyền sang phải, kèm chú thích minh họa.",
+      "components": [
+        "CinematicScene25D",
+        "LightBeamSequence",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "snappy",
+        "staggerFrames": 4
+      },
+      "camera": {
+        "type": "pan-right",
+        "fromScale": 1.04,
+        "toScale": 1.1,
+        "fromX": 18,
+        "toX": -26,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene2-sun-limb"
+      ]
+    },
+    {
+      "id": "v3-scene-3-across-space",
+      "name": "Scene 3 — Across Space",
+      "startFrame": 279,
+      "durationInFrames": 138,
+      "narration": "Phía trước nó là khoảng không rộng lớn dài gần 150 triệu km.",
+      "visualDescription": "Ánh sáng băng qua không gian liên hành tinh mênh mông với Sao Thủy và Sao Kim ở xa.",
+      "components": [
+        "CinematicScene25D",
+        "LightBeamSequence",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "pan-right",
+        "fromScale": 1.03,
+        "toScale": 1.09,
+        "fromX": 24,
+        "toX": -24,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene3-space-expanse"
+      ]
+    },
+    {
+      "id": "v3-scene-4-earth",
+      "name": "Scene 4 — Earth",
+      "startFrame": 417,
+      "durationInFrames": 150,
+      "narration": "Chỉ khi vượt qua bóng tối vũ trụ và chạm tới bầu khí quyển, Trái Đất mới bừng sáng.",
+      "visualDescription": "Trái Đất bán hiện thực với lục địa, đại dương, mây, khí quyển, ranh giới ngày đêm và Mặt Trăng.",
+      "components": [
+        "CinematicScene25D",
+        "LightBeamSequence",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.1,
+        "fromX": -18,
+        "toX": 14,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene4-earth-orbital"
+      ]
+    },
+    {
+      "id": "v3-scene-5-eight-minutes",
+      "name": "Scene 5 — Eight Minutes and Twenty Seconds",
+      "startFrame": 567,
+      "durationInFrames": 173,
+      "narration": "Cả hành trình mất khoảng 8 phút 20 giây — nghĩa là ta luôn nhìn thấy Mặt Trời của quá khứ.",
+      "visualDescription": "Cung thời gian ánh sáng nối Mặt Trời và Trái Đất chân thực kèm 3 số liệu cốt lõi: ~150 triệu km, ~300.000 km/s, ~8 phút 20 giây.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.05,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene6-sun-earth-wide"
+      ]
+    },
+    {
+      "id": "v3-scene-6-ending",
+      "name": "Scene 6 — Ending",
+      "startFrame": 740,
+      "durationInFrames": 140,
+      "narration": "Một khoảng trễ nhỏ bé, nhưng đủ để nhắc ta vũ trụ rộng lớn đến nhường nào.",
+      "visualDescription": "Góc nhìn rộng lùi chậm thu trọn Mặt Trời và Trái Đất trong vũ trụ sâu thẳm kèm chú thích tỷ lệ và nguồn khoa học.",
+      "components": [
+        "CinematicScene25D",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-out",
+        "fromScale": 1.1,
+        "toScale": 1,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "v3-scene6-sun-earth-wide"
+      ]
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 0.95,
+    "provider": "vieneu-tts",
+    "segments": [
+      {
+        "sceneId": "v3-scene-1-sun",
+        "text": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức.",
+        "normalizedText": "Mỗi sáng, tia nắng chạm lên Trái Đất tưởng như xuất hiện ngay lập tức.",
+        "startFrame": 10,
+        "durationInFrames": 99
+      },
+      {
+        "sceneId": "v3-scene-2-light-journey",
+        "text": "Nhưng tia sáng ấy vừa rời bề mặt Mặt Trời, lao đi gần 300.000 km mỗi giây.",
+        "normalizedText": "Nhưng tia sáng ấy vừa rời bề mặt Mặt Trời, lao đi gần 300.000 ki-lô-mét mỗi giây.",
+        "startFrame": 133,
+        "durationInFrames": 132
+      },
+      {
+        "sceneId": "v3-scene-3-across-space",
+        "text": "Phía trước nó là khoảng không rộng lớn dài gần 150 triệu km.",
+        "normalizedText": "Phía trước nó là khoảng không rộng lớn dài gần 150 triệu ki-lô-mét.",
+        "startFrame": 289,
+        "durationInFrames": 114
+      },
+      {
+        "sceneId": "v3-scene-4-earth",
+        "text": "Chỉ khi vượt qua bóng tối vũ trụ và chạm tới bầu khí quyển, Trái Đất mới bừng sáng.",
+        "normalizedText": "Chỉ khi vượt qua bóng tối vũ trụ và chạm tới bầu khí quyển, Trái Đất mới bừng sáng.",
+        "startFrame": 427,
+        "durationInFrames": 126
+      },
+      {
+        "sceneId": "v3-scene-5-eight-minutes",
+        "text": "Cả hành trình mất khoảng 8 phút 20 giây — nghĩa là ta luôn nhìn thấy Mặt Trời của quá khứ.",
+        "normalizedText": "Cả hành trình mất khoảng 8 phút 20 giây — nghĩa là ta luôn nhìn thấy Mặt Trời của quá khứ.",
+        "startFrame": 577,
+        "durationInFrames": 149
+      },
+      {
+        "sceneId": "v3-scene-6-ending",
+        "text": "Một khoảng trễ nhỏ bé, nhưng đủ để nhắc ta vũ trụ rộng lớn đến nhường nào.",
+        "normalizedText": "Một khoảng trễ nhỏ bé, nhưng đủ để nhắc ta vũ trụ rộng lớn đến nhường nào.",
+        "startFrame": 750,
+        "durationInFrames": 116
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "vo-v3-scene-1-sun",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-1-sun.mp3",
+      "startFrame": 10,
+      "durationInFrames": 99,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-v3-scene-2-light-journey",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-2-light-journey.mp3",
+      "startFrame": 133,
+      "durationInFrames": 132,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-v3-scene-3-across-space",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-3-across-space.mp3",
+      "startFrame": 289,
+      "durationInFrames": 114,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-v3-scene-4-earth",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-4-earth.mp3",
+      "startFrame": 427,
+      "durationInFrames": 126,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-v3-scene-5-eight-minutes",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-5-eight-minutes.mp3",
+      "startFrame": 577,
+      "durationInFrames": 149,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-v3-scene-6-ending",
+      "type": "voiceover",
+      "src": "audio/sunlight-to-earth-v3/v3-scene-6-ending.mp3",
+      "startFrame": 750,
+      "durationInFrames": 116,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "v3-scene-1-sun-sub-1",
+      "startFrame": 10,
+      "endFrame": 108,
+      "text": "Mỗi sáng, tia nắng chạm lên Trái Đất\ntưởng như xuất hiện ngay lập tức.",
+      "highlights": [
+        "tia nắng",
+        "Trái Đất"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-2-light-journey-sub-1",
+      "startFrame": 133,
+      "endFrame": 264,
+      "text": "Nhưng tia sáng ấy vừa rời bề mặt Mặt\nTrời, lao đi gần 300.000 km mỗi giây.",
+      "highlights": [
+        "Mặt Trời",
+        "300.000 km"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-3-across-space-sub-1",
+      "startFrame": 289,
+      "endFrame": 402,
+      "text": "Phía trước nó là khoảng không\nrộng lớn dài gần 150 triệu km.",
+      "highlights": [
+        "150 triệu km"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-4-earth-sub-1",
+      "startFrame": 427,
+      "endFrame": 518,
+      "text": "Chỉ khi vượt qua bóng tối vũ\ntrụ và chạm tới bầu khí quyển,",
+      "highlights": [
+        "khí quyển",
+        "vũ trụ"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-4-earth-sub-2",
+      "startFrame": 518,
+      "endFrame": 553,
+      "text": "Trái Đất mới bừng sáng.",
+      "highlights": [
+        "Trái Đất"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-5-eight-minutes-sub-1",
+      "startFrame": 577,
+      "endFrame": 726,
+      "text": "Cả hành trình mất khoảng 8 phút 20 giây — nghĩa\nlà ta luôn nhìn thấy Mặt Trời của quá khứ.",
+      "highlights": [
+        "Mặt Trời",
+        "8 phút 20 giây"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "v3-scene-6-ending-sub-1",
+      "startFrame": 750,
+      "endFrame": 866,
+      "text": "Một khoảng trễ nhỏ bé, nhưng đủ để\nnhắc ta vũ trụ rộng lớn đến nhường nào.",
+      "highlights": [
+        "vũ trụ"
+      ],
+      "precision": "estimated"
+    }
+  ],
+  "assets": [
+    {
+      "id": "v3-scene1-sun",
+      "type": "image",
+      "path": "images/sunlight-to-earth-v3/scene1-sun-establishing.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "v3-scene2-sun-limb",
+      "type": "image",
+      "path": "images/sunlight-to-earth-v3/scene2-sun-limb-eruption.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "v3-scene3-space-expanse",
+      "type": "image",
+      "path": "images/sunlight-to-earth-v3/scene3-deep-space-expanse.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "v3-scene4-earth-orbital",
+      "type": "image",
+      "path": "images/sunlight-to-earth-v3/scene4-earth-orbital.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "v3-scene6-sun-earth-wide",
+      "type": "image",
+      "path": "images/sunlight-to-earth-v3/scene6-sun-earth-wide.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    }
+  ],
+  "renderConfig": {
+    "compositionId": "SunlightToEarthV3",
+    "outputFile": "output/sunlight-to-earth-v3.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "space",
+    "enableSubtitles": true,
+    "burnInSubtitles": true,
+    "exportSRT": true,
+    "exportSubtitleJSON": true,
+    "subtitleMode": "minimal",
+    "enableAudio": true
+  }
+}

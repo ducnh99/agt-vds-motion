@@ -1,0 +1,53 @@
+# Dependencies & virtual environments
+node_modules/
+studio/node_modules/
+.venv-vieneu/
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+
+# Rendered outputs, videos, audio & downloaded episode media
+output/*
+!output/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+
+# Downloaded episode images & generated TTS audio (reproducible locally)
+public/images/*
+!public/images/.gitkeep
+public/audio/*
+!public/audio/catalog.json
+
+# Local Studio runtime projects & logs
+studio-projects/*
+!studio-projects/.gitkeep
+studio/dist/
+studio/.logs/
+
+# Build & Remotion cache
+build/
+dist/
+.remotion/
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

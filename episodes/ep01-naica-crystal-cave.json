@@ -1,0 +1,1211 @@
+{
+  "id": "ep01-naica-crystal-cave",
+  "title": "Naica – Hang Động Pha Lê Khổng Lồ Ẩn Sâu Dưới Lòng Đất Mexico",
+  "description": "Tập 01 — Series Những địa điểm kỳ lạ trên Trái Đất: Khám phá Hang Pha Lê (Cueva de los Cristales) tại mỏ Naica, Chihuahua, Mexico ở độ sâu 300 m với những tinh thể selenite dài tới 12 m và môi trường 58°C khắc nghiệt.",
+  "category": "geography",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 2001,
+  "research": {
+    "summary": "Hang Pha Lê (Cueva de los Cristales) nằm ở độ sâu khoảng 300 m trong mỏ chì-kẽm-bạc Naica, bang Chihuahua, miền bắc Mexico. Được hai anh em thợ mỏ phát hiện tình cờ năm 2000 khi khoan hầm thông gió, hang chứa những tinh thể thạch cao selenite (CaSO4·2H2O) lớn nhất từng được biết đến trên Trái Đất, dài tới 11–12 m, đường kính hơn 1 m và nặng tới ~55 tấn. Môi trường hang cực kỳ khắc nghiệt (45–58°C, độ ẩm 90–99%), hình thành nhờ nước thủy nhiệt giàu khoáng được làm nóng ổn định bởi khối magma sâu bên dưới suốt hàng trăm nghìn năm.",
+    "keyFacts": [
+      {
+        "claim": "Vị trí: Mỏ Naica, bang Chihuahua, miền bắc Mexico (tọa độ ~27,8°B, 105,5°T).",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "nasa-aster-naica",
+          "garcia-ruiz-geology-2007"
+        ]
+      },
+      {
+        "claim": "Thời điểm phát hiện: Năm 2000 bởi các thợ mỏ (anh em nhà Delgado) khi đào hầm thông gió ở độ sâu ~300 m.",
+        "classification": "verified_fact",
+        "value": 2000,
+        "referenceIds": [
+          "garcia-ruiz-geology-2007"
+        ]
+      },
+      {
+        "claim": "Độ sâu hang động: Khoảng 300 mét (~980 feet) dưới mặt đất trong tầng đá vôi.",
+        "classification": "verified_fact",
+        "unit": "m",
+        "value": 300,
+        "referenceIds": [
+          "garcia-ruiz-geology-2007",
+          "nasa-aster-naica"
+        ]
+      },
+      {
+        "claim": "Kích thước tinh thể thạch cao selenite (CaSO4·2H2O): Dài tới 11–12 m, dày hơn 1 m, khối lượng ước tính tới ~55 tấn.",
+        "classification": "verified_fact",
+        "value": "11–12 m",
+        "referenceIds": [
+          "garcia-ruiz-pnas-2011"
+        ]
+      },
+      {
+        "claim": "Môi trường khắc nghiệt: Nhiệt độ khoảng 45–58°C và độ ẩm không khí 90–99% (gần bão hòa 100%).",
+        "classification": "verified_fact",
+        "value": "45–58°C / 90–99%",
+        "referenceIds": [
+          "garcia-ruiz-geology-2007"
+        ]
+      },
+      {
+        "claim": "Cơ chế hình thành: Nước thủy nhiệt giàu canxi sunfat được khối magma ngầm duy trì ổn định quanh 54–58°C giúp tinh thể kết tinh siêu chậm suốt hàng trăm nghìn năm.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "garcia-ruiz-geology-2007",
+          "garcia-ruiz-pnas-2011"
+        ]
+      }
+    ],
+    "hypotheses": [
+      "Tốc độ tăng trưởng chính xác và tổng thời gian phát triển (ước tính khoảng 500.000 đến gần 1 triệu năm) được suy ra từ phép đo giao thoa tốc độ kết tinh siêu chậm của nhóm García-Ruiz (PNAS, 2011)."
+    ],
+    "misconceptions": [
+      "Tinh thể Naica không phải thạch anh hay kim cương, mà là thạch cao selenite (CaSO4·2H2O) rất mềm (độ cứng Mohs ~2)."
+    ],
+    "scaleDisclaimer": "Mặt cắt địa chất và quá trình hình thành mang tính minh họa khoa học, không vẽ đúng tỷ lệ thực tế"
+  },
+  "references": [
+    {
+      "id": "garcia-ruiz-geology-2007",
+      "title": "Formation of natural gypsum megacrystals in Naica, Mexico",
+      "source": "García-Ruiz et al., Geology (2007) 35(4): 327–330",
+      "url": "https://pubs.geoscienceworld.org/gsa/geology/article/35/4/327/129760",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "garcia-ruiz-pnas-2011",
+      "title": "Ultraslow growth rates of giant gypsum crystals",
+      "source": "Van Driessche, García-Ruiz et al., PNAS (2011) 108(38): 15721–15726",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.1105233108",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nasa-aster-naica",
+      "title": "Naica Mine, Chihuahua, Mexico (ASTER SWIR Satellite Imagery)",
+      "source": "NASA/METI/AIST/Japan Space Systems & U.S./Japan ASTER Science Team",
+      "url": "https://commons.wikimedia.org/wiki/File:Naica_Mine,_Chihuahua,_Mexico_(ASTER).jpg",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút.",
+    "segments": [
+      {
+        "id": "seg-1-hook",
+        "title": "Hook — Cung điện pha lê dưới lòng đất",
+        "narration": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút.",
+        "estimatedDurationSec": 6,
+        "keywords": [
+          "pha lê khổng lồ",
+          "Mexico"
+        ],
+        "visualCue": "Những cột tinh thể selenite khổng lồ trong mờ hiện ra từ bóng tối và sương mù lòng đất."
+      },
+      {
+        "id": "seg-2-location",
+        "title": "Vị trí & Thời điểm phát hiện",
+        "narration": "Đó là hang Naica, nằm tại bang Chihuahua ở miền bắc Mexico, được các thợ mỏ tình cờ phát hiện vào năm 2000 khi đang đào đường hầm thông gió.",
+        "estimatedDurationSec": 7.5,
+        "keywords": [
+          "Naica",
+          "Chihuahua",
+          "2000"
+        ],
+        "visualCue": "Bản đồ Mexico định vị Chihuahua kết hợp ảnh vệ tinh NASA/ASTER thật của mỏ Naica."
+      },
+      {
+        "id": "seg-3-descent",
+        "title": "Hành trình xuống độ sâu 300 m",
+        "narration": "Để chạm tới kỳ quan này, ta phải đi sâu khoảng 300 mét xuống dưới lớp đá vôi, nơi một khối magma ngầm vẫn đang âm ỉ tỏa nhiệt.",
+        "estimatedDurationSec": 7.5,
+        "keywords": [
+          "300 mét",
+          "magma"
+        ],
+        "visualCue": "Animation mặt cắt địa chất đi xuống từ sa mạc qua tầng đá vôi tới độ sâu -300 m."
+      },
+      {
+        "id": "seg-4-crystals",
+        "title": "Khám phá những tinh thể khổng lồ",
+        "narration": "Trước mắt hiện ra hàng trăm cột tinh thể thạch cao selenite trong mờ, đan chéo nhau tạo nên một không gian kỳ ảo như ở hành tinh khác.",
+        "estimatedDurationSec": 7.5,
+        "keywords": [
+          "selenite",
+          "tinh thể"
+        ],
+        "visualCue": "Góc máy pan điện ảnh qua những khối tinh thể thạch cao trong mờ khổng lồ."
+      },
+      {
+        "id": "seg-5-scale",
+        "title": "So sánh kích thước với con người",
+        "narration": "Nhiều tinh thể dài tới 11 đến 12 mét, dày hơn một mét và nặng hàng chục tấn, khiến một nhà thám hiểm trưởng thành trở nên vô cùng nhỏ bé.",
+        "estimatedDurationSec": 8,
+        "keywords": [
+          "11 đến 12 mét",
+          "hàng chục tấn"
+        ],
+        "visualCue": "Nhà thám hiểm trong bộ đồ làm mát đứng cạnh cột tinh thể 12 m kèm thước đo tối giản."
+      },
+      {
+        "id": "seg-6-environment",
+        "title": "Môi trường cực kỳ khắc nghiệt",
+        "narration": "Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt. Nhiệt độ trong hang có thể lên tới 58 độ C với độ ẩm gần 100%, đòi hỏi bộ đồ làm mát chuyên dụng.",
+        "estimatedDurationSec": 8,
+        "keywords": [
+          "58 độ C",
+          "100%"
+        ],
+        "visualCue": "Hơi nước nóng dày đặc, sương ẩm và ánh sáng hổ phách cùng thông số 58°C / ~100%."
+      },
+      {
+        "id": "seg-7-formation",
+        "title": "Quá trình hình thành tinh thể",
+        "narration": "Suốt hàng trăm nghìn năm, hang bị ngập trong nước khoáng giàu thạch cao ở mức nhiệt ổn định quanh 54 đến 58 độ C, giúp tinh thể lớn lên cực chậm đến kích thước phi thường.",
+        "estimatedDurationSec": 9.5,
+        "keywords": [
+          "hàng trăm nghìn năm",
+          "54 đến 58 độ C"
+        ],
+        "visualCue": "Minh họa thủy nhiệt dưới nước kết hợp hoạt ảnh tinh thể lớn dần theo thời gian."
+      },
+      {
+        "id": "seg-8-finale",
+        "title": "Kết thúc điện ảnh",
+        "narration": "Một kiệt tác địa chất hiếm có của Trái Đất, nhắc ta rằng ngay dưới chân mình vẫn còn những thế giới kỳ vĩ chưa từng tưởng tượng.",
+        "estimatedDurationSec": 7,
+        "keywords": [
+          "kiệt tác địa chất"
+        ],
+        "visualCue": "Góc máy rộng lùi chậm qua thánh đường pha lê Naica kèm nguồn khoa học."
+      }
+    ],
+    "fullNarration": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút. Đó là hang Naica, nằm tại bang Chihuahua ở miền bắc Mexico, được các thợ mỏ tình cờ phát hiện vào năm 2000 khi đang đào đường hầm thông gió. Để chạm tới kỳ quan này, ta phải đi sâu khoảng 300 mét xuống dưới lớp đá vôi, nơi một khối magma ngầm vẫn đang âm ỉ tỏa nhiệt. Trước mắt hiện ra hàng trăm cột tinh thể thạch cao selenite trong mờ, đan chéo nhau tạo nên một không gian kỳ ảo như ở hành tinh khác. Nhiều tinh thể dài tới 11 đến 12 mét, dày hơn một mét và nặng hàng chục tấn, khiến một nhà thám hiểm trưởng thành trở nên vô cùng nhỏ bé. Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt. Nhiệt độ trong hang có thể lên tới 58 độ C với độ ẩm gần 100%, đòi hỏi bộ đồ làm mát chuyên dụng. Suốt hàng trăm nghìn năm, hang bị ngập trong nước khoáng giàu thạch cao ở mức nhiệt ổn định quanh 54 đến 58 độ C, giúp tinh thể lớn lên cực chậm đến kích thước phi thường. Một kiệt tác địa chất hiếm có của Trái Đất, nhắc ta rằng ngay dưới chân mình vẫn còn những thế giới kỳ vĩ chưa từng tưởng tượng.",
+    "wordCount": 222
+  },
+  "storyboard": [
+    {
+      "sceneId": "naica-scene-1-hook",
+      "beatSummary": "Hook: Cung điện pha lê ẩn sâu dưới sa mạc Mexico",
+      "layoutNotes": "Toàn khung hình tinh thể trong mờ, tiêu đề tập tối giản bên trái, phụ đề chữ trắng đáy",
+      "motionNotes": "Dolly-in chậm vào lòng hang kèm hạt bụi khoáng lơ lửng",
+      "narrativePurpose": "Tạo tò mò ngay 3–5 giây đầu",
+      "visualStorytellingObjective": "Gây ấn tượng mạnh bằng vẻ đẹp kỳ bí của cột pha lê khổng lồ",
+      "mainSubject": "Cột tinh thể thạch cao selenite khổng lồ phát sáng nhẹ trong sương",
+      "environment": "Hang động ngầm Naica sâu tối",
+      "foreground": "Bụi khoáng và sương ẩm trôi gần ống kính",
+      "midground": "Cột tinh thể trong mờ đan chéo",
+      "background": "Vách đá vôi chìm trong bóng tối",
+      "visualMetaphor": "Cung điện pha lê ẩn mình dưới lòng đất",
+      "cameraShot": "establishing",
+      "cameraMovement": "Slow dolly-in",
+      "objectAnimation": "Ánh sáng khúc xạ thở nhẹ",
+      "secondaryAnimation": "Bụi khoáng trôi theo chiều sâu",
+      "lighting": "Ánh sáng hổ phách ấm xuyên qua tinh thể trong mờ",
+      "colorPalette": [
+        "#0B0D14",
+        "#1E293B",
+        "#F59E0B",
+        "#E2E8F0"
+      ],
+      "onScreenText": [
+        "NHỮNG ĐỊA ĐIỂM KỲ LẠ • TẬP 01",
+        "HANG PHA LÊ NAICA"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene1-hook-crystals.png"
+      ],
+      "imageGenerationPrompts": [
+        "Subterranean Naica crystal cavern emerging from warm misty darkness"
+      ],
+      "assetReferences": [
+        "naica-scene1-hook"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered, minimal white text",
+      "transition": "Cross-fade sang định vị Mexico & ảnh vệ tinh NASA",
+      "audioTiming": "Đồng bộ FFprobe thực tế (Thanh Bình 0.95x)",
+      "requiredAssets": [
+        "naica-scene1-hook"
+      ],
+      "geographicAccuracyNotes": "Chihuahua, miền bắc Mexico."
+    },
+    {
+      "sceneId": "naica-scene-2-location",
+      "beatSummary": "Định vị Naica, Chihuahua trên bản đồ Mexico & ảnh vệ tinh NASA/ASTER thật",
+      "layoutNotes": "Ảnh vệ tinh NASA ASTER thật của mỏ Naica làm nền 2.5D, khung bản đồ D3-geo Mexico nhỏ tinh tế góc trái",
+      "motionNotes": "Zoom mượt vào tọa độ 27,8°B 105,5°T cùng mốc năm phát hiện 2000",
+      "narrativePurpose": "Neo vị trí địa lý thật và mốc phát hiện năm 2000",
+      "visualStorytellingObjective": "Kết hợp ảnh vệ tinh thật của NASA với dữ liệu bản đồ chính xác",
+      "mainSubject": "Ảnh vệ tinh NASA ASTER vùng mỏ Naica + bản đồ Mexico",
+      "environment": "Địa hình núi đá vôi và sa mạc Chihuahua từ quỹ đạo",
+      "foreground": "Đường định vị tọa độ và nhãn Chihuahua, Mexico • 2000",
+      "midground": "Ảnh vệ tinh NASA ASTER (Public Domain)",
+      "background": "Khung nền địa lý tối sâu",
+      "visualMetaphor": "Thu phóng từ bản đồ thế giới xuống tâm mỏ Naica",
+      "cameraShot": "top-down",
+      "cameraMovement": "Slow zoom-in về tâm mỏ Naica",
+      "objectAnimation": "Vòng radar định vị lan tỏa tại tọa độ Naica",
+      "secondaryAnimation": "Bản đồ Mexico highlight bằng d3-geo",
+      "lighting": "Ánh sáng vệ tinh khoa học sắc nét",
+      "colorPalette": [
+        "#0B1D2A",
+        "#34D399",
+        "#F59E0B",
+        "#F8FAFC"
+      ],
+      "onScreenText": [
+        "Chihuahua, Mexico",
+        "Phát hiện năm 2000",
+        "Ảnh vệ tinh thật: NASA/ASTER (Public Domain)"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/real-naica-aster-nasa.jpg"
+      ],
+      "assetReferences": [
+        "naica-real-aster-nasa"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Slide/fade xuống lòng đất",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-real-aster-nasa"
+      ],
+      "geographicAccuracyNotes": "Ảnh vệ tinh ASTER chụp ngày 16/02/2004, tọa độ 27,8°B 105,5°T."
+    },
+    {
+      "sceneId": "naica-scene-3-descent",
+      "beatSummary": "Hành trình đi sâu 300 mét qua mặt cắt địa chất",
+      "layoutNotes": "Mặt cắt địa chất 2.5D từ mặt sa mạc xuống -300 m và khối magma bên dưới, thước đo độ sâu chạy dọc mép phải",
+      "motionNotes": "Camera pan từ trên xuống dưới (vertical descent) đồng bộ thước độ sâu 0 m → -300 m",
+      "narrativePurpose": "Minh họa độ sâu 300 m và cấu trúc đá vôi + magma ngầm",
+      "visualStorytellingObjective": "Cho khán giả cảm nhận hành trình xuống sâu dưới lòng đất",
+      "mainSubject": "Mặt cắt địa chất núi Naica từ bề mặt tới độ sâu 300 m",
+      "environment": "Các tầng đá vôi, giếng mỏ và khoang hang trên khối magma",
+      "foreground": "Thước đo độ sâu động 0 m → -300 m",
+      "midground": "Mặt cắt địa chất bán hiện thực",
+      "background": "Ánh đỏ cam âm ỉ từ khối magma sâu bên dưới",
+      "visualMetaphor": "Lặn sâu vào lòng Trái Đất",
+      "cameraShot": "tracking",
+      "cameraMovement": "Vertical pan xuống sâu từ bề mặt tới hang pha lê",
+      "objectAnimation": "Chỉ báo độ sâu trượt từ 0 m đến -300 m",
+      "secondaryAnimation": "Hơi nóng bốc nhẹ từ vùng magma",
+      "lighting": "Chuyển dần từ ánh hoàng hôn sa mạc sang ánh ấm lòng đất",
+      "colorPalette": [
+        "#1C1917",
+        "#78350F",
+        "#F97316",
+        "#FEF08A"
+      ],
+      "onScreenText": [
+        "-300 m",
+        "Tầng đá vôi",
+        "Khối magma ngầm"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene3-geological-shaft.png"
+      ],
+      "assetReferences": [
+        "naica-scene3-geology"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Cross-fade vào bên trong hang động",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene3-geology"
+      ],
+      "scientificAccuracyNotes": "Mặt cắt minh họa khoa học, không vẽ đúng tỷ lệ thực tế."
+    },
+    {
+      "sceneId": "naica-scene-4-crystals",
+      "beatSummary": "Khám phá cận cảnh rừng tinh thể selenite trong mờ",
+      "layoutNotes": "Cận cảnh những cột tinh thể thạch cao selenite đan chéo toàn khung hình",
+      "motionNotes": "Camera pan ngang chậm phô diễn kết cấu trong mờ và ánh sáng khúc xạ",
+      "narrativePurpose": "Giới thiệu chất liệu thạch cao selenite (CaSO4·2H2O)",
+      "visualStorytellingObjective": "Làm nổi bật độ trong mờ, mặt phẳng tinh thể và sự đồ sộ",
+      "mainSubject": "Rừng tinh thể selenite khổng lồ",
+      "environment": "Khoang hang Naica",
+      "foreground": "Hạt bụi sáng lấp lánh",
+      "midground": "Cột tinh thể selenite chi tiết",
+      "background": "Chiều sâu hang động mờ sương",
+      "visualMetaphor": "Thánh đường khoáng vật ngoài hành tinh",
+      "cameraShot": "medium",
+      "cameraMovement": "Slow horizontal pan + subtle zoom",
+      "objectAnimation": "Ánh sáng khúc xạ quét nhẹ trên mặt tinh thể",
+      "secondaryAnimation": "Bụi khoáng trôi chậm",
+      "lighting": "Ánh sáng tự nhiên dịu phản chiếu trên các cạnh tinh thể",
+      "colorPalette": [
+        "#0F172A",
+        "#D97706",
+        "#FEF3C7",
+        "#E2E8F0"
+      ],
+      "onScreenText": [
+        "Thạch cao Selenite (CaSO₄·2H₂O)"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene4-giant-crystals.png"
+      ],
+      "assetReferences": [
+        "naica-scene4-crystals"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade sang cảnh so sánh kích thước với con người",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene4-crystals"
+      ],
+      "scientificAccuracyNotes": "Tinh thể selenite là biến thể trong suốt/bán trong suốt của thạch cao."
+    },
+    {
+      "sceneId": "naica-scene-5-scale",
+      "beatSummary": "So sánh kích thước tinh thể 11–12 m với nhà thám hiểm",
+      "layoutNotes": "Nhà thám hiểm nhỏ bé đứng cạnh cột tinh thể khổng lồ, đường thước đo mảnh 11–12 m và ~55 tấn",
+      "motionNotes": "Dolly-out nhẹ để lộ hết chiều dài đồ sộ của cột pha lê",
+      "narrativePurpose": "Giúp người xem hình dung kích thước thật sự của tinh thể",
+      "visualStorytellingObjective": "Đặt con người cạnh tinh thể kèm đường thước đo mảnh thay cho biểu đồ khô khan",
+      "mainSubject": "Nhà thám hiểm trong bộ đồ làm mát cạnh tinh thể 12 m",
+      "environment": "Khoang chính Hang Pha Lê",
+      "foreground": "Đường đo kích thước SVG mảnh",
+      "midground": "Cột tinh thể 12 m & nhà thám hiểm ~1,7 m",
+      "background": "Sương hang sâu",
+      "visualMetaphor": "Con người nhỏ bé giữa những cột khổng lồ tự nhiên",
+      "cameraShot": "wide",
+      "cameraMovement": "Slow dolly-out",
+      "objectAnimation": "Thước đo chiều dài 11–12 m vẽ dần theo cột tinh thể",
+      "secondaryAnimation": "Ánh đèn pin và bụi ẩm chuyển động nhẹ",
+      "lighting": "Tương phản đèn đội đầu và ánh sáng ấm hang động",
+      "colorPalette": [
+        "#0C0A09",
+        "#EA580C",
+        "#FDE68A",
+        "#94A3B8"
+      ],
+      "onScreenText": [
+        "11 – 12 m",
+        "Đường kính > 1 m • Nặng ~55 tấn"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene5-human-scale.png"
+      ],
+      "assetReferences": [
+        "naica-scene5-scale"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade sang môi trường nhiệt độ & độ ẩm cực đoan",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene5-scale"
+      ],
+      "scientificAccuracyNotes": "Tinh thể lớn nhất đo được dài ~11–12 m, nặng khoảng 55 tấn."
+    },
+    {
+      "sceneId": "naica-scene-6-environment",
+      "beatSummary": "Môi trường khắc nghiệt 58°C & độ ẩm gần 100%",
+      "layoutNotes": "Không gian ngập hơi nóng và giọt ngưng tụ, chỉ báo mảnh 58°C và 90–99% độ ẩm",
+      "motionNotes": "Hơi nóng bốc lên liên tục, camera đẩy chậm tạo cảm giác ngột ngạt",
+      "narrativePurpose": "Giải thích vì sao con người chỉ chịu được vài phút nếu không có đồ bảo hộ",
+      "visualStorytellingObjective": "Truyền cảm giác nóng ẩm ngột ngạt bằng sương dày và ánh hổ phách",
+      "mainSubject": "Cột tinh thể ướt sương trong hơi nóng dày đặc",
+      "environment": "Khoang hang nhiệt độ 58°C",
+      "foreground": "Làn hơi nóng mờ bốc lên",
+      "midground": "Bề mặt tinh thể đọng hơi ẩm",
+      "background": "Sương cam đậm sâu thẳm",
+      "visualMetaphor": "Phòng xông hơi địa ngục giữa lòng đất",
+      "cameraShot": "close-up",
+      "cameraMovement": "Slow oppressive push-in",
+      "objectAnimation": "Bộ đếm nhiệt độ tăng tới 58°C và độ ẩm ~100%",
+      "secondaryAnimation": "Hơi nước và hạt ẩm bay lên chậm",
+      "lighting": "Ánh sáng hổ phách nóng rực",
+      "colorPalette": [
+        "#1C0A00",
+        "#EA580C",
+        "#FBBF24",
+        "#FEF3C7"
+      ],
+      "onScreenText": [
+        "58 °C",
+        "Độ ẩm 90 – 99%"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene6-extreme-environment.png"
+      ],
+      "assetReferences": [
+        "naica-scene6-environment"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Cross-fade sang quá trình kết tinh thủy nhiệt dưới nước",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene6-environment"
+      ],
+      "scientificAccuracyNotes": "Nhiệt độ hang dao động 45–58°C, độ ẩm 90–99%."
+    },
+    {
+      "sceneId": "naica-scene-7-formation",
+      "beatSummary": "Quá trình kết tinh thủy nhiệt siêu chậm suốt hàng trăm nghìn năm",
+      "layoutNotes": "Cảnh ngập nước thủy nhiệt giàu khoáng, hoạt ảnh vector tinh thể lớn dần và dòng nhiệt 54–58°C từ magma",
+      "motionNotes": "Hoạt ảnh phát triển tinh thể (crystal growth) kết hợp hạt khoáng lơ lửng trong nước",
+      "narrativePurpose": "Giải thích cơ chế khoa học của García-Ruiz (2007, 2011)",
+      "visualStorytellingObjective": "Cho thấy vai trò của nước giàu thạch cao và nhiệt độ ổn định 54–58°C",
+      "mainSubject": "Hang ngập nước khoáng thủy nhiệt với tinh thể đang lớn dần",
+      "environment": "Khoang ngầm ngập nước nóng giàu canxi sunfat",
+      "foreground": "Hạt khoáng chất phát sáng nhẹ trôi lên",
+      "midground": "Cột tinh thể phát triển dần theo thanh thời gian hàng trăm nghìn năm",
+      "background": "Ánh sáng thủy nhiệt xanh ngọc – hổ phách",
+      "visualMetaphor": "Vườn ươm khoáng vật vận hành hàng trăm nghìn năm",
+      "cameraShot": "medium",
+      "cameraMovement": "Slow upward tilt/zoom theo chiều phát triển tinh thể",
+      "objectAnimation": "Hoạt ảnh vector đường viền tinh thể vươn dài dần + mốc 54–58°C",
+      "secondaryAnimation": "Bọt khí & ion khoáng trôi nổi trong nước",
+      "lighting": "Ánh sáng xuyên nước xanh ngọc kết hợp nguồn nhiệt cam đáy hang",
+      "colorPalette": [
+        "#042F2E",
+        "#0D9488",
+        "#F59E0B",
+        "#FEF08A"
+      ],
+      "onScreenText": [
+        "54 – 58 °C ổn định",
+        "Hàng trăm nghìn năm kết tinh"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene7-hydrothermal-growth.png"
+      ],
+      "assetReferences": [
+        "naica-scene7-formation"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade sang toàn cảnh kết thúc",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene7-formation"
+      ],
+      "scientificAccuracyNotes": "Nước bão hòa nhẹ ở 54–58°C cho phép anhydrite chuyển hóa chậm sang gypsum selenite."
+    },
+    {
+      "sceneId": "naica-scene-8-finale",
+      "beatSummary": "Kết thúc điện ảnh — Thánh đường pha lê Naica kỳ vĩ",
+      "layoutNotes": "Toàn cảnh thánh đường pha lê phát sáng dịu, dòng nguồn khoa học và ghi chú minh họa tinh tế góc trên",
+      "motionNotes": "Slow dolly-out đầy chất thơ kết thúc tập 01",
+      "narrativePurpose": "Đọng lại cảm giác kỳ vĩ và ghi nhận nguồn khoa học chuẩn xác",
+      "visualStorytellingObjective": "Kết thúc bằng khung hình phim tài liệu đẳng cấp, không dùng slide chữ Outro",
+      "mainSubject": "Toàn cảnh Hang Pha Lê Naica",
+      "environment": "Thánh đường tinh thể ngầm huyền ảo",
+      "foreground": "Bụi sáng dịu",
+      "midground": "Những cột pha lê khổng lồ đan chéo",
+      "background": "Chiều sâu hang động mờ sương",
+      "visualMetaphor": "Thế giới ẩn giấu kỳ vĩ dưới lòng Trái Đất",
+      "cameraShot": "wide",
+      "cameraMovement": "Slow dolly-out",
+      "objectAnimation": "Ánh sáng thở nhẹ và fade-out êm cuối phim",
+      "secondaryAnimation": "Bụi khoáng lấp lánh chậm",
+      "lighting": "Ánh sáng vàng-trắng điện ảnh hài hòa",
+      "colorPalette": [
+        "#090D16",
+        "#D97706",
+        "#FEF08A",
+        "#F8FAFC"
+      ],
+      "onScreenText": [
+        "Nguồn: García-Ruiz et al. (Geology 2007, PNAS 2011) • NASA/ASTER"
+      ],
+      "requiredImageAssets": [
+        "images/ep01-naica-crystal-cave/scene8-finale-cathedral.png"
+      ],
+      "assetReferences": [
+        "naica-scene8-finale"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered",
+      "transition": "Fade-out cuối phim",
+      "audioTiming": "Đồng bộ FFprobe thực tế",
+      "requiredAssets": [
+        "naica-scene8-finale"
+      ],
+      "scientificAccuracyNotes": "Ghi rõ ảnh vệ tinh NASA là tư liệu thật, các cảnh hang động là minh họa khoa học tái dựng bằng AI."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "naica-scene-1-hook",
+      "name": "Scene 1 — Hook: Cung Điện Pha Lê",
+      "startFrame": 0,
+      "durationInFrames": 226,
+      "narration": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút.",
+      "visualDescription": "Cột tinh thể selenite khổng lồ trong mờ hiện lên trong bóng tối và sương ẩm lòng đất.",
+      "components": [
+        "CinematicScene25D",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.12,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene1-hook"
+      ]
+    },
+    {
+      "id": "naica-scene-2-location",
+      "name": "Scene 2 — Vị Trí: Chihuahua, Mexico",
+      "startFrame": 226,
+      "durationInFrames": 254,
+      "narration": "Đó là hang Naica, nằm tại bang Chihuahua ở miền bắc Mexico, được các thợ mỏ tình cờ phát hiện vào năm 2000 khi đang đào đường hầm thông gió.",
+      "visualDescription": "Ảnh vệ tinh NASA ASTER thật của mỏ Naica kết hợp bản đồ D3-geo Mexico định vị bang Chihuahua và mốc năm 2000.",
+      "components": [
+        "CinematicScene25D",
+        "WorldMap",
+        "CountryHighlight",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.14,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-real-aster-nasa"
+      ]
+    },
+    {
+      "id": "naica-scene-3-descent",
+      "name": "Scene 3 — Hành Trình Xuống Độ Sâu 300 m",
+      "startFrame": 480,
+      "durationInFrames": 244,
+      "narration": "Để chạm tới kỳ quan này, ta phải đi sâu khoảng 300 mét xuống dưới lớp đá vôi, nơi một khối magma ngầm vẫn đang âm ỉ tỏa nhiệt.",
+      "visualDescription": "Animation mặt cắt địa chất đi xuống từ bề mặt sa mạc qua tầng đá vôi tới độ sâu -300 m trên khối magma ngầm.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "pan-down",
+        "fromScale": 1.08,
+        "toScale": 1.16,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 48,
+        "toY": -48
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene3-geology"
+      ]
+    },
+    {
+      "id": "naica-scene-4-crystals",
+      "name": "Scene 4 — Tinh Thể Thạch Cao Selenite Khổng Lồ",
+      "startFrame": 724,
+      "durationInFrames": 226,
+      "narration": "Trước mắt hiện ra hàng trăm cột tinh thể thạch cao selenite trong mờ, đan chéo nhau tạo nên một không gian kỳ ảo như ở hành tinh khác.",
+      "visualDescription": "Cận cảnh điện ảnh rừng tinh thể thạch cao selenite trong mờ với ánh sáng khúc xạ và bụi khoáng.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "pan-right",
+        "fromScale": 1.04,
+        "toScale": 1.12,
+        "fromX": 24,
+        "toX": -24,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene4-crystals"
+      ]
+    },
+    {
+      "id": "naica-scene-5-scale",
+      "name": "Scene 5 — So Sánh Kích Thước Với Con Người",
+      "startFrame": 950,
+      "durationInFrames": 244,
+      "narration": "Nhiều tinh thể dài tới 11 đến 12 mét, dày hơn một mét và nặng hàng chục tấn, khiến một nhà thám hiểm trưởng thành trở nên vô cùng nhỏ bé.",
+      "visualDescription": "Nhà thám hiểm trong bộ đồ làm mát đứng cạnh cột tinh thể 11–12 m kèm thước đo mảnh trực quan.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "snappy",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-out",
+        "fromScale": 1.12,
+        "toScale": 1.02,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene5-scale"
+      ]
+    },
+    {
+      "id": "naica-scene-6-environment",
+      "name": "Scene 6 — Môi Trường 58°C Khắc Nghiệt",
+      "startFrame": 1194,
+      "durationInFrames": 289,
+      "narration": "Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt. Nhiệt độ trong hang có thể lên tới 58 độ C với độ ẩm gần 100%, đòi hỏi bộ đồ làm mát chuyên dụng.",
+      "visualDescription": "Khoang hang ngập hơi nóng và độ ẩm gần bão hòa, hiển thị tối giản 58°C và 90–99% độ ẩm.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1.02,
+        "toScale": 1.12,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene6-environment"
+      ]
+    },
+    {
+      "id": "naica-scene-7-formation",
+      "name": "Scene 7 — Quá Trình Hình Thành Tinh Thể",
+      "startFrame": 1483,
+      "durationInFrames": 307,
+      "narration": "Suốt hàng trăm nghìn năm, hang bị ngập trong nước khoáng giàu thạch cao ở mức nhiệt ổn định quanh 54 đến 58 độ C, giúp tinh thể lớn lên cực chậm đến kích thước phi thường.",
+      "visualDescription": "Cảnh ngập nước thủy nhiệt giàu khoáng kết hợp hoạt ảnh tinh thể phát triển dần qua hàng trăm nghìn năm.",
+      "components": [
+        "CinematicScene25D",
+        "DocumentaryLabel",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "smooth",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.1,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 16,
+        "toY": -16
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "assets": [
+        "naica-scene7-formation"
+      ]
+    },
+    {
+      "id": "naica-scene-8-finale",
+      "name": "Scene 8 — Kết Thúc: Kiệt Tác Địa Chất",
+      "startFrame": 1790,
+      "durationInFrames": 211,
+      "narration": "Một kiệt tác địa chất hiếm có của Trái Đất, nhắc ta rằng ngay dưới chân mình vẫn còn những thế giới kỳ vĩ chưa từng tưởng tượng.",
+      "visualDescription": "Góc nhìn rộng lùi chậm qua thánh đường pha lê Naica phát sáng dịu kèm trích dẫn nguồn khoa học.",
+      "components": [
+        "CinematicScene25D",
+        "SceneTransition"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 5
+      },
+      "camera": {
+        "type": "zoom-out",
+        "fromScale": 1.12,
+        "toScale": 1,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 14
+      },
+      "assets": [
+        "naica-scene8-finale"
+      ]
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 0.95,
+    "provider": "vieneu-tts",
+    "segments": [
+      {
+        "sceneId": "naica-scene-1-hook",
+        "text": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút.",
+        "normalizedText": "Ẩn sâu dưới lòng sa mạc Mexico là một cung điện pha lê khổng lồ, nơi con người chỉ có thể tồn tại vài phút.",
+        "startFrame": 10,
+        "durationInFrames": 202
+      },
+      {
+        "sceneId": "naica-scene-2-location",
+        "text": "Đó là hang Naica, nằm tại bang Chihuahua ở miền bắc Mexico, được các thợ mỏ tình cờ phát hiện vào năm 2000 khi đang đào đường hầm thông gió.",
+        "normalizedText": "Đó là hang Naica, nằm tại bang Chihuahua ở miền bắc Mexico, được các thợ mỏ tình cờ phát hiện vào năm 2000 khi đang đào đường hầm thông gió.",
+        "startFrame": 236,
+        "durationInFrames": 230
+      },
+      {
+        "sceneId": "naica-scene-3-descent",
+        "text": "Để chạm tới kỳ quan này, ta phải đi sâu khoảng 300 mét xuống dưới lớp đá vôi, nơi một khối magma ngầm vẫn đang âm ỉ tỏa nhiệt.",
+        "normalizedText": "Để chạm tới kỳ quan này, ta phải đi sâu khoảng 300 mét xuống dưới lớp đá vôi, nơi một khối magma ngầm vẫn đang âm ỉ tỏa nhiệt.",
+        "startFrame": 490,
+        "durationInFrames": 220
+      },
+      {
+        "sceneId": "naica-scene-4-crystals",
+        "text": "Trước mắt hiện ra hàng trăm cột tinh thể thạch cao selenite trong mờ, đan chéo nhau tạo nên một không gian kỳ ảo như ở hành tinh khác.",
+        "normalizedText": "Trước mắt hiện ra hàng trăm cột tinh thể thạch cao selenite trong mờ, đan chéo nhau tạo nên một không gian kỳ ảo như ở hành tinh khác.",
+        "startFrame": 734,
+        "durationInFrames": 202
+      },
+      {
+        "sceneId": "naica-scene-5-scale",
+        "text": "Nhiều tinh thể dài tới 11 đến 12 mét, dày hơn một mét và nặng hàng chục tấn, khiến một nhà thám hiểm trưởng thành trở nên vô cùng nhỏ bé.",
+        "normalizedText": "Nhiều tinh thể dài tới 11 đến 12 mét, dày hơn một mét và nặng hàng chục tấn, khiến một nhà thám hiểm trưởng thành trở nên vô cùng nhỏ bé.",
+        "startFrame": 960,
+        "durationInFrames": 220
+      },
+      {
+        "sceneId": "naica-scene-6-environment",
+        "text": "Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt. Nhiệt độ trong hang có thể lên tới 58 độ C với độ ẩm gần 100%, đòi hỏi bộ đồ làm mát chuyên dụng.",
+        "normalizedText": "Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt. Nhiệt độ trong hang có thể lên tới 58 độ C với độ ẩm gần 100 phần trăm, đòi hỏi bộ đồ làm mát chuyên dụng.",
+        "startFrame": 1204,
+        "durationInFrames": 265
+      },
+      {
+        "sceneId": "naica-scene-7-formation",
+        "text": "Suốt hàng trăm nghìn năm, hang bị ngập trong nước khoáng giàu thạch cao ở mức nhiệt ổn định quanh 54 đến 58 độ C, giúp tinh thể lớn lên cực chậm đến kích thước phi thường.",
+        "normalizedText": "Suốt hàng trăm nghìn năm, hang bị ngập trong nước khoáng giàu thạch cao ở mức nhiệt ổn định quanh 54 đến 58 độ C, giúp tinh thể lớn lên cực chậm đến kích thước phi thường.",
+        "startFrame": 1493,
+        "durationInFrames": 283
+      },
+      {
+        "sceneId": "naica-scene-8-finale",
+        "text": "Một kiệt tác địa chất hiếm có của Trái Đất, nhắc ta rằng ngay dưới chân mình vẫn còn những thế giới kỳ vĩ chưa từng tưởng tượng.",
+        "normalizedText": "Một kiệt tác địa chất hiếm có của Trái Đất, nhắc ta rằng ngay dưới chân mình vẫn còn những thế giới kỳ vĩ chưa từng tưởng tượng.",
+        "startFrame": 1800,
+        "durationInFrames": 187
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "vo-naica-scene-1-hook",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-1-hook.mp3",
+      "startFrame": 10,
+      "durationInFrames": 202,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-2-location",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-2-location.mp3",
+      "startFrame": 236,
+      "durationInFrames": 230,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-3-descent",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-3-descent.mp3",
+      "startFrame": 490,
+      "durationInFrames": 220,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-4-crystals",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-4-crystals.mp3",
+      "startFrame": 734,
+      "durationInFrames": 202,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-5-scale",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-5-scale.mp3",
+      "startFrame": 960,
+      "durationInFrames": 220,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-6-environment",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-6-environment.mp3",
+      "startFrame": 1204,
+      "durationInFrames": 265,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-7-formation",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-7-formation.mp3",
+      "startFrame": 1493,
+      "durationInFrames": 283,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-naica-scene-8-finale",
+      "type": "voiceover",
+      "src": "audio/ep01-naica-crystal-cave/naica-scene-8-finale.mp3",
+      "startFrame": 1800,
+      "durationInFrames": 187,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "naica-scene-1-hook-sub-1",
+      "startFrame": 10,
+      "endFrame": 132,
+      "text": "Ẩn sâu dưới lòng sa mạc Mexico\nlà một cung điện pha lê khổng lồ,",
+      "highlights": [
+        "pha lê khổng lồ",
+        "Mexico"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-1-hook-sub-2",
+      "startFrame": 132,
+      "endFrame": 212,
+      "text": "nơi con người chỉ có thể tồn tại vài phút.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-2-location-sub-1",
+      "startFrame": 236,
+      "endFrame": 334,
+      "text": "Đó là hang Naica, nằm tại bang\nChihuahua ở miền bắc Mexico,",
+      "highlights": [
+        "Mexico",
+        "Naica",
+        "Chihuahua"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-2-location-sub-2",
+      "startFrame": 334,
+      "endFrame": 466,
+      "text": "được các thợ mỏ tình cờ phát hiện vào năm\n2000 khi đang đào đường hầm thông gió.",
+      "highlights": [
+        "2000"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-3-descent-sub-1",
+      "startFrame": 490,
+      "endFrame": 532,
+      "text": "Để chạm tới kỳ quan này,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-3-descent-sub-2",
+      "startFrame": 532,
+      "endFrame": 624,
+      "text": "ta phải đi sâu khoảng 300\nmét xuống dưới lớp đá vôi,",
+      "highlights": [
+        "300 mét"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-3-descent-sub-3",
+      "startFrame": 624,
+      "endFrame": 709,
+      "text": "nơi một khối magma ngầm\nvẫn đang âm ỉ tỏa nhiệt.",
+      "highlights": [
+        "magma"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-4-crystals-sub-1",
+      "startFrame": 734,
+      "endFrame": 839,
+      "text": "Trước mắt hiện ra hàng trăm cột tinh\nthể thạch cao selenite trong mờ,",
+      "highlights": [
+        "selenite",
+        "tinh thể"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-4-crystals-sub-2",
+      "startFrame": 839,
+      "endFrame": 936,
+      "text": "đan chéo nhau tạo nên một không\ngian kỳ ảo như ở hành tinh khác.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-5-scale-sub-1",
+      "startFrame": 960,
+      "endFrame": 1083,
+      "text": "Nhiều tinh thể dài tới 11 đến 12 mét,\ndày hơn một mét và nặng hàng chục tấn,",
+      "highlights": [
+        "tinh thể",
+        "11 đến 12 mét",
+        "hàng chục tấn"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-5-scale-sub-2",
+      "startFrame": 1083,
+      "endFrame": 1180,
+      "text": "khiến một nhà thám hiểm trưởng\nthành trở nên vô cùng nhỏ bé.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-6-environment-sub-1",
+      "startFrame": 1204,
+      "endFrame": 1281,
+      "text": "Nhưng vẻ đẹp ấy lại cực kỳ khắc nghiệt.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-6-environment-sub-2",
+      "startFrame": 1281,
+      "endFrame": 1403,
+      "text": "Nhiệt độ trong hang có thể lên\ntới 58 độ C với độ ẩm gần 100%,",
+      "highlights": [
+        "58 độ C",
+        "100%"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-6-environment-sub-3",
+      "startFrame": 1403,
+      "endFrame": 1469,
+      "text": "đòi hỏi bộ đồ làm mát chuyên dụng.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-7-formation-sub-1",
+      "startFrame": 1493,
+      "endFrame": 1535,
+      "text": "Suốt hàng trăm nghìn năm,",
+      "highlights": [
+        "hàng trăm nghìn năm"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-7-formation-sub-2",
+      "startFrame": 1535,
+      "endFrame": 1681,
+      "text": "hang bị ngập trong nước khoáng giàu thạch\ncao ở mức nhiệt ổn định quanh 54 đến 58 độ C,",
+      "highlights": [
+        "58 độ C",
+        "54 đến 58 độ C"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-7-formation-sub-3",
+      "startFrame": 1681,
+      "endFrame": 1776,
+      "text": "giúp tinh thể lớn lên cực chậm\nđến kích thước phi thường.",
+      "highlights": [
+        "tinh thể"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-8-finale-sub-1",
+      "startFrame": 1800,
+      "endFrame": 1863,
+      "text": "Một kiệt tác địa chất\nhiếm có của Trái Đất,",
+      "highlights": [
+        "kiệt tác địa chất"
+      ],
+      "precision": "estimated"
+    },
+    {
+      "id": "naica-scene-8-finale-sub-2",
+      "startFrame": 1863,
+      "endFrame": 1987,
+      "text": "nhắc ta rằng ngay dưới chân mình vẫn còn\nnhững thế giới kỳ vĩ chưa từng tưởng tượng.",
+      "highlights": [],
+      "precision": "estimated"
+    }
+  ],
+  "assets": [
+    {
+      "id": "naica-real-aster-nasa",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/real-naica-aster-nasa.jpg",
+      "license": "Public Domain (NASA/METI/AIST/Japan Space Systems & U.S./Japan ASTER Science Team)",
+      "attribution": "NASA/ASTER Science Team (Wikimedia Commons)"
+    },
+    {
+      "id": "naica-scene1-hook",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene1-hook-crystals.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene3-geology",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene3-geological-shaft.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene4-crystals",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene4-giant-crystals.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene5-scale",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene5-human-scale.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene6-environment",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene6-extreme-environment.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene7-formation",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene7-hydrothermal-growth.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    },
+    {
+      "id": "naica-scene8-finale",
+      "type": "image",
+      "path": "images/ep01-naica-crystal-cave/scene8-finale-cathedral.png",
+      "license": "AI-Generated Illustration (Antigravity image-generator)"
+    }
+  ],
+  "renderConfig": {
+    "compositionId": "NaicaCrystalCaveEp01",
+    "outputFile": "output/ep01-naica-crystal-cave/ep01-naica-crystal-cave.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "geography",
+    "enableSubtitles": true,
+    "burnInSubtitles": true,
+    "exportSRT": true,
+    "exportSubtitleJSON": true,
+    "subtitleMode": "minimal",
+    "enableAudio": true
+  }
+}

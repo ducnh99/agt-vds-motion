@@ -1,0 +1,1227 @@
+{
+  "id": "episode-003-lake-natron",
+  "title": "Hồ Natron – Hồ Nước Đỏ Như Máu Tại Châu Phi",
+  "description": "Cinematic Hybrid Animated Documentary về Hồ Natron (Tanzania) — giải mã khoa học đằng sau màu nước đỏ, cơ chế bốc hơi cô đặc khoáng từ núi lửa Ol Doinyo Lengai, sự thật về bảo tồn xác động vật và hệ sinh thái sinh sản của 75% quần thể chim hồng hạc nhỏ toàn cầu.",
+  "category": "nature",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 2700,
+  "research": {
+    "summary": "Hồ Natron nằm ở miền bắc Tanzania sát biên giới Kenya trong Đới tách giãn Đông Phi. Nước rửa trôi khoáng natri cacbonat từ khu vực núi lửa Ol Doinyo Lengai vào lưu vực kín, bốc hơi mạnh làm tăng độ kiềm (pH có thể lên tới ~10,5 ở vùng cô đặc). Vi sinh vật ưa mặn Haloarchaea và vi khuẩn lam Arthrospira tạo sắc tố carotenoid đỏ/hồng. Đây là khu vực sinh sản trọng yếu của khoảng 75% quần thể chim hồng hạc nhỏ (Phoeniconaias minor) toàn cầu.",
+    "keyFacts": [
+      {
+        "claim": "Hồ Natron nằm tại miền bắc Tanzania, sát biên giới Kenya trong Đới tách giãn Đông Phi (Ramsar 2001).",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "ramsar-natron",
+          "nasa-natron"
+        ]
+      },
+      {
+        "claim": "Ol Doinyo Lengai là núi lửa natrocarbonatite đang hoạt động góp phần cung cấp khoáng giàu natri cacbonat cho lưu vực kín.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "gvp-lengai"
+        ]
+      },
+      {
+        "claim": "Màu đỏ/hồng do sắc tố carotenoid từ vi sinh vật ưa mặn Haloarchaea và vi khuẩn lam Arthrospira, thay đổi theo mùa và độ mặn.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "nasa-natron"
+        ]
+      },
+      {
+        "claim": "Hồ là nơi sinh sản thường xuyên của khoảng 75% quần thể chim hồng hạc nhỏ toàn cầu (IUCN / BirdLife).",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "iucn-flamingo"
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "misconceptions": [
+      "Hồ Natron không biến động vật sống chạm vào nước thành đá ngay lập tức; muối natri cacbonat kết tinh dần giúp bảo tồn xác động vật đã chết tự nhiên."
+    ]
+  },
+  "references": [
+    {
+      "id": "ramsar-natron",
+      "title": "Lake Natron Basin — Ramsar Wetland of International Importance (#1080)",
+      "source": "Ramsar Sites Information Service (2001)",
+      "url": "https://rsis.ramsar.org/ris/1080",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nasa-natron",
+      "title": "Lake Natron, Tanzania — Earth Observatory Imagery",
+      "source": "NASA Earth Observatory (Public Domain)",
+      "url": "https://earthobservatory.nasa.gov/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "gvp-lengai",
+      "title": "Ol Doinyo Lengai — Natrocarbonatite Volcanism",
+      "source": "Smithsonian Global Volcanism Program",
+      "url": "https://volcano.si.edu/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "iucn-flamingo",
+      "title": "Phoeniconaias minor (Lesser Flamingo) — Conservation Assessment",
+      "source": "IUCN Red List / BirdLife International",
+      "url": "https://www.iucnredlist.org/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống.",
+    "segments": [
+      {
+        "id": "seg-natron-01-hook",
+        "title": "Cảnh 01 — Mở Đầu: Hồ Nước Đỏ Giữa Châu Phi",
+        "narration": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Mặt hồ Natron đỏ với các đường vân muối nhìn từ trên cao và thung lũng khô cằn Đông Phi"
+      },
+      {
+        "id": "seg-natron-02-globe",
+        "title": "Cảnh 02 — Quả Địa Cầu 3D & Đới Tách Giãn Đông Phi",
+        "narration": "Đó là hồ Natron ở miền bắc Tanzania, sát biên giới Kenya, nằm sâu trong hệ thống Đới tách giãn Đông Phi rộng lớn.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Quả địa cầu 3D d3-geo zoom liên tục vào hồ Natron và hòa sang ảnh vệ tinh màu thật"
+      },
+      {
+        "id": "seg-natron-03-evaporation",
+        "title": "Cảnh 03 — Ol Doinyo Lengai & Quá Trình Bốc Hơi Cô Đặc",
+        "narration": "Nằm cạnh núi lửa Ol Doinyo Lengai giàu natri cacbonat, nước chảy vào lưu vực kín này không có lối thoát. Nắng gắt làm nước bốc hơi mạnh, tích tụ muối kiềm đẩy độ pH tại nhiều vùng lên tới khoảng 10,5.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Núi lửa Ol Doinyo Lengai và mặt cắt địa chất lưu vực bốc hơi cô đặc khoáng chất"
+      },
+      {
+        "id": "seg-natron-04-microscopic",
+        "title": "Cảnh 04 — Vi Sinh Vật Ưa Mặn & Sắc Tố Đỏ",
+        "narration": "Màu đỏ hay hồng của hồ không phải lúc nào cũng giống nhau, mà do các vi sinh vật ưa mặn như Haloarchaea và vi khuẩn lam Arthrospira sinh sôi, tạo ra sắc tố carotenoid chống lại nắng gắt.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thật mặt hồ đỏ chuyển sang góc nhìn vi mô minh họa vi sinh vật ưa mặn"
+      },
+      {
+        "id": "seg-natron-05-crystallization",
+        "title": "Cảnh 05 — Giải Mã Hiện Tượng Bảo Tồn Khoáng Chất",
+        "narration": "Hồ Natron không hề biến sinh vật sống thành đá ngay lập tức. Khi chim hay dơi chết tự nhiên rơi xuống nước kiềm mặn, muối natri cacbonat kết tinh dần giúp bảo tồn xác giống như quá trình ướp muối.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Bờ muối kiềm hồ Natron kết hợp mô phỏng kết tinh tinh thể natri cacbonat bảo tồn tự nhiên"
+      },
+      {
+        "id": "seg-natron-06-flamingos-feed",
+        "title": "Cảnh 06 — Đàn Chim Hồng Hạc Nhỏ & Chuỗi Thức Ăn",
+        "narration": "Điều bất ngờ là giữa môi trường khắc nghiệt ấy, hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính lớp vi khuẩn lam Arthrospira giàu dinh dưỡng và sắc tố.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Đàn chim hồng hạc nhỏ kiếm ăn trên vùng nước cạn hồ Natron kết hợp animation chuỗi thức ăn"
+      },
+      {
+        "id": "seg-natron-07-sanctuary",
+        "title": "Cảnh 07 — Pháo Đài Sinh Sản Của 75% Quần Thể",
+        "narration": "Vùng nước kiềm ăn mòn đóng vai trò như một hào bảo vệ tự nhiên ngăn thú săn mồi, biến hồ Natron thành nơi sinh sản trọng yếu của khoảng 75% quần thể hồng hạc nhỏ toàn cầu.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Vùng bãi muối sinh sản của hồng hạc nhỏ và cơ chế hào nước kiềm tự nhiên"
+      },
+      {
+        "id": "seg-natron-08-finale",
+        "title": "Cảnh 08 — Khả Năng Thích Nghi Kỳ Diệu Của Sự Sống",
+        "narration": "Từ một lưu vực tưởng chừng cằn cỗi, hồ Natron nhắc ta về khả năng thích nghi kỳ diệu của sự sống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Toàn cảnh đàn chim hồng hạc nhỏ rộng lớn trên mặt hồ Đông Phi dưới ánh sáng tự nhiên"
+      }
+    ],
+    "fullNarration": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống. Đó là hồ Natron ở miền bắc Tanzania, sát biên giới Kenya, nằm sâu trong hệ thống Đới tách giãn Đông Phi rộng lớn. Nằm cạnh núi lửa Ol Doinyo Lengai giàu natri cacbonat, nước chảy vào lưu vực kín này không có lối thoát. Nắng gắt làm nước bốc hơi mạnh, tích tụ muối kiềm đẩy độ pH tại nhiều vùng lên tới khoảng 10,5. Màu đỏ hay hồng của hồ không phải lúc nào cũng giống nhau, mà do các vi sinh vật ưa mặn như Haloarchaea và vi khuẩn lam Arthrospira sinh sôi, tạo ra sắc tố carotenoid chống lại nắng gắt. Hồ Natron không hề biến sinh vật sống thành đá ngay lập tức. Khi chim hay dơi chết tự nhiên rơi xuống nước kiềm mặn, muối natri cacbonat kết tinh dần giúp bảo tồn xác giống như quá trình ướp muối. Điều bất ngờ là giữa môi trường khắc nghiệt ấy, hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính lớp vi khuẩn lam Arthrospira giàu dinh dưỡng và sắc tố. Vùng nước kiềm ăn mòn đóng vai trò như một hào bảo vệ tự nhiên ngăn thú săn mồi, biến hồ Natron thành nơi sinh sản trọng yếu của khoảng 75% quần thể hồng hạc nhỏ toàn cầu. Từ một lưu vực tưởng chừng cằn cỗi, hồ Natron nhắc ta về khả năng thích nghi kỳ diệu của sự sống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+    "wordCount": 289
+  },
+  "storyboard": [
+    {
+      "sceneId": "natron-01-hook",
+      "beatSummary": "Cảnh 01 — Mở Đầu: Hồ Nước Đỏ Giữa Châu Phi",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Gentle continuous documentary camera motion.",
+      "narrativePurpose": "Cảnh 01 — Mở Đầu: Hồ Nước Đỏ Giữa Châu Phi",
+      "visualStorytellingObjective": "Mặt hồ Natron đỏ với các đường vân muối nhìn từ trên cao và thung lũng khô cằn Đông Phi",
+      "mainSubject": "Mặt hồ Natron đỏ với các đường vân muối nhìn từ trên cao và thung lũng khô cằn Đông Phi",
+      "environment": "Hồ Natron, Tanzania",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Mặt hồ Natron đỏ với các đường vân muối nhìn từ trên cao và thung lũng khô cằn Đông Phi",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Subtle natural motion",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [
+        "Hồ Natron"
+      ],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/01-natron_red_aerial-lake-natron-tanzania-51419427143.jpg",
+        "images/episode-003-lake-natron/03-natron_red_aerial-lake-natron-tanzania.jpg"
+      ],
+      "assetReferences": [
+        "natron-01",
+        "natron-03"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-01",
+        "natron-03"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-02-globe",
+      "beatSummary": "Cảnh 02 — Quả Địa Cầu 3D & Đới Tách Giãn Đông Phi",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (AnimatedGlobeZoom) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 02 — Quả Địa Cầu 3D & Đới Tách Giãn Đông Phi",
+      "visualStorytellingObjective": "Quả địa cầu 3D d3-geo zoom liên tục vào hồ Natron và hòa sang ảnh vệ tinh màu thật",
+      "mainSubject": "Quả địa cầu 3D d3-geo zoom liên tục vào hồ Natron và hòa sang ảnh vệ tinh màu thật",
+      "environment": "Miền bắc Tanzania, Đới tách giãn Đông Phi (2,42°N, 36,0°Đ)",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Quả địa cầu 3D d3-geo zoom liên tục vào hồ Natron và hòa sang ảnh vệ tinh màu thật",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "top-down",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Quả địa cầu 3D Orthographic xoay & zoom liên tục từ Trái Đất đến Đông Phi, Tanzania và hồ Natron rồi hòa mượt vào ảnh vệ tinh thật",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/08-satellite-lake-natron-true-color-2016-49378677431.jpg"
+      ],
+      "assetReferences": [
+        "natron-08"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "cross-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-08"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-03-evaporation",
+      "beatSummary": "Cảnh 03 — Ol Doinyo Lengai & Quá Trình Bốc Hơi Cô Đặc",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (EvaporationMineralBasin) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 03 — Ol Doinyo Lengai & Quá Trình Bốc Hơi Cô Đặc",
+      "visualStorytellingObjective": "Núi lửa Ol Doinyo Lengai và mặt cắt địa chất lưu vực bốc hơi cô đặc khoáng chất",
+      "mainSubject": "Núi lửa Ol Doinyo Lengai và mặt cắt địa chất lưu vực bốc hơi cô đặc khoáng chất",
+      "environment": "Ol Doinyo Lengai & Lưu vực Hồ Natron",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Núi lửa Ol Doinyo Lengai và mặt cắt địa chất lưu vực bốc hơi cô đặc khoáng chất",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "establishing",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Ảnh thật núi lửa Ol Doinyo Lengai & lưu vực hồ kết hợp mặt cắt lưu vực kín: rửa trôi muối cacbonat → bốc hơi mạnh → cô đặc khoáng đẩy pH lên ~10,5",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/10-ol_doinyo_lengai-ol-doinyo-lengai-tanzania.jpg",
+        "images/episode-003-lake-natron/07-satellite-lake-natron-true-color-2019-49378561168.jpg"
+      ],
+      "assetReferences": [
+        "natron-10",
+        "natron-07"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-10",
+        "natron-07"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-04-microscopic",
+      "beatSummary": "Cảnh 04 — Vi Sinh Vật Ưa Mặn & Sắc Tố Đỏ",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (MicroscopicPigmentOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 04 — Vi Sinh Vật Ưa Mặn & Sắc Tố Đỏ",
+      "visualStorytellingObjective": "Ảnh thật mặt hồ đỏ chuyển sang góc nhìn vi mô minh họa vi sinh vật ưa mặn",
+      "mainSubject": "Ảnh thật mặt hồ đỏ chuyển sang góc nhìn vi mô minh họa vi sinh vật ưa mặn",
+      "environment": "Hồ Natron, Tanzania",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Ảnh thật mặt hồ đỏ chuyển sang góc nhìn vi mô minh họa vi sinh vật ưa mặn",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "close-up",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Chuyển tiếp macro-to-micro từ ảnh vệ tinh đỏ của hồ sang ống kính minh họa cổ khuẩn Haloarchaea và vi khuẩn lam Arthrospira tạo sắc tố carotenoid",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/09-satellite-lake-natron-tanzania-2017-03-06-very-ear.jpg"
+      ],
+      "assetReferences": [
+        "natron-09"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-09"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-05-crystallization",
+      "beatSummary": "Cảnh 05 — Giải Mã Hiện Tượng Bảo Tồn Khoáng Chất",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (MineralCrystallizationOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 05 — Giải Mã Hiện Tượng Bảo Tồn Khoáng Chất",
+      "visualStorytellingObjective": "Bờ muối kiềm hồ Natron kết hợp mô phỏng kết tinh tinh thể natri cacbonat bảo tồn tự nhiên",
+      "mainSubject": "Bờ muối kiềm hồ Natron kết hợp mô phỏng kết tinh tinh thể natri cacbonat bảo tồn tự nhiên",
+      "environment": "Bờ nam Hồ Natron",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Bờ muối kiềm hồ Natron kết hợp mô phỏng kết tinh tinh thể natri cacbonat bảo tồn tự nhiên",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "medium",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Mô phỏng 3 giai đoạn kết tinh muối natri cacbonat trên nền ảnh thật bờ muối hồ Natron, giải thích khoa học cơ chế bảo tồn xác tự nhiên thay vì hiểu lầm hóa đá tức thì",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/16-natron_salt_shore-natron-from-south.jpg"
+      ],
+      "assetReferences": [
+        "natron-16"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "cross-dissolve (1.0s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-16"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-06-flamingos-feed",
+      "beatSummary": "Cảnh 06 — Đàn Chim Hồng Hạc Nhỏ & Chuỗi Thức Ăn",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (FlamingoEcosystemOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 06 — Đàn Chim Hồng Hạc Nhỏ & Chuỗi Thức Ăn",
+      "visualStorytellingObjective": "Đàn chim hồng hạc nhỏ kiếm ăn trên vùng nước cạn hồ Natron kết hợp animation chuỗi thức ăn",
+      "mainSubject": "Đàn chim hồng hạc nhỏ kiếm ăn trên vùng nước cạn hồ Natron kết hợp animation chuỗi thức ăn",
+      "environment": "Hồ Natron, Tanzania",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Đàn chim hồng hạc nhỏ kiếm ăn trên vùng nước cạn hồ Natron kết hợp animation chuỗi thức ăn",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Ảnh thật đàn chim hồng hạc nhỏ trên hồ Natron kết hợp animation dòng hạt vi khuẩn lam Arthrospira minh họa cơ chế lọc ăn thích nghi",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/04-natron_red_aerial-flamingos-at-lake-natron-tanzania.jpg"
+      ],
+      "assetReferences": [
+        "natron-04"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-04"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-07-sanctuary",
+      "beatSummary": "Cảnh 07 — Pháo Đài Sinh Sản Của 75% Quần Thể",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Explanatory Animation (FlamingoEcosystemOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 07 — Pháo Đài Sinh Sản Của 75% Quần Thể",
+      "visualStorytellingObjective": "Vùng bãi muối sinh sản của hồng hạc nhỏ và cơ chế hào nước kiềm tự nhiên",
+      "mainSubject": "Vùng bãi muối sinh sản của hồng hạc nhỏ và cơ chế hào nước kiềm tự nhiên",
+      "environment": "Hồ Natron (Vùng đất ngập nước Ramsar)",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Vùng bãi muối sinh sản của hồng hạc nhỏ và cơ chế hào nước kiềm tự nhiên",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Ảnh thật hồng hạc nhỏ trên bãi muối nông kết hợp vòng hào nước kiềm bảo vệ vùng sinh sản của khoảng 75% quần thể toàn cầu",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/21-flamingos-flamingos-at-lake-natron-7-27968791403.jpg"
+      ],
+      "assetReferences": [
+        "natron-21"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "soft-dissolve (1.4s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-21"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    },
+    {
+      "sceneId": "natron-08-finale",
+      "beatSummary": "Cảnh 08 — Khả Năng Thích Nghi Kỳ Diệu Của Sự Sống",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary (Responsive 16:9 & 9:16), no episode number, no AI notes.",
+      "motionNotes": "Gentle continuous documentary camera motion.",
+      "narrativePurpose": "Cảnh 08 — Khả Năng Thích Nghi Kỳ Diệu Của Sự Sống",
+      "visualStorytellingObjective": "Toàn cảnh đàn chim hồng hạc nhỏ rộng lớn trên mặt hồ Đông Phi dưới ánh sáng tự nhiên",
+      "mainSubject": "Toàn cảnh đàn chim hồng hạc nhỏ rộng lớn trên mặt hồ Đông Phi dưới ánh sáng tự nhiên",
+      "environment": "Đới tách giãn Đông Phi, Tanzania",
+      "foreground": "Natural photography or explanatory scientific layer",
+      "midground": "Toàn cảnh đàn chim hồng hạc nhỏ rộng lớn trên mặt hồ Đông Phi dưới ánh sáng tự nhiên",
+      "background": "Real Lake Natron / East African Rift backdrop",
+      "visualMetaphor": "Harsh alkaline crucible sustaining extraordinary life",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle slow documentary motion",
+      "objectAnimation": "Subtle natural motion",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural East African daylight",
+      "colorPalette": [
+        "#060B14",
+        "#9F1239",
+        "#FDA4AF",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-003-lake-natron/18-flamingos-flamencos-enanos-phoeniconaias-minor-y-f.jpg"
+      ],
+      "assetReferences": [
+        "natron-18"
+      ],
+      "subtitleSafeArea": "Responsive landscape & TikTok/Shorts/Reels 9:16 safe area",
+      "transition": "fade (1.0s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "natron-18"
+      ],
+      "scientificAccuracyNotes": "Verified real Lake Natron imagery + accurate scientific explanations (no instant petrification myth)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "natron-01-hook",
+      "name": "Cảnh 01 — Mở Đầu: Hồ Nước Đỏ Giữa Châu Phi",
+      "sceneType": "REAL_MEDIA",
+      "startFrame": 0,
+      "durationInFrames": 338,
+      "narration": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống.",
+      "visualDescription": "Mặt hồ Natron đỏ với các đường vân muối nhìn từ trên cao và thung lũng khô cằn Đông Phi",
+      "components": [
+        "TransitionSeries",
+        "GentlePhotoLayer"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-02-globe",
+      "name": "Cảnh 02 — Quả Địa Cầu 3D & Đới Tách Giãn Đông Phi",
+      "sceneType": "ANIMATED_EXPLANATION",
+      "explanatoryAnimation": {
+        "category": "geographic",
+        "component": "AnimatedGlobeZoom",
+        "description": "Quả địa cầu 3D Orthographic xoay & zoom liên tục từ Trái Đất đến Đông Phi, Tanzania và hồ Natron rồi hòa mượt vào ảnh vệ tinh thật",
+        "durationSec": 8.9
+      },
+      "startFrame": 338,
+      "durationInFrames": 267,
+      "narration": "Đó là hồ Natron ở miền bắc Tanzania, sát biên giới Kenya, nằm sâu trong hệ thống Đới tách giãn Đông Phi rộng lớn.",
+      "visualDescription": "Quả địa cầu 3D d3-geo zoom liên tục vào hồ Natron và hòa sang ảnh vệ tinh màu thật",
+      "components": [
+        "TransitionSeries",
+        "AnimatedGlobeZoom"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "cross-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-03-evaporation",
+      "name": "Cảnh 03 — Ol Doinyo Lengai & Quá Trình Bốc Hơi Cô Đặc",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "geological",
+        "component": "EvaporationMineralBasin",
+        "description": "Ảnh thật núi lửa Ol Doinyo Lengai & lưu vực hồ kết hợp mặt cắt lưu vực kín: rửa trôi muối cacbonat → bốc hơi mạnh → cô đặc khoáng đẩy pH lên ~10,5",
+        "durationSec": 13.03
+      },
+      "startFrame": 605,
+      "durationInFrames": 391,
+      "narration": "Nằm cạnh núi lửa Ol Doinyo Lengai giàu natri cacbonat, nước chảy vào lưu vực kín này không có lối thoát. Nắng gắt làm nước bốc hơi mạnh, tích tụ muối kiềm đẩy độ pH tại nhiều vùng lên tới khoảng 10,5.",
+      "visualDescription": "Núi lửa Ol Doinyo Lengai và mặt cắt địa chất lưu vực bốc hơi cô đặc khoáng chất",
+      "components": [
+        "TransitionSeries",
+        "EvaporationMineralBasin"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-04-microscopic",
+      "name": "Cảnh 04 — Vi Sinh Vật Ưa Mặn & Sắc Tố Đỏ",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "biological",
+        "component": "MicroscopicPigmentOverlay",
+        "description": "Chuyển tiếp macro-to-micro từ ảnh vệ tinh đỏ của hồ sang ống kính minh họa cổ khuẩn Haloarchaea và vi khuẩn lam Arthrospira tạo sắc tố carotenoid",
+        "durationSec": 13.1
+      },
+      "startFrame": 996,
+      "durationInFrames": 393,
+      "narration": "Màu đỏ hay hồng của hồ không phải lúc nào cũng giống nhau, mà do các vi sinh vật ưa mặn như Haloarchaea và vi khuẩn lam Arthrospira sinh sôi, tạo ra sắc tố carotenoid chống lại nắng gắt.",
+      "visualDescription": "Ảnh thật mặt hồ đỏ chuyển sang góc nhìn vi mô minh họa vi sinh vật ưa mặn",
+      "components": [
+        "TransitionSeries",
+        "MicroscopicPigmentOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-05-crystallization",
+      "name": "Cảnh 05 — Giải Mã Hiện Tượng Bảo Tồn Khoáng Chất",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "scientific",
+        "component": "MineralCrystallizationOverlay",
+        "description": "Mô phỏng 3 giai đoạn kết tinh muối natri cacbonat trên nền ảnh thật bờ muối hồ Natron, giải thích khoa học cơ chế bảo tồn xác tự nhiên thay vì hiểu lầm hóa đá tức thì",
+        "durationSec": 12.17
+      },
+      "startFrame": 1389,
+      "durationInFrames": 365,
+      "narration": "Hồ Natron không hề biến sinh vật sống thành đá ngay lập tức. Khi chim hay dơi chết tự nhiên rơi xuống nước kiềm mặn, muối natri cacbonat kết tinh dần giúp bảo tồn xác giống như quá trình ướp muối.",
+      "visualDescription": "Bờ muối kiềm hồ Natron kết hợp mô phỏng kết tinh tinh thể natri cacbonat bảo tồn tự nhiên",
+      "components": [
+        "TransitionSeries",
+        "MineralCrystallizationOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "cross-dissolve",
+        "durationInFrames": 30
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-06-flamingos-feed",
+      "name": "Cảnh 06 — Đàn Chim Hồng Hạc Nhỏ & Chuỗi Thức Ăn",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "biological",
+        "component": "FlamingoEcosystemOverlay",
+        "description": "Ảnh thật đàn chim hồng hạc nhỏ trên hồ Natron kết hợp animation dòng hạt vi khuẩn lam Arthrospira minh họa cơ chế lọc ăn thích nghi",
+        "durationSec": 10.33
+      },
+      "startFrame": 1754,
+      "durationInFrames": 310,
+      "narration": "Điều bất ngờ là giữa môi trường khắc nghiệt ấy, hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính lớp vi khuẩn lam Arthrospira giàu dinh dưỡng và sắc tố.",
+      "visualDescription": "Đàn chim hồng hạc nhỏ kiếm ăn trên vùng nước cạn hồ Natron kết hợp animation chuỗi thức ăn",
+      "components": [
+        "TransitionSeries",
+        "FlamingoEcosystemOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-07-sanctuary",
+      "name": "Cảnh 07 — Pháo Đài Sinh Sản Của 75% Quần Thể",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "environmental",
+        "component": "FlamingoEcosystemOverlay",
+        "description": "Ảnh thật hồng hạc nhỏ trên bãi muối nông kết hợp vòng hào nước kiềm bảo vệ vùng sinh sản của khoảng 75% quần thể toàn cầu",
+        "durationSec": 11.6
+      },
+      "startFrame": 2064,
+      "durationInFrames": 348,
+      "narration": "Vùng nước kiềm ăn mòn đóng vai trò như một hào bảo vệ tự nhiên ngăn thú săn mồi, biến hồ Natron thành nơi sinh sản trọng yếu của khoảng 75% quần thể hồng hạc nhỏ toàn cầu.",
+      "visualDescription": "Vùng bãi muối sinh sản của hồng hạc nhỏ và cơ chế hào nước kiềm tự nhiên",
+      "components": [
+        "TransitionSeries",
+        "FlamingoEcosystemOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 42
+      },
+      "assets": []
+    },
+    {
+      "id": "natron-08-finale",
+      "name": "Cảnh 08 — Khả Năng Thích Nghi Kỳ Diệu Của Sự Sống",
+      "sceneType": "REAL_MEDIA",
+      "startFrame": 2412,
+      "durationInFrames": 288,
+      "narration": "Từ một lưu vực tưởng chừng cằn cỗi, hồ Natron nhắc ta về khả năng thích nghi kỳ diệu của sự sống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+      "visualDescription": "Toàn cảnh đàn chim hồng hạc nhỏ rộng lớn trên mặt hồ Đông Phi dưới ánh sáng tự nhiên",
+      "components": [
+        "TransitionSeries",
+        "GentlePhotoLayer"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 30
+      },
+      "assets": []
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 1,
+    "provider": "vieneu-tts",
+    "segments": [
+      {
+        "sceneId": "natron-01-hook",
+        "text": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống.",
+        "normalizedText": "Giữa thung lũng khô cằn của châu Phi tồn tại một hồ nước đỏ rực kỳ lạ, nơi xác động vật có thể được khoáng chất bảo tồn nguyên vẹn. Nhưng đó cũng lại là cái nôi của sự sống.",
+        "startFrame": 10,
+        "durationInFrames": 281
+      },
+      {
+        "sceneId": "natron-02-globe",
+        "text": "Đó là hồ Natron ở miền bắc Tanzania, sát biên giới Kenya, nằm sâu trong hệ thống Đới tách giãn Đông Phi rộng lớn.",
+        "normalizedText": "Đó là hồ Na-trôn ở miền bắc Tan-da-ni-a, sát biên giới Kê-ni-a, nằm sâu trong hệ thống Đới tách giãn Đông Phi rộng lớn.",
+        "startFrame": 348,
+        "durationInFrames": 210
+      },
+      {
+        "sceneId": "natron-03-evaporation",
+        "text": "Nằm cạnh núi lửa Ol Doinyo Lengai giàu natri cacbonat, nước chảy vào lưu vực kín này không có lối thoát. Nắng gắt làm nước bốc hơi mạnh, tích tụ muối kiềm đẩy độ pH tại nhiều vùng lên tới khoảng 10,5.",
+        "normalizedText": "Nằm cạnh núi lửa Ôn Đoi-nhô Len-gai giàu natri cacbonat, nước chảy vào lưu vực kín này không có lối thoát. Nắng gắt làm nước bốc hơi mạnh, tích tụ muối kiềm đẩy độ pê hát tại nhiều vùng lên tới khoảng 10 phẩy 5.",
+        "startFrame": 615,
+        "durationInFrames": 334
+      },
+      {
+        "sceneId": "natron-04-microscopic",
+        "text": "Màu đỏ hay hồng của hồ không phải lúc nào cũng giống nhau, mà do các vi sinh vật ưa mặn như Haloarchaea và vi khuẩn lam Arthrospira sinh sôi, tạo ra sắc tố carotenoid chống lại nắng gắt.",
+        "normalizedText": "Màu đỏ hay hồng của hồ không phải lúc nào cũng giống nhau, mà do các vi sinh vật ưa mặn như Ha-lô-a-kê-a và vi khuẩn lam A-thrô-spi-ra sinh sôi, tạo ra sắc tố carotenoid chống lại nắng gắt.",
+        "startFrame": 1006,
+        "durationInFrames": 336
+      },
+      {
+        "sceneId": "natron-05-crystallization",
+        "text": "Hồ Natron không hề biến sinh vật sống thành đá ngay lập tức. Khi chim hay dơi chết tự nhiên rơi xuống nước kiềm mặn, muối natri cacbonat kết tinh dần giúp bảo tồn xác giống như quá trình ướp muối.",
+        "normalizedText": "Hồ Na-trôn không hề biến sinh vật sống thành đá ngay lập tức. Khi chim hay dơi chết tự nhiên rơi xuống nước kiềm mặn, muối natri cacbonat kết tinh dần giúp bảo tồn xác giống như quá trình ướp muối.",
+        "startFrame": 1399,
+        "durationInFrames": 308
+      },
+      {
+        "sceneId": "natron-06-flamingos-feed",
+        "text": "Điều bất ngờ là giữa môi trường khắc nghiệt ấy, hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính lớp vi khuẩn lam Arthrospira giàu dinh dưỡng và sắc tố.",
+        "normalizedText": "Điều bất ngờ là giữa môi trường khắc nghiệt ấy, hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính lớp vi khuẩn lam A-thrô-spi-ra giàu dinh dưỡng và sắc tố.",
+        "startFrame": 1764,
+        "durationInFrames": 253
+      },
+      {
+        "sceneId": "natron-07-sanctuary",
+        "text": "Vùng nước kiềm ăn mòn đóng vai trò như một hào bảo vệ tự nhiên ngăn thú săn mồi, biến hồ Natron thành nơi sinh sản trọng yếu của khoảng 75% quần thể hồng hạc nhỏ toàn cầu.",
+        "normalizedText": "Vùng nước kiềm ăn mòn đóng vai trò như một hào bảo vệ tự nhiên ngăn thú săn mồi, biến hồ Na-trôn thành nơi sinh sản trọng yếu của khoảng 75 phần trăm quần thể hồng hạc nhỏ toàn cầu.",
+        "startFrame": 2074,
+        "durationInFrames": 291
+      },
+      {
+        "sceneId": "natron-08-finale",
+        "text": "Từ một lưu vực tưởng chừng cằn cỗi, hồ Natron nhắc ta về khả năng thích nghi kỳ diệu của sự sống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+        "normalizedText": "Từ một lưu vực tưởng chừng cằn cỗi, hồ Na-trôn nhắc ta về khả năng thích nghi kỳ diệu của sự sống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+        "startFrame": 2422,
+        "durationInFrames": 222
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "vo-natron-01-hook",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-01-hook.mp3",
+      "startFrame": 10,
+      "durationInFrames": 281,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-02-globe",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-02-globe.mp3",
+      "startFrame": 348,
+      "durationInFrames": 210,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-03-evaporation",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-03-evaporation.mp3",
+      "startFrame": 615,
+      "durationInFrames": 334,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-04-microscopic",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-04-microscopic.mp3",
+      "startFrame": 1006,
+      "durationInFrames": 336,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-05-crystallization",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-05-crystallization.mp3",
+      "startFrame": 1399,
+      "durationInFrames": 308,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-06-flamingos-feed",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-06-flamingos-feed.mp3",
+      "startFrame": 1764,
+      "durationInFrames": 253,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-07-sanctuary",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-07-sanctuary.mp3",
+      "startFrame": 2074,
+      "durationInFrames": 291,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-natron-08-finale",
+      "type": "voiceover",
+      "src": "audio/episode-003-lake-natron/natron-08-finale.mp3",
+      "startFrame": 2422,
+      "durationInFrames": 222,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "natron-01-hook-sub-1",
+      "startFrame": 10,
+      "endFrame": 125,
+      "text": "Giữa thung lũng khô cằn của châu Phi\ntồn tại một hồ nước đỏ rực kỳ lạ,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-01-hook-sub-2",
+      "startFrame": 125,
+      "endFrame": 223,
+      "text": "nơi xác động vật có thể được\nkhoáng chất bảo tồn nguyên vẹn.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-01-hook-sub-3",
+      "startFrame": 223,
+      "endFrame": 290,
+      "text": "Nhưng đó cũng lại là cái nôi của sự sống.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-02-globe-sub-1",
+      "startFrame": 348,
+      "endFrame": 454,
+      "text": "Đó là hồ Natron ở miền bắc\nTanzania, sát biên giới Kenya,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-02-globe-sub-2",
+      "startFrame": 454,
+      "endFrame": 557,
+      "text": "nằm sâu trong hệ thống Đới\ntách giãn Đông Phi rộng lớn.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-03-evaporation-sub-1",
+      "startFrame": 615,
+      "endFrame": 706,
+      "text": "Nằm cạnh núi lửa Ol Doinyo\nLengai giàu natri cacbonat,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-03-evaporation-sub-2",
+      "startFrame": 706,
+      "endFrame": 789,
+      "text": "nước chảy vào lưu vực kín\nnày không có lối thoát.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-03-evaporation-sub-3",
+      "startFrame": 789,
+      "endFrame": 841,
+      "text": "Nắng gắt làm nước bốc hơi mạnh,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-03-evaporation-sub-4",
+      "startFrame": 841,
+      "endFrame": 948,
+      "text": "tích tụ muối kiềm đẩy độ pH tại\nnhiều vùng lên tới khoảng 10,5.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-04-microscopic-sub-1",
+      "startFrame": 1006,
+      "endFrame": 1112,
+      "text": "Màu đỏ hay hồng của hồ không\nphải lúc nào cũng giống nhau,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-04-microscopic-sub-2",
+      "startFrame": 1112,
+      "endFrame": 1262,
+      "text": "mà do các vi sinh vật ưa mặn như Haloarchaea\nvà vi khuẩn lam Arthrospira sinh sôi,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-04-microscopic-sub-3",
+      "startFrame": 1262,
+      "endFrame": 1342,
+      "text": "tạo ra sắc tố carotenoid\nchống lại nắng gắt.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-05-crystallization-sub-1",
+      "startFrame": 1399,
+      "endFrame": 1494,
+      "text": "Hồ Natron không hề biến sinh\nvật sống thành đá ngay lập tức.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-05-crystallization-sub-2",
+      "startFrame": 1494,
+      "endFrame": 1581,
+      "text": "Khi chim hay dơi chết tự\nnhiên rơi xuống nước kiềm mặn,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-05-crystallization-sub-3",
+      "startFrame": 1581,
+      "endFrame": 1707,
+      "text": "muối natri cacbonat kết tinh dần giúp\nbảo tồn xác giống như quá trình ướp muối.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-06-flamingos-feed-sub-1",
+      "startFrame": 1764,
+      "endFrame": 1840,
+      "text": "Điều bất ngờ là giữa môi\ntrường khắc nghiệt ấy,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-06-flamingos-feed-sub-2",
+      "startFrame": 1840,
+      "endFrame": 2016,
+      "text": "hàng triệu chim hồng hạc nhỏ lại tìm đến lọc ăn chính\nlớp vi khuẩn lam Arthrospira giàu dinh dưỡng và sắc tố.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-07-sanctuary-sub-1",
+      "startFrame": 2074,
+      "endFrame": 2210,
+      "text": "Vùng nước kiềm ăn mòn đóng vai trò như\nmột hào bảo vệ tự nhiên ngăn thú săn mồi,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-07-sanctuary-sub-2",
+      "startFrame": 2210,
+      "endFrame": 2364,
+      "text": "biến hồ Natron thành nơi sinh sản trọng yếu\ncủa khoảng 75% quần thể hồng hạc nhỏ toàn cầu.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-08-finale-sub-1",
+      "startFrame": 2422,
+      "endFrame": 2475,
+      "text": "Từ một lưu vực tưởng chừng cằn cỗi,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "natron-08-finale-sub-2",
+      "startFrame": 2475,
+      "endFrame": 2644,
+      "text": "hồ Natron nhắc ta về khả năng thích nghi kỳ diệu của sự\nsống trước những giới hạn khắc nghiệt nhất của tự nhiên.",
+      "highlights": [],
+      "precision": "estimated"
+    }
+  ],
+  "assets": [
+    {
+      "id": "natron-01",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/01-natron_red_aerial-lake-natron-tanzania-51419427143.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Sentinel Hub (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-03",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/03-natron_red_aerial-lake-natron-tanzania.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Christoph Strässler (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-08",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/08-satellite-lake-natron-true-color-2016-49378677431.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "SentinelHub (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-10",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/10-ol_doinyo_lengai-ol-doinyo-lengai-tanzania.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Christoph Strässler (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-07",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/07-satellite-lake-natron-true-color-2019-49378561168.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Sentinel Hub (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-09",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/09-satellite-lake-natron-tanzania-2017-03-06-very-ear.jpg",
+      "license": "Public domain",
+      "attribution": "NASA (Public domain, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-16",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/16-natron_salt_shore-natron-from-south.jpg",
+      "license": "CC BY-SA 3.0",
+      "attribution": "Clem23 (CC BY-SA 3.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-04",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/04-natron_red_aerial-flamingos-at-lake-natron-tanzania.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Christoph Strässler (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-21",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/21-flamingos-flamingos-at-lake-natron-7-27968791403.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "natron-18",
+      "type": "image",
+      "path": "images/episode-003-lake-natron/18-flamingos-flamencos-enanos-phoeniconaias-minor-y-f.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Diego Delso (CC BY-SA 4.0, Wikimedia Commons)"
+    }
+  ],
+  "pacing": {
+    "mode": "slow",
+    "preferredSceneDuration": [
+      10,
+      15
+    ],
+    "preferredShotDuration": [
+      5,
+      8
+    ],
+    "minimumShotDuration": 4,
+    "allowExtendedShots": true,
+    "transitionDuration": [
+      0.8,
+      1.2
+    ],
+    "cameraMotion": "gentle",
+    "audioContinuity": true
+  },
+  "outputProfiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "aspectRatio": "16:9",
+      "compositionId": "LakeNatronEp03Landscape",
+      "outputFile": "output/episodes/episode-003-lake-natron/episode-003-lake-natron-landscape-16x9.mp4"
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "platform": "tiktok",
+      "compositionId": "LakeNatronEp03Portrait",
+      "outputFile": "output/episodes/episode-003-lake-natron/episode-003-lake-natron-portrait-9x16.mp4",
+      "safeArea": {
+        "top": 180,
+        "bottom": 420,
+        "left": 90,
+        "right": 180
+      }
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "aspectRatio": "1:1"
+    }
+  },
+  "renderConfig": {
+    "compositionId": "LakeNatronEp03Landscape",
+    "outputFile": "output/episodes/episode-003-lake-natron/episode-003-lake-natron-landscape-16x9.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "nature",
+    "enableSubtitles": true,
+    "burnInSubtitles": true,
+    "exportSRT": true,
+    "exportSubtitleJSON": true,
+    "subtitleMode": "minimal",
+    "enableAudio": true
+  }
+}

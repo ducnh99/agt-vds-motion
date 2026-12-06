@@ -1,0 +1,1237 @@
+{
+  "id": "episode-002-socotra-v3",
+  "title": "Socotra – Hòn Đảo Ngoài Hành Tinh Giữa Ấn Độ Dương (Hybrid Animated Documentary)",
+  "description": "Tập 02 (Phiên bản 3 — Cinematic Hybrid Animated Documentary): Kết hợp hài hòa ảnh chụp thực tế, 6 animation giải thích chuyên biệt (địa cầu 3D, kiến tạo Miocene, cơ chế hứng sương, trữ nước thân bình, mặt cắt karst hang Hoq, gió mùa cồn cát), nhịp độ slow và không hiển thị số tập.",
+  "category": "nature",
+  "language": "vi",
+  "aspectRatio": "landscape",
+  "fps": 30,
+  "durationInFrames": 2699,
+  "research": {
+    "summary": "Quần đảo Socotra thuộc Yemen nằm ở tây bắc Ấn Độ Dương, cách Sừng châu Phi ~240 km và bán đảo Ả Rập ~380 km. Tách khỏi lục địa khoảng 18–20 triệu năm trước trong kỷ Miocene; sở hữu 37% thực vật, 90% bò sát và 95% ốc sên cạn đặc hữu. Di sản Thiên nhiên Thế giới UNESCO năm 2008.",
+    "keyFacts": [
+      {
+        "claim": "Vị trí: Thuộc Yemen, cách Sừng châu Phi ~240 km và bán đảo Ả Rập ~380 km.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "unesco-socotra-2008",
+          "nasa-socotra"
+        ]
+      },
+      {
+        "claim": "Cô lập địa lý từ kỷ Miocene (18–20 triệu năm trước) do tách giãn Vịnh Aden.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "mdpi-dracaena"
+        ]
+      },
+      {
+        "claim": "Cây huyết rồng (Dracaena cinnabari) có tán hình ô hứng sương mù biển và che bóng rễ.",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "mdpi-dracaena"
+        ]
+      },
+      {
+        "claim": "37% thực vật và 90% bò sát đặc hữu (UNESCO 2008).",
+        "classification": "verified_fact",
+        "referenceIds": [
+          "unesco-socotra-2008"
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "misconceptions": []
+  },
+  "references": [
+    {
+      "id": "unesco-socotra-2008",
+      "title": "Socotra Archipelago — UNESCO World Heritage List (#1263)",
+      "source": "UNESCO World Heritage Centre / IUCN / UNEP-WCMC",
+      "url": "https://whc.unesco.org/en/list/1263/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "mdpi-dracaena",
+      "title": "Ecology, Fog Harvesting, and Conservation of Dracaena cinnabari on Socotra",
+      "source": "Habrová, Maděra et al. (MDPI / Forests)",
+      "url": "https://www.mdpi.com/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    },
+    {
+      "id": "nasa-socotra",
+      "title": "Socotra Archipelago MODIS & ISS Observations",
+      "source": "NASA Earth Observatory (Public Domain)",
+      "url": "https://earthobservatory.nasa.gov/",
+      "accessedAt": "2026-12-06",
+      "reliability": "primary"
+    }
+  ],
+  "script": {
+    "hook": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Socotra thuộc Yemen.",
+    "segments": [
+      {
+        "id": "seg-socotra-v3-01-hook",
+        "title": "Cảnh 01 — Mở Đầu: Hành Tinh Xa Lạ",
+        "narration": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Socotra thuộc Yemen.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thực tế cây huyết rồng cổ thụ và cao nguyên nhìn ra Biển Ả Rập (không số tập)"
+      },
+      {
+        "id": "seg-socotra-v3-02-globe",
+        "title": "Cảnh 02 — Quả Địa Cầu 3D & Vị Trí Địa Lý",
+        "narration": "Từ không gian, ta có thể thấy Socotra nằm biệt lập ở tây bắc Ấn Độ Dương, cách vùng Sừng châu Phi khoảng 240 km và bán đảo Ả Rập gần 380 km.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Animation quả địa cầu 3D d3-geo zoom liên tục vào Socotra và chuyển tiếp sang ảnh vệ tinh"
+      },
+      {
+        "id": "seg-socotra-v3-03-tectonic",
+        "title": "Cảnh 03 — Kiến Tạo Cô Lập Kỷ Miocene",
+        "narration": "Khoảng 18 đến 20 triệu năm trước, khi mảng Ả Rập tách khỏi châu Phi mở rộng Vịnh Aden, Socotra bị cô lập giữa đại dương và trở thành phòng thí nghiệm tiến hóa sống.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Animation kiến tạo địa chất tách giãn Vịnh Aden theo dòng thời gian 20 triệu năm"
+      },
+      {
+        "id": "seg-socotra-v3-04-dragon-bio",
+        "title": "Cảnh 04 — Cây Huyết Rồng & Cơ Chế Hứng Sương",
+        "narration": "Biểu tượng của đảo là cây huyết rồng cổ thụ. Tán hình chiếc ô hứng sương mù từ biển, ngưng tụ thành từng giọt dẫn dọc thân xuống rễ, đồng thời che mát cho đất khô cằn.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thật rừng Firmihin & cây huyết rồng kết hợp lớp animation sinh học hứng sương mù"
+      },
+      {
+        "id": "seg-socotra-v3-05-desert-rose",
+        "title": "Cảnh 05 — Hoa Hồng Sa Mạc & Trữ Nước",
+        "narration": "Còn trên những triền đá vôi khô hạn là hoa hồng sa mạc Socotra, với thân cây phình lớn như chiếc bình tự nhiên giúp tích trữ nước suốt mùa khô.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thật hoa hồng sa mạc Socotra kết hợp mặt cắt sinh học tích trữ nước trong thân bình"
+      },
+      {
+        "id": "seg-socotra-v3-06-karst",
+        "title": "Cảnh 06 — Núi Hajhir & Mặt Cắt Hang Hoq",
+        "narration": "Sâu trong nội địa, dãy núi đá hoa cương Hajhir vươn cao hơn 1.500 mét, còn ẩn dưới lớp đá vôi phía đông bắc là hang Hoq dài gần 3 km với những cột nhũ đá đồ sộ.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thật núi Hajhir chuyển bằng mặt cắt địa chất karst vào lòng hang Hoq"
+      },
+      {
+        "id": "seg-socotra-v3-07-coastal-env",
+        "title": "Cảnh 07 — Gió Mùa Arher & Đầm Phá Detwah",
+        "narration": "Ra tới ven biển, gió mùa vun đắp những cồn cát trắng Arher cao hàng chục mét bên vách đá, trước khi mở ra đầm phá Detwah xanh ngọc bích êm đềm.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Ảnh thật cồn cát Arher & đầm phá Detwah kết hợp animation gió mùa vận chuyển cát và dòng nước ven bờ"
+      },
+      {
+        "id": "seg-socotra-v3-08-finale",
+        "title": "Cảnh 08 — Di Sản UNESCO & Lời Kết Bảo Tồn",
+        "narration": "Với 37% thực vật và 90% bò sát đặc hữu, Di sản Thiên nhiên Thế giới UNESCO này là một báu vật tiến hóa cần được trân trọng và gìn giữ.",
+        "estimatedDurationSec": 11,
+        "keywords": [],
+        "visualCue": "Hoàng hôn vàng điện ảnh kéo dài trên bờ biển Socotra (không số tập, không đoạn văn dài)"
+      }
+    ],
+    "fullNarration": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Socotra thuộc Yemen. Từ không gian, ta có thể thấy Socotra nằm biệt lập ở tây bắc Ấn Độ Dương, cách vùng Sừng châu Phi khoảng 240 km và bán đảo Ả Rập gần 380 km. Khoảng 18 đến 20 triệu năm trước, khi mảng Ả Rập tách khỏi châu Phi mở rộng Vịnh Aden, Socotra bị cô lập giữa đại dương và trở thành phòng thí nghiệm tiến hóa sống. Biểu tượng của đảo là cây huyết rồng cổ thụ. Tán hình chiếc ô hứng sương mù từ biển, ngưng tụ thành từng giọt dẫn dọc thân xuống rễ, đồng thời che mát cho đất khô cằn. Còn trên những triền đá vôi khô hạn là hoa hồng sa mạc Socotra, với thân cây phình lớn như chiếc bình tự nhiên giúp tích trữ nước suốt mùa khô. Sâu trong nội địa, dãy núi đá hoa cương Hajhir vươn cao hơn 1.500 mét, còn ẩn dưới lớp đá vôi phía đông bắc là hang Hoq dài gần 3 km với những cột nhũ đá đồ sộ. Ra tới ven biển, gió mùa vun đắp những cồn cát trắng Arher cao hàng chục mét bên vách đá, trước khi mở ra đầm phá Detwah xanh ngọc bích êm đềm. Với 37% thực vật và 90% bò sát đặc hữu, Di sản Thiên nhiên Thế giới UNESCO này là một báu vật tiến hóa cần được trân trọng và gìn giữ.",
+    "wordCount": 272
+  },
+  "storyboard": [
+    {
+      "sceneId": "socotra-v3-01-hook",
+      "beatSummary": "Cảnh 01 — Mở Đầu: Hành Tinh Xa Lạ",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Gentle continuous documentary camera motion (4–5.5% max).",
+      "narrativePurpose": "Cảnh 01 — Mở Đầu: Hành Tinh Xa Lạ",
+      "visualStorytellingObjective": "Ảnh thực tế cây huyết rồng cổ thụ và cao nguyên nhìn ra Biển Ả Rập (không số tập)",
+      "mainSubject": "Ảnh thực tế cây huyết rồng cổ thụ và cao nguyên nhìn ra Biển Ả Rập (không số tập)",
+      "environment": "Socotra, Yemen",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Ảnh thực tế cây huyết rồng cổ thụ và cao nguyên nhìn ra Biển Ả Rập (không số tập)",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Subtle natural motion",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [
+        "Đảo Socotra"
+      ],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/11-dragon_tree_wide-dracaena-cinnabari-51877701132.jpg",
+        "images/episode-002-socotra/20-dixam-ultimate-infinity-pool-overlooking-the-ara.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-11",
+        "socotra-v3-20"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-11",
+        "socotra-v3-20"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-02-globe",
+      "beatSummary": "Cảnh 02 — Quả Địa Cầu 3D & Vị Trí Địa Lý",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (AnimatedGlobeZoom) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 02 — Quả Địa Cầu 3D & Vị Trí Địa Lý",
+      "visualStorytellingObjective": "Animation quả địa cầu 3D d3-geo zoom liên tục vào Socotra và chuyển tiếp sang ảnh vệ tinh",
+      "mainSubject": "Animation quả địa cầu 3D d3-geo zoom liên tục vào Socotra và chuyển tiếp sang ảnh vệ tinh",
+      "environment": "Tây bắc Ấn Độ Dương (12,5°B, 53,9°Đ)",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Animation quả địa cầu 3D d3-geo zoom liên tục vào Socotra và chuyển tiếp sang ảnh vệ tinh",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "top-down",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Quả địa cầu 3D Orthographic xoay & zoom liên tục từ Trái Đất đến Yemen/Socotra kèm cung khoảng cách 240 km & 380 km rồi hòa vào ảnh vệ tinh thật",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/49-hajhir-socotra-satview.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-49"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "cross-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-49"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-03-tectonic",
+      "beatSummary": "Cảnh 03 — Kiến Tạo Cô Lập Kỷ Miocene",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (TectonicIsolationAnimation) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 03 — Kiến Tạo Cô Lập Kỷ Miocene",
+      "visualStorytellingObjective": "Animation kiến tạo địa chất tách giãn Vịnh Aden theo dòng thời gian 20 triệu năm",
+      "mainSubject": "Animation kiến tạo địa chất tách giãn Vịnh Aden theo dòng thời gian 20 triệu năm",
+      "environment": "Vịnh Aden & Ấn Độ Dương",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Animation kiến tạo địa chất tách giãn Vịnh Aden theo dòng thời gian 20 triệu năm",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "top-down",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Mô phỏng tách giãn kiến tạo Vịnh Aden kỷ Miocene (20 triệu năm trước → Hiện tại) tách mảnh lục địa Socotra thành phòng thí nghiệm tiến hóa",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/03-satellite-iss032-e-10054-view-of-the-socotra-archipe.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-03"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-03"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-04-dragon-bio",
+      "beatSummary": "Cảnh 04 — Cây Huyết Rồng & Cơ Chế Hứng Sương",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (BiologicalFogHarvestOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 04 — Cây Huyết Rồng & Cơ Chế Hứng Sương",
+      "visualStorytellingObjective": "Ảnh thật rừng Firmihin & cây huyết rồng kết hợp lớp animation sinh học hứng sương mù",
+      "mainSubject": "Ảnh thật rừng Firmihin & cây huyết rồng kết hợp lớp animation sinh học hứng sương mù",
+      "environment": "Rừng Firmihin, Socotra",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Ảnh thật rừng Firmihin & cây huyết rồng kết hợp lớp animation sinh học hứng sương mù",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Kết hợp ảnh thực tế cây huyết rồng với animation luồng sương mù biển ngưng tụ trên tán ô, dòng giọt nước chảy dọc thân xuống rễ và vùng bóng mát",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/21-dixam-socotra-rokeb-di-firmihin-1.jpg",
+        "images/episode-002-socotra/05-dragon_tree_wide-dragons-blood-tree-socotra-island-10941931.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-21",
+        "socotra-v3-05"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-21",
+        "socotra-v3-05"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-05-desert-rose",
+      "beatSummary": "Cảnh 05 — Hoa Hồng Sa Mạc & Trữ Nước",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (WaterStorageCutawayOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 05 — Hoa Hồng Sa Mạc & Trữ Nước",
+      "visualStorytellingObjective": "Ảnh thật hoa hồng sa mạc Socotra kết hợp mặt cắt sinh học tích trữ nước trong thân bình",
+      "mainSubject": "Ảnh thật hoa hồng sa mạc Socotra kết hợp mặt cắt sinh học tích trữ nước trong thân bình",
+      "environment": "Socotra, Yemen",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Ảnh thật hoa hồng sa mạc Socotra kết hợp mặt cắt sinh học tích trữ nước trong thân bình",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "medium",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Kết hợp ảnh thực tế cây hoa hồng sa mạc Adenium socotranum với mặt cắt trong mờ minh họa thân phình trữ nước qua mùa khô hạn",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/17-desert_rose-bottle-trees-socotra-is-12448352605.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-17"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "cross-dissolve (1.0s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-17"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-06-karst",
+      "beatSummary": "Cảnh 06 — Núi Hajhir & Mặt Cắt Hang Hoq",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (KarstCrossSectionOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 06 — Núi Hajhir & Mặt Cắt Hang Hoq",
+      "visualStorytellingObjective": "Ảnh thật núi Hajhir chuyển bằng mặt cắt địa chất karst vào lòng hang Hoq",
+      "mainSubject": "Ảnh thật núi Hajhir chuyển bằng mặt cắt địa chất karst vào lòng hang Hoq",
+      "environment": "Dãy núi Hajhir & Hang Hoq",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Ảnh thật núi Hajhir chuyển bằng mặt cắt địa chất karst vào lòng hang Hoq",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "establishing",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Ảnh thật dãy núi Hajhir với thước độ cao 0→1.503 m chuyển tiếp bằng mặt cắt địa chất karst trượt mở lộ lòng hang Hoq dài ~3 km",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/50-hajhir-moisture-socotra-island-12488677703.jpg",
+        "images/episode-002-socotra/29-hoq_cave-al-hoq-cave-with-brahmi-greek-aramaic-and-.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-50",
+        "socotra-v3-29"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "soft-dissolve (1.2s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-50",
+        "socotra-v3-29"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-07-coastal-env",
+      "beatSummary": "Cảnh 07 — Gió Mùa Arher & Đầm Phá Detwah",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Explanatory Animation (MonsoonWindSandOverlay) + Slow Cinematic TransitionSeries.",
+      "narrativePurpose": "Cảnh 07 — Gió Mùa Arher & Đầm Phá Detwah",
+      "visualStorytellingObjective": "Ảnh thật cồn cát Arher & đầm phá Detwah kết hợp animation gió mùa vận chuyển cát và dòng nước ven bờ",
+      "mainSubject": "Ảnh thật cồn cát Arher & đầm phá Detwah kết hợp animation gió mùa vận chuyển cát và dòng nước ven bờ",
+      "environment": "Arher & Đầm phá Detwah",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Ảnh thật cồn cát Arher & đầm phá Detwah kết hợp animation gió mùa vận chuyển cát và dòng nước ven bờ",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Ảnh thật cồn cát Arher kết hợp luồng gió mùa & vận chuyển hạt cát, hòa mượt sang đầm phá Detwah kèm dải dòng chảy thủy triều ven bờ",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/36-arher_dunes-arher-dunes-6408215547.jpg",
+        "images/episode-002-socotra/40-detwah_coast-detwahlagune-gezien-vanaf-qalansyah.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-36",
+        "socotra-v3-40"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "soft-dissolve (1.4s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-36",
+        "socotra-v3-40"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    },
+    {
+      "sceneId": "socotra-v3-08-finale",
+      "beatSummary": "Cảnh 08 — Di Sản UNESCO & Lời Kết Bảo Tồn",
+      "layoutNotes": "Cinematic Hybrid Animated Documentary — no episode number, no AI notes, independent global subtitles.",
+      "motionNotes": "Gentle continuous documentary camera motion (4–5.5% max).",
+      "narrativePurpose": "Cảnh 08 — Di Sản UNESCO & Lời Kết Bảo Tồn",
+      "visualStorytellingObjective": "Hoàng hôn vàng điện ảnh kéo dài trên bờ biển Socotra (không số tập, không đoạn văn dài)",
+      "mainSubject": "Hoàng hôn vàng điện ảnh kéo dài trên bờ biển Socotra (không số tập, không đoạn văn dài)",
+      "environment": "Socotra, Yemen",
+      "foreground": "Natural foreground / explanatory overlay",
+      "midground": "Hoàng hôn vàng điện ảnh kéo dài trên bờ biển Socotra (không số tập, không đoạn văn dài)",
+      "background": "Real photography or d3-geo Earth/ocean backdrop",
+      "visualMetaphor": "Living evolutionary island explained through hybrid cinematography",
+      "cameraShot": "wide",
+      "cameraMovement": "Gentle continuous documentary motion",
+      "objectAnimation": "Subtle natural motion",
+      "secondaryAnimation": "Smooth 1.0–1.4s Cross/Soft Dissolve",
+      "lighting": "Natural documentary daylight and golden hour",
+      "colorPalette": [
+        "#040A14",
+        "#0E3456",
+        "#E2E8F0",
+        "#FDE047"
+      ],
+      "onScreenText": [],
+      "requiredImageAssets": [
+        "images/episode-002-socotra/38-detwah_coast-socotran-sunset-11081017915.jpg"
+      ],
+      "assetReferences": [
+        "socotra-v3-38"
+      ],
+      "subtitleSafeArea": "Bottom 46px centered (independent global layer)",
+      "transition": "fade (1.0s)",
+      "audioTiming": "Synced to FFprobe real VieNeu-TTS duration",
+      "requiredAssets": [
+        "socotra-v3-38"
+      ],
+      "scientificAccuracyNotes": "Verified real Socotra imagery + deterministic scientific/geographic animations."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "socotra-v3-01-hook",
+      "name": "Cảnh 01 — Mở Đầu: Hành Tinh Xa Lạ",
+      "sceneType": "REAL_MEDIA",
+      "startFrame": 0,
+      "durationInFrames": 330,
+      "narration": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Socotra thuộc Yemen.",
+      "visualDescription": "Ảnh thực tế cây huyết rồng cổ thụ và cao nguyên nhìn ra Biển Ả Rập (không số tập)",
+      "components": [
+        "TransitionSeries",
+        "SlowDocumentaryShots"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-02-globe",
+      "name": "Cảnh 02 — Quả Địa Cầu 3D & Vị Trí Địa Lý",
+      "sceneType": "ANIMATED_EXPLANATION",
+      "explanatoryAnimation": {
+        "category": "geographic",
+        "component": "AnimatedGlobeZoom",
+        "description": "Quả địa cầu 3D Orthographic xoay & zoom liên tục từ Trái Đất đến Yemen/Socotra kèm cung khoảng cách 240 km & 380 km rồi hòa vào ảnh vệ tinh thật",
+        "durationSec": 12.27
+      },
+      "startFrame": 330,
+      "durationInFrames": 368,
+      "narration": "Từ không gian, ta có thể thấy Socotra nằm biệt lập ở tây bắc Ấn Độ Dương, cách vùng Sừng châu Phi khoảng 240 km và bán đảo Ả Rập gần 380 km.",
+      "visualDescription": "Animation quả địa cầu 3D d3-geo zoom liên tục vào Socotra và chuyển tiếp sang ảnh vệ tinh",
+      "components": [
+        "TransitionSeries",
+        "AnimatedGlobeZoom"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "cross-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-03-tectonic",
+      "name": "Cảnh 03 — Kiến Tạo Cô Lập Kỷ Miocene",
+      "sceneType": "ANIMATED_EXPLANATION",
+      "explanatoryAnimation": {
+        "category": "geological",
+        "component": "TectonicIsolationAnimation",
+        "description": "Mô phỏng tách giãn kiến tạo Vịnh Aden kỷ Miocene (20 triệu năm trước → Hiện tại) tách mảnh lục địa Socotra thành phòng thí nghiệm tiến hóa",
+        "durationSec": 11.17
+      },
+      "startFrame": 698,
+      "durationInFrames": 335,
+      "narration": "Khoảng 18 đến 20 triệu năm trước, khi mảng Ả Rập tách khỏi châu Phi mở rộng Vịnh Aden, Socotra bị cô lập giữa đại dương và trở thành phòng thí nghiệm tiến hóa sống.",
+      "visualDescription": "Animation kiến tạo địa chất tách giãn Vịnh Aden theo dòng thời gian 20 triệu năm",
+      "components": [
+        "TransitionSeries",
+        "TectonicIsolationAnimation"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-04-dragon-bio",
+      "name": "Cảnh 04 — Cây Huyết Rồng & Cơ Chế Hứng Sương",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "biological",
+        "component": "BiologicalFogHarvestOverlay",
+        "description": "Kết hợp ảnh thực tế cây huyết rồng với animation luồng sương mù biển ngưng tụ trên tán ô, dòng giọt nước chảy dọc thân xuống rễ và vùng bóng mát",
+        "durationSec": 11.17
+      },
+      "startFrame": 1033,
+      "durationInFrames": 335,
+      "narration": "Biểu tượng của đảo là cây huyết rồng cổ thụ. Tán hình chiếc ô hứng sương mù từ biển, ngưng tụ thành từng giọt dẫn dọc thân xuống rễ, đồng thời che mát cho đất khô cằn.",
+      "visualDescription": "Ảnh thật rừng Firmihin & cây huyết rồng kết hợp lớp animation sinh học hứng sương mù",
+      "components": [
+        "TransitionSeries",
+        "BiologicalFogHarvestOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-05-desert-rose",
+      "name": "Cảnh 05 — Hoa Hồng Sa Mạc & Trữ Nước",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "biological",
+        "component": "WaterStorageCutawayOverlay",
+        "description": "Kết hợp ảnh thực tế cây hoa hồng sa mạc Adenium socotranum với mặt cắt trong mờ minh họa thân phình trữ nước qua mùa khô hạn",
+        "durationSec": 9.9
+      },
+      "startFrame": 1368,
+      "durationInFrames": 297,
+      "narration": "Còn trên những triền đá vôi khô hạn là hoa hồng sa mạc Socotra, với thân cây phình lớn như chiếc bình tự nhiên giúp tích trữ nước suốt mùa khô.",
+      "visualDescription": "Ảnh thật hoa hồng sa mạc Socotra kết hợp mặt cắt sinh học tích trữ nước trong thân bình",
+      "components": [
+        "TransitionSeries",
+        "WaterStorageCutawayOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "cross-dissolve",
+        "durationInFrames": 30
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-06-karst",
+      "name": "Cảnh 06 — Núi Hajhir & Mặt Cắt Hang Hoq",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "cross-section",
+        "component": "KarstCrossSectionOverlay",
+        "description": "Ảnh thật dãy núi Hajhir với thước độ cao 0→1.503 m chuyển tiếp bằng mặt cắt địa chất karst trượt mở lộ lòng hang Hoq dài ~3 km",
+        "durationSec": 12.5
+      },
+      "startFrame": 1665,
+      "durationInFrames": 375,
+      "narration": "Sâu trong nội địa, dãy núi đá hoa cương Hajhir vươn cao hơn 1.500 mét, còn ẩn dưới lớp đá vôi phía đông bắc là hang Hoq dài gần 3 km với những cột nhũ đá đồ sộ.",
+      "visualDescription": "Ảnh thật núi Hajhir chuyển bằng mặt cắt địa chất karst vào lòng hang Hoq",
+      "components": [
+        "TransitionSeries",
+        "KarstCrossSectionOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 36
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-07-coastal-env",
+      "name": "Cảnh 07 — Gió Mùa Arher & Đầm Phá Detwah",
+      "sceneType": "HYBRID",
+      "explanatoryAnimation": {
+        "category": "environmental",
+        "component": "MonsoonWindSandOverlay",
+        "description": "Ảnh thật cồn cát Arher kết hợp luồng gió mùa & vận chuyển hạt cát, hòa mượt sang đầm phá Detwah kèm dải dòng chảy thủy triều ven bờ",
+        "durationSec": 10
+      },
+      "startFrame": 2040,
+      "durationInFrames": 300,
+      "narration": "Ra tới ven biển, gió mùa vun đắp những cồn cát trắng Arher cao hàng chục mét bên vách đá, trước khi mở ra đầm phá Detwah xanh ngọc bích êm đềm.",
+      "visualDescription": "Ảnh thật cồn cát Arher & đầm phá Detwah kết hợp animation gió mùa vận chuyển cát và dòng nước ven bờ",
+      "components": [
+        "TransitionSeries",
+        "MonsoonWindSandOverlay"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "soft-dissolve",
+        "durationInFrames": 42
+      },
+      "assets": []
+    },
+    {
+      "id": "socotra-v3-08-finale",
+      "name": "Cảnh 08 — Di Sản UNESCO & Lời Kết Bảo Tồn",
+      "sceneType": "REAL_MEDIA",
+      "startFrame": 2340,
+      "durationInFrames": 359,
+      "narration": "Với 37% thực vật và 90% bò sát đặc hữu, Di sản Thiên nhiên Thế giới UNESCO này là một báu vật tiến hóa cần được trân trọng và gìn giữ.",
+      "visualDescription": "Hoàng hôn vàng điện ảnh kéo dài trên bờ biển Socotra (không số tập, không đoạn văn dài)",
+      "components": [
+        "TransitionSeries",
+        "SlowDocumentaryShots"
+      ],
+      "animation": {
+        "preset": "gentle",
+        "staggerFrames": 6
+      },
+      "camera": {
+        "type": "zoom-in",
+        "fromScale": 1,
+        "toScale": 1.055,
+        "fromX": 0,
+        "toX": 0,
+        "fromY": 0,
+        "toY": 0
+      },
+      "transition": {
+        "type": "fade",
+        "durationInFrames": 30
+      },
+      "assets": []
+    }
+  ],
+  "narration": {
+    "language": "vi-VN",
+    "speakingRate": 1,
+    "provider": "vieneu-tts",
+    "segments": [
+      {
+        "sceneId": "socotra-v3-01-hook",
+        "text": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Socotra thuộc Yemen.",
+        "normalizedText": "Giữa Ấn Độ Dương có một hòn đảo kỳ lạ đến mức khi đặt chân tới đây, bạn có thể nghĩ rằng mình đang ở trên một hành tinh khác. Đó là Xô-cô-tra thuộc Y-ê-men.",
+        "startFrame": 10,
+        "durationInFrames": 258
+      },
+      {
+        "sceneId": "socotra-v3-02-globe",
+        "text": "Từ không gian, ta có thể thấy Socotra nằm biệt lập ở tây bắc Ấn Độ Dương, cách vùng Sừng châu Phi khoảng 240 km và bán đảo Ả Rập gần 380 km.",
+        "normalizedText": "Từ không gian, ta có thể thấy Xô-cô-tra nằm biệt lập ở tây bắc Ấn Độ Dương, cách vùng Sừng châu Phi khoảng 240 ki-lô-mét và bán đảo Ả Rập gần 380 ki-lô-mét.",
+        "startFrame": 340,
+        "durationInFrames": 296
+      },
+      {
+        "sceneId": "socotra-v3-03-tectonic",
+        "text": "Khoảng 18 đến 20 triệu năm trước, khi mảng Ả Rập tách khỏi châu Phi mở rộng Vịnh Aden, Socotra bị cô lập giữa đại dương và trở thành phòng thí nghiệm tiến hóa sống.",
+        "normalizedText": "Khoảng 18 đến 20 triệu năm trước, khi mảng Ả Rập tách khỏi châu Phi mở rộng Vịnh Aden, Xô-cô-tra bị cô lập giữa đại dương và trở thành phòng thí nghiệm tiến hóa sống.",
+        "startFrame": 708,
+        "durationInFrames": 263
+      },
+      {
+        "sceneId": "socotra-v3-04-dragon-bio",
+        "text": "Biểu tượng của đảo là cây huyết rồng cổ thụ. Tán hình chiếc ô hứng sương mù từ biển, ngưng tụ thành từng giọt dẫn dọc thân xuống rễ, đồng thời che mát cho đất khô cằn.",
+        "normalizedText": "Biểu tượng của đảo là cây huyết rồng cổ thụ. Tán hình chiếc ô hứng sương mù từ biển, ngưng tụ thành từng giọt dẫn dọc thân xuống rễ, đồng thời che mát cho đất khô cằn.",
+        "startFrame": 1043,
+        "durationInFrames": 263
+      },
+      {
+        "sceneId": "socotra-v3-05-desert-rose",
+        "text": "Còn trên những triền đá vôi khô hạn là hoa hồng sa mạc Socotra, với thân cây phình lớn như chiếc bình tự nhiên giúp tích trữ nước suốt mùa khô.",
+        "normalizedText": "Còn trên những triền đá vôi khô hạn là hoa hồng sa mạc Xô-cô-tra, với thân cây phình lớn như chiếc bình tự nhiên giúp tích trữ nước suốt mùa khô.",
+        "startFrame": 1378,
+        "durationInFrames": 225
+      },
+      {
+        "sceneId": "socotra-v3-06-karst",
+        "text": "Sâu trong nội địa, dãy núi đá hoa cương Hajhir vươn cao hơn 1.500 mét, còn ẩn dưới lớp đá vôi phía đông bắc là hang Hoq dài gần 3 km với những cột nhũ đá đồ sộ.",
+        "normalizedText": "Sâu trong nội địa, dãy núi đá hoa cương Ha-hia vươn cao hơn 1.500 mét, còn ẩn dưới lớp đá vôi phía đông bắc là hang Hốc dài gần 3 ki-lô-mét với những cột nhũ đá đồ sộ.",
+        "startFrame": 1675,
+        "durationInFrames": 303
+      },
+      {
+        "sceneId": "socotra-v3-07-coastal-env",
+        "text": "Ra tới ven biển, gió mùa vun đắp những cồn cát trắng Arher cao hàng chục mét bên vách đá, trước khi mở ra đầm phá Detwah xanh ngọc bích êm đềm.",
+        "normalizedText": "Ra tới ven biển, gió mùa vun đắp những cồn cát trắng A-he cao hàng chục mét bên vách đá, trước khi mở ra đầm phá Đét-oa xanh ngọc bích êm đềm.",
+        "startFrame": 2050,
+        "durationInFrames": 228
+      },
+      {
+        "sceneId": "socotra-v3-08-finale",
+        "text": "Với 37% thực vật và 90% bò sát đặc hữu, Di sản Thiên nhiên Thế giới UNESCO này là một báu vật tiến hóa cần được trân trọng và gìn giữ.",
+        "normalizedText": "Với 37 phần trăm thực vật và 90 phần trăm bò sát đặc hữu, Di sản Thiên nhiên Thế giới U-nét-cô này là một báu vật tiến hóa cần được trân trọng và gìn giữ.",
+        "startFrame": 2350,
+        "durationInFrames": 275
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "vo-socotra-v3-01-hook",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-01-hook.mp3",
+      "startFrame": 10,
+      "durationInFrames": 258,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-02-globe",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-02-globe.mp3",
+      "startFrame": 340,
+      "durationInFrames": 296,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-03-tectonic",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-03-tectonic.mp3",
+      "startFrame": 708,
+      "durationInFrames": 263,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-04-dragon-bio",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-04-dragon-bio.mp3",
+      "startFrame": 1043,
+      "durationInFrames": 263,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-05-desert-rose",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-05-desert-rose.mp3",
+      "startFrame": 1378,
+      "durationInFrames": 225,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-06-karst",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-06-karst.mp3",
+      "startFrame": 1675,
+      "durationInFrames": 303,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-07-coastal-env",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-07-coastal-env.mp3",
+      "startFrame": 2050,
+      "durationInFrames": 228,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    },
+    {
+      "id": "vo-socotra-v3-08-finale",
+      "type": "voiceover",
+      "src": "audio/episode-002-socotra-v3/socotra-v3-08-finale.mp3",
+      "startFrame": 2350,
+      "durationInFrames": 275,
+      "volume": 1,
+      "fadeInFrames": 2,
+      "fadeOutFrames": 3,
+      "loop": false,
+      "license": "Project Narration Audio"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "socotra-v3-01-hook-sub-1",
+      "startFrame": 10,
+      "endFrame": 125,
+      "text": "Giữa Ấn Độ Dương có một hòn đảo kỳ\nlạ đến mức khi đặt chân tới đây,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-01-hook-sub-2",
+      "startFrame": 125,
+      "endFrame": 223,
+      "text": "bạn có thể nghĩ rằng mình đang\nở trên một hành tinh khác.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-01-hook-sub-3",
+      "startFrame": 223,
+      "endFrame": 267,
+      "text": "Đó là Socotra thuộc Yemen.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-02-globe-sub-1",
+      "startFrame": 340,
+      "endFrame": 495,
+      "text": "Từ không gian, ta có thể thấy Socotra\nnằm biệt lập ở tây bắc Ấn Độ Dương,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-02-globe-sub-2",
+      "startFrame": 495,
+      "endFrame": 635,
+      "text": "cách vùng Sừng châu Phi khoảng 240\nkm và bán đảo Ả Rập gần 380 km.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-03-tectonic-sub-1",
+      "startFrame": 708,
+      "endFrame": 761,
+      "text": "Khoảng 18 đến 20 triệu năm trước,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-03-tectonic-sub-2",
+      "startFrame": 761,
+      "endFrame": 845,
+      "text": "khi mảng Ả Rập tách khỏi\nchâu Phi mở rộng Vịnh Aden,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-03-tectonic-sub-3",
+      "startFrame": 845,
+      "endFrame": 970,
+      "text": "Socotra bị cô lập giữa đại dương và trở\nthành phòng thí nghiệm tiến hóa sống.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-04-dragon-bio-sub-1",
+      "startFrame": 1043,
+      "endFrame": 1113,
+      "text": "Biểu tượng của đảo là\ncây huyết rồng cổ thụ.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-04-dragon-bio-sub-2",
+      "startFrame": 1113,
+      "endFrame": 1175,
+      "text": "Tán hình chiếc ô hứng sương mù từ biển,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-04-dragon-bio-sub-3",
+      "startFrame": 1175,
+      "endFrame": 1250,
+      "text": "ngưng tụ thành từng giọt\ndẫn dọc thân xuống rễ,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-04-dragon-bio-sub-4",
+      "startFrame": 1250,
+      "endFrame": 1305,
+      "text": "đồng thời che mát cho đất khô cằn.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-05-desert-rose-sub-1",
+      "startFrame": 1378,
+      "endFrame": 1478,
+      "text": "Còn trên những triền đá vôi khô\nhạn là hoa hồng sa mạc Socotra,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-05-desert-rose-sub-2",
+      "startFrame": 1478,
+      "endFrame": 1603,
+      "text": "với thân cây phình lớn như chiếc bình tự\nnhiên giúp tích trữ nước suốt mùa khô.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-06-karst-sub-1",
+      "startFrame": 1675,
+      "endFrame": 1808,
+      "text": "Sâu trong nội địa, dãy núi đá hoa\ncương Hajhir vươn cao hơn 1.500 mét,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-06-karst-sub-2",
+      "startFrame": 1808,
+      "endFrame": 1978,
+      "text": "còn ẩn dưới lớp đá vôi phía đông bắc là hang\nHoq dài gần 3 km với những cột nhũ đá đồ sộ.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-07-coastal-env-sub-1",
+      "startFrame": 2050,
+      "endFrame": 2076,
+      "text": "Ra tới ven biển,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-07-coastal-env-sub-2",
+      "startFrame": 2076,
+      "endFrame": 2192,
+      "text": "gió mùa vun đắp những cồn cát trắng\nArher cao hàng chục mét bên vách đá,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-07-coastal-env-sub-3",
+      "startFrame": 2192,
+      "endFrame": 2277,
+      "text": "trước khi mở ra đầm phá\nDetwah xanh ngọc bích êm đềm.",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-08-finale-sub-1",
+      "startFrame": 2350,
+      "endFrame": 2431,
+      "text": "Với 37% thực vật và 90% bò sát đặc hữu,",
+      "highlights": [],
+      "precision": "estimated"
+    },
+    {
+      "id": "socotra-v3-08-finale-sub-2",
+      "startFrame": 2431,
+      "endFrame": 2625,
+      "text": "Di sản Thiên nhiên Thế giới UNESCO này là một\nbáu vật tiến hóa cần được trân trọng và gìn giữ.",
+      "highlights": [],
+      "precision": "estimated"
+    }
+  ],
+  "assets": [
+    {
+      "id": "socotra-v3-11",
+      "type": "image",
+      "path": "images/episode-002-socotra/11-dragon_tree_wide-dracaena-cinnabari-51877701132.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Rod Waddington from Kergunyah, Australia (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-20",
+      "type": "image",
+      "path": "images/episode-002-socotra/20-dixam-ultimate-infinity-pool-overlooking-the-ara.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Valerian Guillot (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-49",
+      "type": "image",
+      "path": "images/episode-002-socotra/49-hajhir-socotra-satview.jpg",
+      "license": "Public domain",
+      "attribution": "Wikimedia Commons Contributor (Public domain, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-03",
+      "type": "image",
+      "path": "images/episode-002-socotra/03-satellite-iss032-e-10054-view-of-the-socotra-archipe.jpg",
+      "license": "Public domain",
+      "attribution": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center (Public domain, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-21",
+      "type": "image",
+      "path": "images/episode-002-socotra/21-dixam-socotra-rokeb-di-firmihin-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Hardscarf (CC BY-SA 4.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-05",
+      "type": "image",
+      "path": "images/episode-002-socotra/05-dragon_tree_wide-dragons-blood-tree-socotra-island-10941931.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Rod Waddington from Kergunyah, Australia (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-17",
+      "type": "image",
+      "path": "images/episode-002-socotra/17-desert_rose-bottle-trees-socotra-is-12448352605.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Rod Waddington from Kergunyah, Australia (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-50",
+      "type": "image",
+      "path": "images/episode-002-socotra/50-hajhir-moisture-socotra-island-12488677703.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Rod Waddington from Kergunyah, Australia (CC BY-SA 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-29",
+      "type": "image",
+      "path": "images/episode-002-socotra/29-hoq_cave-al-hoq-cave-with-brahmi-greek-aramaic-and-.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Valerian Guillot (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-36",
+      "type": "image",
+      "path": "images/episode-002-socotra/36-arher_dunes-arher-dunes-6408215547.jpg",
+      "license": "CC BY 2.0",
+      "attribution": "Gerry &amp; Bonni (CC BY 2.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-40",
+      "type": "image",
+      "path": "images/episode-002-socotra/40-detwah_coast-detwahlagune-gezien-vanaf-qalansyah.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Hardscarf (CC BY-SA 4.0, Wikimedia Commons)"
+    },
+    {
+      "id": "socotra-v3-38",
+      "type": "image",
+      "path": "images/episode-002-socotra/38-detwah_coast-socotran-sunset-11081017915.jpg",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Rod Waddington from Kergunyah, Australia (CC BY-SA 2.0, Wikimedia Commons)"
+    }
+  ],
+  "pacing": {
+    "mode": "slow",
+    "preferredSceneDuration": [
+      10,
+      15
+    ],
+    "preferredShotDuration": [
+      5,
+      8
+    ],
+    "minimumShotDuration": 4,
+    "allowExtendedShots": true,
+    "transitionDuration": [
+      0.8,
+      1.2
+    ],
+    "cameraMotion": "gentle",
+    "audioContinuity": true
+  },
+  "renderConfig": {
+    "compositionId": "SocotraIslandEp02V3",
+    "outputFile": "output/episodes/episode-002-socotra/episode-002-socotra-v3.mp4",
+    "codec": "h264",
+    "audioCodec": "aac",
+    "theme": "nature",
+    "enableSubtitles": true,
+    "burnInSubtitles": true,
+    "exportSRT": true,
+    "exportSubtitleJSON": true,
+    "subtitleMode": "minimal",
+    "enableAudio": true
+  },
+  "outputProfiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "aspectRatio": "16:9",
+      "compositionId": "SocotraIslandEp02V3",
+      "outputFile": "output/episodes/episode-002-socotra/episode-002-socotra-v3.mp4"
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "platform": "tiktok",
+      "compositionId": "SocotraIslandEp02V3Portrait",
+      "outputFile": "output/episodes/episode-002-socotra/episode-002-socotra-portrait-9x16.mp4",
+      "safeArea": {
+        "top": 180,
+        "bottom": 420,
+        "left": 90,
+        "right": 180
+      }
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "aspectRatio": "1:1"
+    }
+  }
+}
