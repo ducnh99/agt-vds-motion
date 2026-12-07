@@ -41,6 +41,7 @@ dist/
 .env
 .env.*
 *.pem
+!config/release-public.pem
 *.key
 *.p12
 *.pfx
@@ -51,3 +52,7 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Release archives, signing keys, updater state and backups
+.updates/
+releases/

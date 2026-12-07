@@ -5,7 +5,9 @@
   "description": "Professional 2D Educational Motion Graphics & Automated Video Production Studio built with Remotion, React, TypeScript, SVG, D3.js, TopoJSON, and Zod.",
   "type": "module",
   "scripts": {
-    "start": "npm --prefix studio run dev",
+    "start": "node scripts/studio-launcher.mjs",
+    "release:pack": "node scripts/package-release.mjs",
+    "test:updater": "node --test scripts/updater.test.mjs",
     "dev": "remotion studio",
     "studio": "remotion studio",
     "studio:install": "npm --prefix studio install",
@@ -31,6 +33,7 @@
     "@remotion/media-utils": "^4.0.548",
     "@remotion/paths": "^4.0.548",
     "@remotion/transitions": "^4.0.548",
+    "adm-zip": "^0.6.1",
     "d3": "^7.9.2",
     "d3-geo": "^3.1.2",
     "react": "^19.3.1",
@@ -42,6 +45,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/adm-zip": "^0.5.8",
     "@types/d3": "^7.4.3",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^26.6.11",

@@ -24,6 +24,7 @@ import {
 import { isValidAgentProvider, listAgentAdapters } from "./agent-adapters.js";
 import { StudioJobQueue } from "./job-queue.js";
 import type { ExecutorId, JobKind, VoiceOption } from "./types.js";
+import { beginUpdate, checkRelease, updaterState, updateInProgress } from './updates.js';
 
 const PORT = Number(process.env.STUDIO_PORT ?? 3002);
 const app = express();
@@ -36,6 +37,32 @@ app.use("/api", (_req, res, next) => {
 });
 
 const jobQueue = new StudioJobQueue();
+// Updating executes trusted local code. Restrict this API to the local Studio UI.
+app.use('/api/updates', (req, res, next) => {
+  const host = req.hostname;
+  const origin = req.headers.origin;
+  const allowedHost = ['localhost', '127.0.0.1', '[::1]'].includes(host);
+  const allowedOrigin = !origin || ['localhost', '127.0.0.1'].some(hostname => [Number(process.env.STUDIO_WEB_PORT ?? 3001), PORT].some(port => origin === `http://${hostname}:${port}`));
+  if (!allowedHost || !allowedOrigin || (req.method === 'POST' && !req.is('application/json'))) {
+    res.status(403).json({ error: 'Updates are available only from the local Studio UI.' }); return;
+  }
+  next();
+});
+app.get('/api/updates/status', (_req, res) => res.json(updaterState()));
+app.get('/api/updates/check', async (req, res) => {
+  try { res.json(await checkRelease(req.query.force === '1')); }
+  catch (error) { res.status(503).json({ ...updaterState(), available: false, error: error instanceof Error ? error.message : String(error) }); }
+});
+app.post('/api/updates/install', async (_req, res) => {
+  try { res.status(202).json(await beginUpdate(jobQueue)); }
+  catch (error) { res.status(409).json({ error: error instanceof Error ? error.message : String(error) }); }
+});
+app.use('/api', (req, res, next) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && updateInProgress()) {
+    res.status(409).json({ error: 'An app update is in progress. Please wait for Studio to restart.' }); return;
+  }
+  next();
+});
 const sseClients = new Set<express.Response>();
 
 function broadcastSSE(event: string, payload: unknown): void {
@@ -68,6 +95,8 @@ watcher.on("all", (_eventName, changedPath) => {
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
+    version: updaterState().currentVersion,
+    supervisorPid: Number(process.env.VDS_SUPERVISOR_PID) || null,
     service: "ai-video-studio-server",
     architecture: "agent-agnostic-file-based-local",
     workspaceRoot: WORKSPACE_ROOT,

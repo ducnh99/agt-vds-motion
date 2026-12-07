@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import AdmZip from 'adm-zip';
+import { isCodePath, RELEASE_ORIGIN, sha256, compareVersions, verifyRelease } from './release-core.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const arg = (key) => process.argv.find(v => v.startsWith(`--${key}=`))?.slice(key.length + 3);
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const studio = JSON.parse(fs.readFileSync(path.join(root, 'studio/package.json'), 'utf8'));
+compareVersions(pkg.version, '0.0.0');
+if (pkg.version !== studio.version) throw new Error('Root and Studio versions must match');
+const keyPath = path.resolve(root, process.env.VDS_RELEASE_PRIVATE_KEY || '.updates/signing-private.pem');
+if (!fs.existsSync(keyPath)) throw new Error('Signing key missing. Set VDS_RELEASE_PRIVATE_KEY to the private key (never include it in a release).');
+const key = fs.readFileSync(keyPath);
+const publicKey = fs.readFileSync(path.join(root, 'config/release-public.pem'));
+const probe = Buffer.from('vds-release-key-check');
+if (!crypto.verify(null, probe, publicKey, crypto.sign(null, probe, key))) throw new Error('Signing key does not match trusted public key');
+const candidates = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, maxBuffer: 32 * 1024 * 1024 }).toString().split('\0').filter(Boolean);
+const ignored = new Set(execFileSync('git', ['ls-files', '--cached', '--ignored', '--exclude-standard', '-z'], { cwd: root }).toString().split('\0'));
+const files = [...new Set([...candidates, 'config/source-files.json'])].filter(name => !ignored.has(name) && isCodePath(name) && (name === 'config/source-files.json' || fs.existsSync(path.join(root, name)))).sort();
+fs.writeFileSync(path.join(root, 'config/source-files.json'), JSON.stringify(files, null, 2));
+const zip = new AdmZip();
+for (const name of files) {
+  const abs = path.join(root, name);
+  if (!fs.lstatSync(abs).isFile()) throw new Error(`Only regular source files allowed: ${name}`);
+  zip.addFile(name, fs.readFileSync(abs), '', fs.statSync(abs).mode);
+}
+const bytes = zip.toBuffer();
+const filename = `v${pkg.version.split('.').join('')}.zip`;
+const payload = JSON.stringify({ version: pkg.version, url: `${RELEASE_ORIGIN}/builds/${filename}`, sha256: sha256(bytes), size: bytes.length, publishedAt: new Date().toISOString(), notes: arg('notes') || 'VDS Motion Studio ' + pkg.version, files, nodeMajorMin: 22 });
+const envelope = JSON.stringify({ payload, signature: crypto.sign(null, Buffer.from(payload), key).toString('base64') }, null, 2);
+verifyRelease(JSON.parse(envelope), publicKey);
+const out = path.join(root, 'releases', pkg.version);
+fs.mkdirSync(out, { recursive: true });
+if (fs.existsSync(path.join(out, filename)) && !process.argv.includes('--replace')) throw new Error('Release already exists locally; use --replace before publication only');
+fs.writeFileSync(path.join(out, filename), bytes);
+fs.writeFileSync(path.join(out, 'latest.json'), envelope);
+console.log(JSON.stringify({ version: pkg.version, file: path.join(out, filename), size: bytes.length, files: files.length, sha256: sha256(bytes) }, null, 2));

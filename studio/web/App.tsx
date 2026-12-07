@@ -17,14 +17,15 @@ import {
   Lock,
   Moon,
   Plus,
-  Radio,
   Rocket,
   Search,
   Sun,
   Terminal,
   CheckCircle2,
   XCircle,
+  Download,
 } from "lucide-react";
+import { UpdateScreen, UPDATE_ACTIVE, type UpdateStatus } from './components/UpdateScreen';
 import pkg from "../package.json";
 import type {
   AgentAdapterInfo,
@@ -56,7 +57,7 @@ const ProjectWorkspace = lazy(() =>
   import("./components/ProjectWorkspace").then((m) => ({ default: m.ProjectWorkspace }))
 );
 
-type ViewMode = "library" | "create" | "detail" | "jobs" | "setup" | "about";
+type ViewMode = "library" | "create" | "detail" | "jobs" | "setup" | "about" | "update";
 type ThemeMode = "light" | "dark";
 
 export const App: React.FC = () => {
@@ -90,9 +91,57 @@ export const App: React.FC = () => {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [copiedSetup, setCopiedSetup] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateStatus | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const [updateDisconnected, setUpdateDisconnected] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+
+  const checkUpdates = useCallback(async () => {
+    setCheckingUpdate(true);
+    try {
+      const response = await fetch('/api/updates/check?force=1');
+      const data = await response.json();
+      setUpdateInfo(data);
+      setUpdateError(response.ok ? null : data.error);
+    } catch (error) { setUpdateError(error instanceof Error ? error.message : String(error)); }
+    finally { setCheckingUpdate(false); }
+  }, []);
+
+  const installUpdate = async () => {
+    setView('update'); setUpdateError(null);
+    setUpdateInfo(info => info ? { ...info, state: { phase: 'queued', message: locale === 'vi' ? 'Đang chuẩn bị cập nhật…' : 'Preparing update…' } } : info);
+    try {
+      const response = await fetch('/api/updates/install', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setUpdateInfo(info => ({ ...info, ...data }));
+    } catch (error) {
+      setUpdateError(error instanceof Error ? error.message : String(error));
+      setUpdateInfo(info => info ? { ...info, state: { phase: 'failed', message: locale === 'vi' ? 'Chưa thể cập nhật.' : 'Unable to start update.' } } : info);
+    }
+  };
+
+  useEffect(() => {
+    void checkUpdates();
+    let stopped = false;
+    const poll = async () => {
+      try {
+        const response = await fetch('/api/updates/status');
+        if (!response.ok) throw new Error('Update status unavailable');
+        const data: UpdateStatus = await response.json();
+        if (stopped) return;
+        setUpdateDisconnected(false);
+        setUpdateInfo(info => ({ ...info, ...data, available: data.state.phase === 'completed' ? false : info?.available }));
+        if (UPDATE_ACTIVE.includes(data.state.phase)) setView('update');
+        if (data.state.phase === 'completed' && data.currentVersion !== pkg.version) window.location.reload();
+      } catch { if (!stopped) setUpdateDisconnected(true); }
+    };
+    const timer = setInterval(() => void poll(), 2000);
+    return () => { stopped = true; clearInterval(timer); };
+  }, [checkUpdates]);
 
   const t = MESSAGES[locale];
-  const appVersion = `v${pkg.version}`;
+  const appVersion = `v${updateInfo?.currentVersion ?? pkg.version}`;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -239,7 +288,7 @@ export const App: React.FC = () => {
   ).length;
 
   const headerTitle =
-    view === "create"
+    view === "update" ? (locale === 'vi' ? 'Cập nhật ứng dụng' : 'App update') : view === "create"
       ? t.headerCreateTitle
       : view === "jobs"
         ? t.headerJobsTitle
@@ -252,7 +301,7 @@ export const App: React.FC = () => {
               : t.headerLibraryTitle;
 
   const headerSubtitle =
-    view === "create"
+    view === "update" ? (locale === 'vi' ? 'Phiên bản source và tiến trình cài đặt' : 'Source releases and installation progress') : view === "create"
       ? `${appVersion} • File-based Local`
       : view === "jobs"
         ? t.headerJobsSub(runningJobCount, jobs.length)
@@ -276,8 +325,12 @@ export const App: React.FC = () => {
             <div className="text-sm font-extrabold tracking-tight text-slate-950 dark:text-white">
               VDS Motion
             </div>
-            <div className="font-mono text-[11px] font-semibold text-[#5B21B6] dark:text-violet-400">
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#5B21B6] dark:text-violet-400">
               {appVersion}
+              {(updateInfo?.available || UPDATE_ACTIVE.includes(updateInfo?.state.phase ?? '')) && <button
+                onClick={() => { if (UPDATE_ACTIVE.includes(updateInfo?.state.phase ?? '')) setView('update'); else void installUpdate(); }}
+                className="cursor-pointer rounded-md bg-violet-100 px-1.5 py-0.5 font-sans text-[10px] font-bold text-violet-800 hover:bg-violet-200 dark:bg-violet-900 dark:text-violet-100"
+              >{locale === 'vi' ? 'Cập nhật' : 'Update'}</button>}
             </div>
           </div>
         </div>
@@ -324,49 +377,30 @@ export const App: React.FC = () => {
             )}
           </button>
 
-          <button
-            onClick={() => setView("setup")}
-            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
-              view === "setup"
-                ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              <Rocket className="h-4 w-4" /> {t.navSetup}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setView("about")}
-            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
-              view === "about"
-                ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              <Info className="h-4 w-4" /> {t.navAbout}
-            </span>
-          </button>
         </nav>
 
-        <div className="mt-auto space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800/80">
-          <div className="flex items-center gap-2 px-2 text-[11px] text-slate-500 dark:text-slate-400">
-            <Radio
-              className={`h-3.5 w-3.5 ${sseConnected ? "text-emerald-500 dark:text-emerald-400" : "text-amber-500 dark:text-amber-400"}`}
-            />
-            {sseConnected ? t.sseConnected : t.sseConnecting}
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-            <strong className="text-slate-800 dark:text-slate-200">
-              VDS Motion {appVersion}
-            </strong>
-            <br />
-            {t.sidebarNote}{" "}
-            <code className="text-[#5B21B6] dark:text-violet-300">docs/production/</code>.
-          </div>
-        </div>
+        <nav className="mt-auto space-y-1 border-t border-slate-200 pt-4 dark:border-slate-800/80">
+          {([
+            { target: 'about', label: t.navAbout, Icon: Info },
+            { target: 'setup', label: t.navSetup, Icon: Rocket },
+            { target: 'update', label: locale === 'vi' ? 'Phiên bản & cập nhật' : 'Versions & updates', Icon: Download },
+          ] as const).map(({ target, label, Icon }) => (
+            <button
+              key={target}
+              onClick={() => {
+                setView(target);
+                if (target === 'update') void checkUpdates();
+              }}
+              className={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
+                view === target
+                  ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+              }`}
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </button>
+          ))}
+        </nav>
       </aside>
 
       {/* Right Column: Fixed Header + Scrollable Content */}
@@ -436,6 +470,7 @@ export const App: React.FC = () => {
 
         {/* Scrollable Main Content */}
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+          {view === 'update' && <UpdateScreen info={updateInfo} error={updateError} disconnected={updateDisconnected} checking={checkingUpdate} onCheck={() => void checkUpdates()} onInstall={() => void installUpdate()} vi={locale === 'vi'} />}
           <Suspense
             fallback={
               <div className="flex items-center justify-center py-20 text-slate-500 dark:text-slate-400">
