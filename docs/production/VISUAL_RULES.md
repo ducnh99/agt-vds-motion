@@ -4,8 +4,8 @@
    - Blend **Real Media** (~45% target), **Hybrid** (real photo/footage + explanatory scientific/geological/biological overlay, ~30%), and **Animated Explanation** (3D globe zoom, cross-sections, time-lapse simulations, ~25%).
    - Never rely solely on static photo zoom/pan slideshows or PowerPoint-style text slides.
 2. **Real Image First Priority**:
-   1. Commercial-safe real photographs (Wikimedia Commons, NASA, NOAA, Openverse).
-   2. Licensed real video footage.
+   1. High-resolution real photographs matching the actual subject/location.
+   2. Real video footage.
    3. True-color satellite imagery & accurate D3-geo / Natural Earth maps.
    4. Deterministic explanatory animations.
    5. AI illustrations **only** when real capture is impossible.

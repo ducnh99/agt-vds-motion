@@ -77,8 +77,8 @@ const ADAPTER_INFOS: Record<AgentProvider, AgentAdapterInfo> = {
   },
   "claude-code": {
     provider: "claude-code",
-    displayName: "Claude Code",
-    shortName: "Claude Code",
+    displayName: "Anthropic Claude",
+    shortName: "Claude",
     instructionEntrypoint: "CLAUDE.md -> AGENTS.md + docs/production/PRODUCTION_PROTOCOL.md",
     verificationStatus: "compatible_design",
     description: "Tương thích qua CLAUDE.md và giao thức dùng chung (thiết kế chuẩn tương thích, chưa chạy thử CLI trực tiếp).",
@@ -91,13 +91,29 @@ const ADAPTER_INFOS: Record<AgentProvider, AgentAdapterInfo> = {
     verificationStatus: "compatible_design",
     description: "Tương thích qua AGENTS.md và giao thức dùng chung (thiết kế chuẩn tương thích, chưa chạy thử CLI trực tiếp).",
   },
+  cursor: {
+    provider: "cursor",
+    displayName: "Grok Build (Cursor)",
+    shortName: "Grok Build (Cursor)",
+    instructionEntrypoint: ".cursor/rules/vds-motion.mdc -> AGENTS.md + docs/production/PRODUCTION_PROTOCOL.md",
+    verificationStatus: "compatible_design",
+    description: "Tương thích qua .cursor/rules/vds-motion.mdc và AGENTS.md (thiết kế chuẩn tương thích, chưa chạy thử trực tiếp).",
+  },
+  "meta-muse": {
+    provider: "meta-muse",
+    displayName: "Meta Muse",
+    shortName: "Meta Muse",
+    instructionEntrypoint: "AGENTS.md + docs/production/PRODUCTION_PROTOCOL.md",
+    verificationStatus: "compatible_design",
+    description: "Tương thích qua AGENTS.md và docs/production/PRODUCTION_PROTOCOL.md (thiết kế chuẩn tương thích, chưa chạy thử trực tiếp).",
+  },
   generic: {
     provider: "generic",
-    displayName: "Other AI Coding Agent",
-    shortName: "Generic Agent",
+    displayName: "Other agent",
+    shortName: "Other agent",
     instructionEntrypoint: "docs/production/PRODUCTION_PROTOCOL.md",
     verificationStatus: "compatible_design",
-    description: "Dành cho bất kỳ AI Coding Agent nào đọc trực tiếp docs/production/PRODUCTION_PROTOCOL.md.",
+    description: "Dành cho bất kỳ AI Agent nào đọc trực tiếp docs/production/PRODUCTION_PROTOCOL.md.",
   },
 };
 
@@ -117,6 +133,16 @@ export const AGENT_ADAPTERS: Record<AgentProvider, AgentAdapter> = {
     buildInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS.codex, ctx, "produce"),
     buildRevisionInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS.codex, ctx, "revise"),
   },
+  cursor: {
+    ...ADAPTER_INFOS.cursor,
+    buildInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS.cursor, ctx, "produce"),
+    buildRevisionInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS.cursor, ctx, "revise"),
+  },
+  "meta-muse": {
+    ...ADAPTER_INFOS["meta-muse"],
+    buildInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS["meta-muse"], ctx, "produce"),
+    buildRevisionInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS["meta-muse"], ctx, "revise"),
+  },
   generic: {
     ...ADAPTER_INFOS.generic,
     buildInstruction: (ctx) => buildStandardPrompt(ADAPTER_INFOS.generic, ctx, "produce"),
@@ -129,6 +155,8 @@ export function isValidAgentProvider(value: unknown): value is AgentProvider {
     value === "antigravity" ||
     value === "claude-code" ||
     value === "codex" ||
+    value === "cursor" ||
+    value === "meta-muse" ||
     value === "generic"
   );
 }
@@ -145,6 +173,8 @@ export function listAgentAdapters(): AgentAdapterInfo[] {
     ADAPTER_INFOS.antigravity,
     ADAPTER_INFOS["claude-code"],
     ADAPTER_INFOS.codex,
+    ADAPTER_INFOS.cursor,
+    ADAPTER_INFOS["meta-muse"],
     ADAPTER_INFOS.generic,
   ];
 }

@@ -1,13 +1,13 @@
 {
   "name": "vds-motion-studio",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Professional 2D Educational Motion Graphics & Automated Video Production Studio built with Remotion, React, TypeScript, SVG, D3.js, TopoJSON, and Zod.",
   "type": "module",
   "scripts": {
+    "start": "npm --prefix studio run dev",
     "dev": "remotion studio",
     "studio": "remotion studio",
-    "studio:app": "npm --prefix studio run dev",
     "studio:install": "npm --prefix studio install",
     "preview": "remotion studio",
     "render": "remotion render src/index.ts SolarSystemDemo output/solar-system-demo.mp4 --codec=h264 --audio-codec=aac",

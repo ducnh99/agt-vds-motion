@@ -1,6 +1,6 @@
 # Shared Production Protocol (Agent-Agnostic, File-Based Local)
 
-This document is the **single source of truth** for any AI Coding Agent (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, or **Generic AI Coding Agent**) collaborating with **AI Video Studio** and the **VDS Motion Studio** local engine.
+This document is the **single source of truth** for any AI Agent (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, or **Generic AI Agent**) collaborating with **AI Video Studio** and the **VDS Motion Studio** local engine.
 
 > Core principle: **Zero lock-in to any single AI provider or chat history.** Every project's state, decisions, checkpoints, locks, and deliverables live on the local filesystem inside `studio-projects/<project-id>/`.
 
@@ -19,7 +19,7 @@ This document is the **single source of truth** for any AI Coding Agent (**Googl
 | `script.md` | Agent | Vietnamese/target-language narration script. |
 | `storyboard.md` | Agent | 24-field visual-first storyboard. |
 | `episode.json` | Agent | Validated `EpisodeSchema` JSON (strictly agent-agnostic; synced to `episodes/<id>.json`). |
-| `asset-manifest.json` | Agent | 15-field licensing & attribution metadata for all media assets. |
+| `asset-manifest.json` | Agent | Basic asset manifest (local path, resolution, scene mapping, optional source URL). |
 | `previews/` | Local Engine / Agent | Keyframe PNGs, contact sheets, and `tiktok-safe-area-preview.png`. |
 | `outputs/` | Local Engine | Final MP4s (`16:9`, `9:16`, `1:1`), `.srt`, `.subtitles.json`, thumbnails, reports. |
 | `logs/` | Local Engine / Agent | Execution logs per job/session. |
@@ -43,6 +43,7 @@ This document is the **single source of truth** for any AI Coding Agent (**Googl
    - `docs/production/PRODUCTION_WORKFLOW.md`
    - `docs/production/VISUAL_RULES.md`
    - `docs/production/ANIMATION_RULES.md`
+   - `docs/production/FRAME_ANIMATION_RULES.md` (when `visualStyle` is 2D Frame-by-Frame Cel or Motion Comic)
    - `docs/production/AUDIO_RULES.md`
    - `docs/production/SUBTITLE_RULES.md`
    - `docs/production/ASSET_RULES.md`

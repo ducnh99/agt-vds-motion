@@ -14,15 +14,21 @@ import type {
   StudioRequest,
   StudioStatus,
   StudioStep,
+  StudioTopicFolder,
   SubtitleMode,
 } from "./types.js";
 import { getAgentAdapter, isValidAgentProvider } from "./agent-adapters.js";
 
 export const WORKSPACE_ROOT = path.resolve(process.cwd(), "..");
 export const STUDIO_PROJECTS_DIR = path.join(WORKSPACE_ROOT, "studio-projects");
-export const EPISODES_DIR = path.join(WORKSPACE_ROOT, "episodes");
 export const OUTPUT_DIR = path.join(WORKSPACE_ROOT, "output");
 export const PUBLIC_DIR = path.join(WORKSPACE_ROOT, "public");
+
+interface TopicCollectionMeta {
+  slug: string;
+  name: string;
+  createdAt: string;
+}
 
 export function toRelPath(absPath: string): string {
   return path.relative(WORKSPACE_ROOT, absPath).split(path.sep).join("/");
@@ -38,7 +44,7 @@ export function makeMediaUrls(absPath: string): { relPath: string; url: string; 
   };
 }
 
-export function slugifyTopic(input: string): string {
+export function slugifyName(input: string, fallback = "general"): string {
   const normalized = input
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -48,8 +54,13 @@ export function slugifyTopic(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
+  return normalized || fallback;
+}
+
+export function slugifyTopic(input: string): string {
+  const slug = slugifyName(input, "video-project");
   const datePart = new Date().toISOString().slice(0, 10);
-  return `${datePart}-${normalized || "video-project"}`;
+  return `${datePart}-${slug}`;
 }
 
 export function createDefaultSteps(defaultAgent: AgentProvider = "antigravity"): StudioStep[] {
@@ -90,7 +101,7 @@ export function createDefaultSteps(defaultAgent: AgentProvider = "antigravity"):
     },
     {
       id: "assets",
-      label: "Tìm kiếm ảnh thật & kiểm tra bản quyền",
+      label: "Tìm kiếm ảnh thật & chọn lọc tài nguyên",
       checkpoint: "ASSETS_VERIFIED",
       owner: "agent",
       executor: defaultAgent,
@@ -151,6 +162,7 @@ export function createDefaultLock(): ProjectLock {
 
 export function createDefaultHandover(
   projectId: string,
+  projectDirRel: string,
   steps: StudioStep[],
   lastExecutor: ExecutorId = "user"
 ): ProjectHandover {
@@ -170,10 +182,10 @@ export function createDefaultHandover(
     userFeedbackSummary: "",
     productionDecisions: [],
     modifiedFiles: [],
-    artifactReferences: [`studio-projects/${projectId}/request.json`],
+    artifactReferences: [`${projectDirRel}/request.json`],
     lastExecutor,
     handoverNotes:
-      "Dự án vừa được khởi tạo. Agent bắt đầu từ bước Nghiên cứu & kiểm chứng khoa học theo docs/production/PRODUCTION_PROTOCOL.md.",
+      "Project initialized. Agent starts from Research & Fact-Checking following docs/production/PRODUCTION_PROTOCOL.md.",
     updatedAt: new Date().toISOString(),
   };
 }
@@ -301,6 +313,82 @@ function collectAudioFiles(episodeId?: string): MediaFileEntry[] {
     .map((f) => toMediaEntry(f, "audio"));
 }
 
+/**
+ * Resolves a project's physical directory across 2-level (studio-projects/<topicSlug>/<id>)
+ * and 1-level fallback (studio-projects/<id>).
+ */
+export function resolveProjectLocation(
+  id: string
+): { projectDir: string; topicSlug: string; topicName: string } | null {
+  if (!fs.existsSync(STUDIO_PROJECTS_DIR)) return null;
+
+  // 1) Check 2-level topic folders first
+  for (const entry of fs.readdirSync(STUDIO_PROJECTS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const topicDir = path.join(STUDIO_PROJECTS_DIR, entry.name);
+    const candidate = path.join(topicDir, id);
+    if (fs.existsSync(path.join(candidate, "request.json"))) {
+      const meta = safeReadJson<TopicCollectionMeta>(path.join(topicDir, "collection.json"));
+      return {
+        projectDir: candidate,
+        topicSlug: entry.name,
+        topicName: meta?.name ?? entry.name,
+      };
+    }
+  }
+
+  // 2) Fallback: 1-level direct project folder
+  const flatDir = path.join(STUDIO_PROJECTS_DIR, id);
+  if (fs.existsSync(path.join(flatDir, "request.json"))) {
+    const req = safeReadJson<StudioRequest>(path.join(flatDir, "request.json"));
+    const name = req?.series?.trim() || "General";
+    return {
+      projectDir: flatDir,
+      topicSlug: slugifyName(name, "general"),
+      topicName: name,
+    };
+  }
+
+  return null;
+}
+
+export function resolveProjectDir(id: string): string | null {
+  return resolveProjectLocation(id)?.projectDir ?? null;
+}
+
+export function createTopicFolder(name: string): StudioTopicFolder {
+  const cleanName = name.trim();
+  if (!cleanName) {
+    throw new Error("Topic folder name cannot be empty.");
+  }
+  fs.mkdirSync(STUDIO_PROJECTS_DIR, { recursive: true });
+  const slug = slugifyName(cleanName, "general");
+  const topicDir = path.join(STUDIO_PROJECTS_DIR, slug);
+  fs.mkdirSync(topicDir, { recursive: true });
+
+  const metaPath = path.join(topicDir, "collection.json");
+  const existing = safeReadJson<TopicCollectionMeta>(metaPath);
+  const now = new Date().toISOString();
+  const meta: TopicCollectionMeta = {
+    slug,
+    name: existing?.name ?? cleanName,
+    createdAt: existing?.createdAt ?? now,
+  };
+  if (!existing) {
+    fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2), "utf-8");
+  }
+
+  return (
+    listTopicFolders().find((f) => f.slug === slug) ?? {
+      slug: meta.slug,
+      name: meta.name,
+      createdAt: meta.createdAt,
+      updatedAt: now,
+      projects: [],
+    }
+  );
+}
+
 export function createStudioProject(input: {
   topic: string;
   prompt: string;
@@ -319,13 +407,19 @@ export function createStudioProject(input: {
   notes?: string;
 }): StudioProjectDetail {
   fs.mkdirSync(STUDIO_PROJECTS_DIR, { recursive: true });
+
+  const topicName = input.series?.trim() || "General";
+  const topicFolder = createTopicFolder(topicName);
+  const topicDir = path.join(STUDIO_PROJECTS_DIR, topicFolder.slug);
+
   let id = slugifyTopic(input.topic);
   let suffix = 2;
-  while (fs.existsSync(path.join(STUDIO_PROJECTS_DIR, id))) {
+  while (fs.existsSync(path.join(topicDir, id)) || resolveProjectDir(id)) {
     id = `${slugifyTopic(input.topic)}-${suffix++}`;
   }
 
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
+  const projectDir = path.join(topicDir, id);
+  const projectDirRel = toRelPath(projectDir);
   fs.mkdirSync(path.join(projectDir, "previews"), { recursive: true });
   fs.mkdirSync(path.join(projectDir, "outputs"), { recursive: true });
   fs.mkdirSync(path.join(projectDir, "logs"), { recursive: true });
@@ -339,7 +433,7 @@ export function createStudioProject(input: {
     id,
     topic: input.topic.trim(),
     prompt: input.prompt.trim(),
-    series: input.series?.trim() || undefined,
+    series: topicFolder.name,
     durationSec: Number(input.durationSec) || 90,
     language: input.language || "vi",
     voiceProvider: input.voiceProvider || "vieneu-tts",
@@ -371,7 +465,7 @@ export function createStudioProject(input: {
         id: `hist-${Date.now()}`,
         executor: "user",
         role: "Project Setup",
-        summary: `Khởi tạo yêu cầu sản xuất (Agent mặc định: ${getAgentAdapter(provider).displayName})`,
+        summary: `Initialized production request (Default Agent: ${getAgentAdapter(provider).displayName})`,
         checkpoint: "REQUEST_CREATED",
         startedAt: now,
         finishedAt: now,
@@ -381,7 +475,7 @@ export function createStudioProject(input: {
   };
 
   const lock = createDefaultLock();
-  const handover = createDefaultHandover(id, steps, "user");
+  const handover = createDefaultHandover(id, projectDirRel, steps, "user");
 
   fs.writeFileSync(path.join(projectDir, "request.json"), JSON.stringify(request, null, 2), "utf-8");
   fs.writeFileSync(path.join(projectDir, "status.json"), JSON.stringify(status, null, 2), "utf-8");
@@ -392,20 +486,26 @@ export function createStudioProject(input: {
   return getStudioProjectDetail(id)!;
 }
 
-function readStudioProjectDetail(id: string): StudioProjectDetail | null {
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
+function readStudioProjectDetailFromDir(
+  projectDir: string,
+  topicSlug: string,
+  topicName: string
+): StudioProjectDetail | null {
   const reqPath = path.join(projectDir, "request.json");
   if (!fs.existsSync(reqPath)) return null;
 
   const rawReq = safeReadJson<StudioRequest>(reqPath);
   if (!rawReq) return null;
 
+  const id = rawReq.id || path.basename(projectDir);
+  const projectDirRel = toRelPath(projectDir);
   const provider: AgentProvider = isValidAgentProvider(rawReq.agent?.provider)
     ? rawReq.agent.provider
     : "antigravity";
 
   const request: StudioRequest = {
     ...rawReq,
+    id,
     agent: {
       provider,
       triggerMode: "manual",
@@ -436,7 +536,7 @@ function readStudioProjectDetail(id: string): StudioProjectDetail | null {
   const lock = safeReadJson<ProjectLock>(path.join(projectDir, "lock.json")) ?? createDefaultLock();
   const handover =
     safeReadJson<ProjectHandover>(path.join(projectDir, "handover.json")) ??
-    createDefaultHandover(id, steps, "user");
+    createDefaultHandover(id, projectDirRel, steps, "user");
 
   const episodeJsonFile = path.join(projectDir, "episode.json");
   const episodeJson = safeReadJson<Record<string, unknown>>(episodeJsonFile);
@@ -470,7 +570,7 @@ function readStudioProjectDetail(id: string): StudioProjectDetail | null {
 
   const promptCtx = {
     projectId: id,
-    projectDirRel: `studio-projects/${id}`,
+    projectDirRel,
     isLegacy: false,
     episodeJsonPath: episodeJson ? toRelPath(episodeJsonFile) : undefined,
     handover,
@@ -483,6 +583,9 @@ function readStudioProjectDetail(id: string): StudioProjectDetail | null {
     id,
     title: typeof episodeJson?.title === "string" ? episodeJson.title : request.topic,
     topic: request.topic,
+    topicSlug,
+    topicName,
+    projectDirRel,
     source: "studio",
     createdAt: request.createdAt,
     updatedAt: status.updatedAt,
@@ -534,241 +637,14 @@ function readStudioProjectDetail(id: string): StudioProjectDetail | null {
   };
 }
 
-function discoverLegacyProjects(): StudioProjectDetail[] {
-  if (!fs.existsSync(EPISODES_DIR)) return [];
-
-  const outputDirByEpisodeId = new Map<string, string>();
-  const outputEpisodesRoot = path.join(OUTPUT_DIR, "episodes");
-  if (fs.existsSync(outputEpisodesRoot)) {
-    for (const entry of fs.readdirSync(outputEpisodesRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const dir = path.join(outputEpisodesRoot, entry.name);
-      const ep = safeReadJson<{ id?: string }>(path.join(dir, "episode.json"));
-      if (ep?.id) {
-        outputDirByEpisodeId.set(ep.id, dir);
-      }
-      outputDirByEpisodeId.set(entry.name, dir);
-    }
-  }
-
-  const vdsMp4s = fs.existsSync(path.join(OUTPUT_DIR, "vds"))
-    ? walkFiles(path.join(OUTPUT_DIR, "vds"), 1).filter((f) => f.toLowerCase().endsWith(".mp4"))
-    : [];
-
-  const episodeFiles = fs
-    .readdirSync(EPISODES_DIR)
-    .filter((f) => f.endsWith(".json"))
-    .sort();
-
-  const items: StudioProjectDetail[] = [];
-
-  for (const fileName of episodeFiles) {
-    const absEpisodePath = path.join(EPISODES_DIR, fileName);
-    const ep = safeReadJson<Record<string, unknown>>(absEpisodePath);
-    if (!ep || typeof ep.id !== "string" || typeof ep.title !== "string") continue;
-
-    const epId = ep.id;
-    const legacyId = `legacy-${epId}`;
-    const stat = fs.statSync(absEpisodePath);
-
-    const outDir = outputDirByEpisodeId.get(epId);
-    const media = outDir
-      ? collectMediaFromDir(outDir)
-      : { videos: [], previews: [], thumbnails: [], subtitles: [] };
-
-    const keyword = epId.includes("socotra")
-      ? "socotra"
-      : epId.includes("natron")
-        ? "natron"
-        : epId.includes("naica")
-          ? "naica"
-          : epId;
-    for (const vdsFile of vdsMp4s) {
-      const base = path.basename(vdsFile).toLowerCase();
-      if (
-        base.includes(keyword) &&
-        !media.videos.some((v) => v.name.toLowerCase() === base) &&
-        (epId.includes("v3") || !epId.includes("socotra"))
-      ) {
-        media.videos.push(toMediaEntry(vdsFile, "video"));
-      }
-    }
-
-    const audioFiles = collectAudioFiles(epId);
-    const fps = typeof ep.fps === "number" ? ep.fps : 30;
-    const durationInFrames = typeof ep.durationInFrames === "number" ? ep.durationInFrames : 1800;
-    const durationSec = Math.round(durationInFrames / fps);
-
-    const outputProfiles = (ep.outputProfiles as Record<string, unknown> | undefined) ?? {};
-    const aspectRatios: AspectRatioKey[] = [];
-    if (outputProfiles.landscape) aspectRatios.push("landscape");
-    if (outputProfiles.portrait) aspectRatios.push("portrait");
-    if (outputProfiles.square) aspectRatios.push("square");
-    if (aspectRatios.length === 0) {
-      aspectRatios.push((ep.aspectRatio as AspectRatioKey) ?? "landscape");
-    }
-
-    const pacing = (ep.pacing as { mode?: PacingMode } | undefined)?.mode ?? "slow";
-    const narration =
-      (ep.narration as { provider?: string; speakingRate?: number; language?: string } | undefined) ?? {};
-    const renderCfg =
-      (ep.renderConfig as { enableSubtitles?: boolean; subtitleMode?: SubtitleMode } | undefined) ?? {};
-
-    const steps = createDefaultSteps("antigravity").map((s) => ({
-      ...s,
-      status:
-        s.id === "render"
-          ? media.videos.length > 0
-            ? ("done" as const)
-            : ("pending" as const)
-          : ("done" as const),
-    }));
-    const computed = computeStatusSummary(steps);
-
-    const request: StudioRequest = {
-      id: legacyId,
-      topic: ep.title,
-      prompt: typeof ep.description === "string" ? ep.description : ep.title,
-      durationSec,
-      language: typeof ep.language === "string" ? ep.language : "vi",
-      voiceProvider: narration.provider === "edge-tts" ? "edge-tts" : "vieneu-tts",
-      voiceId: "Thanh Bình",
-      speakingRate: narration.speakingRate ?? 0.95,
-      visualStyle: "Cinematic Hybrid Animated Documentary",
-      pacingMode: pacing,
-      enableSubtitles: renderCfg.enableSubtitles ?? true,
-      subtitleMode: renderCfg.subtitleMode ?? "minimal",
-      aspectRatios,
-      agent: {
-        provider: "antigravity",
-        triggerMode: "manual",
-      },
-      createdAt: stat.birthtime.toISOString(),
-    };
-
-    const status: StudioStatus = {
-      projectId: legacyId,
-      overallStatus: computed.overallStatus,
-      progressPercent: computed.progressPercent,
-      updatedAt: stat.mtime.toISOString(),
-      steps,
-      agentHistory: [
-        {
-          id: `legacy-hist-${epId}`,
-          executor: "antigravity",
-          role: "Full Documentary Production",
-          summary: "Sản xuất hoàn chỉnh bằng Google Antigravity + VDS Local Engine",
-          checkpoint: media.videos.length > 0 ? "OUTPUTS_DELIVERED" : "COMPOSITION_READY",
-          startedAt: stat.birthtime.toISOString(),
-          finishedAt: stat.mtime.toISOString(),
-          status: "completed",
-        },
-      ],
-    };
-
-    const lock = createDefaultLock();
-    const handover = createDefaultHandover(legacyId, steps, "antigravity");
-    const adapter = getAgentAdapter("antigravity");
-    const relEpisodePath = toRelPath(absEpisodePath);
-    const promptCtx = {
-      projectId: legacyId,
-      projectDirRel: outDir ? toRelPath(outDir) : "episodes",
-      isLegacy: true,
-      episodeJsonPath: relEpisodePath,
-      handover,
-      pendingStepLabels: [],
-    };
-
-    const thumbnailUrl = media.thumbnails[0]?.url ?? media.previews[0]?.url;
-
-    items.push({
-      id: legacyId,
-      title: ep.title,
-      topic: ep.title,
-      source: "legacy",
-      createdAt: stat.birthtime.toISOString(),
-      updatedAt: stat.mtime.toISOString(),
-      durationSec,
-      language: request.language,
-      voiceLabel: `${request.voiceId} (${request.speakingRate}x)`,
-      visualStyle: request.visualStyle,
-      pacingMode: pacing,
-      aspectRatios,
-      agentProvider: "antigravity",
-      lockState: "unlocked",
-      activeAgent: null,
-      overallStatus: status.overallStatus,
-      progressPercent: status.progressPercent,
-      thumbnailUrl,
-      videoCount: media.videos.length,
-      previewCount: media.previews.length,
-      hasEpisodeJson: true,
-      episodeJsonPath: relEpisodePath,
-      request,
-      status,
-      lock,
-      handover,
-      agentAdapter: {
-        provider: adapter.provider,
-        displayName: adapter.displayName,
-        shortName: adapter.shortName,
-        instructionEntrypoint: adapter.instructionEntrypoint,
-        verificationStatus: adapter.verificationStatus,
-        description: adapter.description,
-      },
-      agentInstruction: adapter.buildInstruction(promptCtx),
-      agentRevisionInstruction: adapter.buildRevisionInstruction(promptCtx),
-      feedbackMarkdown: "",
-      researchMarkdown: outDir ? safeReadText(path.join(outDir, "research-references.md")) : undefined,
-      scriptMarkdown: outDir ? safeReadText(path.join(outDir, "script.md")) : undefined,
-      storyboardMarkdown: outDir ? safeReadText(path.join(outDir, "storyboard.md")) : undefined,
-      productionReportMarkdown: outDir ? safeReadText(path.join(outDir, "production-report.md")) : undefined,
-      timelineReportMarkdown: outDir ? safeReadText(path.join(outDir, "timeline-report.md")) : undefined,
-      animationReportMarkdown: outDir ? safeReadText(path.join(outDir, "animation-report.md")) : undefined,
-      episodeJson: ep,
-      assetManifest: outDir
-        ? safeReadJson<Record<string, unknown>>(path.join(outDir, "asset-manifest.json"))
-        : undefined,
-      videos: media.videos,
-      previews: media.previews,
-      thumbnails: media.thumbnails,
-      subtitles: media.subtitles,
-      audioFiles,
-      logFiles: [],
-    });
-  }
-
-  return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-}
-
-export function listAllProjects(): StudioProjectSummary[] {
-  const summaries: StudioProjectSummary[] = [];
-
-  if (fs.existsSync(STUDIO_PROJECTS_DIR)) {
-    for (const entry of fs.readdirSync(STUDIO_PROJECTS_DIR, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const detail = readStudioProjectDetail(entry.name);
-      if (detail) {
-        summaries.push(toSummary(detail));
-      }
-    }
-  }
-
-  for (const legacy of discoverLegacyProjects()) {
-    summaries.push(toSummary(legacy));
-  }
-
-  return summaries.sort((a, b) => {
-    if (a.source !== b.source) return a.source === "studio" ? -1 : 1;
-    return b.updatedAt.localeCompare(a.updatedAt);
-  });
-}
-
 function toSummary(d: StudioProjectDetail): StudioProjectSummary {
   return {
     id: d.id,
     title: d.title,
     topic: d.topic,
+    topicSlug: d.topicSlug,
+    topicName: d.topicName,
+    projectDirRel: d.projectDirRel,
     source: d.source,
     createdAt: d.createdAt,
     updatedAt: d.updatedAt,
@@ -791,20 +667,96 @@ function toSummary(d: StudioProjectDetail): StudioProjectSummary {
   };
 }
 
-export function getStudioProjectDetail(id: string): StudioProjectDetail | null {
-  if (id.startsWith("legacy-")) {
-    return discoverLegacyProjects().find((p) => p.id === id) ?? null;
+export function listTopicFolders(): StudioTopicFolder[] {
+  if (!fs.existsSync(STUDIO_PROJECTS_DIR)) return [];
+  const folderMap = new Map<string, StudioTopicFolder>();
+
+  for (const entry of fs.readdirSync(STUDIO_PROJECTS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const entryDir = path.join(STUDIO_PROJECTS_DIR, entry.name);
+
+    // Case A: 1-level direct project folder (backward compatibility)
+    if (fs.existsSync(path.join(entryDir, "request.json"))) {
+      const req = safeReadJson<StudioRequest>(path.join(entryDir, "request.json"));
+      const topicName = req?.series?.trim() || "General";
+      const topicSlug = slugifyName(topicName, "general");
+      const detail = readStudioProjectDetailFromDir(entryDir, topicSlug, topicName);
+      if (detail) {
+        const existing = folderMap.get(topicSlug);
+        const summary = toSummary(detail);
+        if (existing) {
+          existing.projects.push(summary);
+          if (summary.updatedAt > existing.updatedAt) existing.updatedAt = summary.updatedAt;
+        } else {
+          folderMap.set(topicSlug, {
+            slug: topicSlug,
+            name: topicName,
+            createdAt: summary.createdAt,
+            updatedAt: summary.updatedAt,
+            projects: [summary],
+          });
+        }
+      }
+      continue;
+    }
+
+    // Case B: 2-level topic folder (studio-projects/<topicSlug>/<projectSlug>)
+    const meta = safeReadJson<TopicCollectionMeta>(path.join(entryDir, "collection.json"));
+    const st = fs.statSync(entryDir);
+    const topicSlug = entry.name;
+    const topicName = meta?.name ?? entry.name;
+    const createdAt = meta?.createdAt ?? st.birthtime.toISOString();
+    let updatedAt = createdAt;
+    const projects: StudioProjectSummary[] = [];
+
+    for (const sub of fs.readdirSync(entryDir, { withFileTypes: true })) {
+      if (!sub.isDirectory()) continue;
+      const subDir = path.join(entryDir, sub.name);
+      const detail = readStudioProjectDetailFromDir(subDir, topicSlug, topicName);
+      if (detail) {
+        const summary = toSummary(detail);
+        projects.push(summary);
+        if (summary.updatedAt > updatedAt) updatedAt = summary.updatedAt;
+      }
+    }
+
+    projects.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const existing = folderMap.get(topicSlug);
+    if (existing) {
+      existing.projects.push(...projects);
+      existing.projects.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      if (updatedAt > existing.updatedAt) existing.updatedAt = updatedAt;
+    } else {
+      folderMap.set(topicSlug, {
+        slug: topicSlug,
+        name: topicName,
+        createdAt,
+        updatedAt,
+        projects,
+      });
+    }
   }
-  return readStudioProjectDetail(id);
+
+  return Array.from(folderMap.values()).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export function listAllProjects(): StudioProjectSummary[] {
+  return listTopicFolders()
+    .flatMap((folder) => folder.projects)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export function getStudioProjectDetail(id: string): StudioProjectDetail | null {
+  const loc = resolveProjectLocation(id);
+  if (!loc) return null;
+  return readStudioProjectDetailFromDir(loc.projectDir, loc.topicSlug, loc.topicName);
 }
 
 export function saveProjectFeedback(id: string, markdown: string): boolean {
-  if (id.startsWith("legacy-")) return false;
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
-  if (!fs.existsSync(projectDir)) return false;
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) return false;
   fs.writeFileSync(path.join(projectDir, "feedback.md"), markdown, "utf-8");
 
-  // Mirror summary into handover.json
   const handoverPath = path.join(projectDir, "handover.json");
   const existing = safeReadJson<ProjectHandover>(handoverPath);
   if (existing) {
@@ -822,8 +774,8 @@ export function updateProjectStepStatus(
   detail?: string,
   executor?: ExecutorId
 ): StudioStatus | null {
-  if (id.startsWith("legacy-")) return null;
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) return null;
   const statusPath = path.join(projectDir, "status.json");
   const current = safeReadJson<StudioStatus>(statusPath);
   if (!current) return null;
@@ -857,8 +809,9 @@ export function appendAgentHistory(
   id: string,
   entry: Omit<AgentHistoryEntry, "id">
 ): AgentHistoryEntry | null {
-  if (id.startsWith("legacy-")) return null;
-  const statusPath = path.join(STUDIO_PROJECTS_DIR, id, "status.json");
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) return null;
+  const statusPath = path.join(projectDir, "status.json");
   const current = safeReadJson<StudioStatus>(statusPath);
   if (!current) return null;
 
@@ -876,21 +829,14 @@ export function appendAgentHistory(
   return record;
 }
 
-/**
- * Concurrency & Locking: prevents multiple AI Agents from editing the same project concurrently.
- * Never auto-releases a lock due to inactivity timeout.
- */
 export function acquireProjectLock(
   id: string,
   activeAgent: ExecutorId,
   note?: string
 ): { ok: true; lock: ProjectLock } | { ok: false; conflict: boolean; error: string; lock?: ProjectLock } {
-  if (id.startsWith("legacy-")) {
-    return { ok: false, conflict: false, error: "Không hỗ trợ khóa trên tập legacy." };
-  }
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
-  if (!fs.existsSync(projectDir)) {
-    return { ok: false, conflict: false, error: "Không tìm thấy dự án." };
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) {
+    return { ok: false, conflict: false, error: "Project not found." };
   }
   const lockPath = path.join(projectDir, "lock.json");
   const current = safeReadJson<ProjectLock>(lockPath) ?? createDefaultLock();
@@ -899,7 +845,7 @@ export function acquireProjectLock(
     return {
       ok: false,
       conflict: true,
-      error: `Dự án đang bị khóa bởi ${current.activeAgent} (executionId=${current.executionId}). Vui lòng xác nhận dừng và mở khóa trước khi chuyển Agent.`,
+      error: `Project is locked by ${current.activeAgent} (executionId=${current.executionId}). Please confirm stopping and unlocking before switching Agents.`,
       lock: current,
     };
   }
@@ -925,12 +871,9 @@ export function releaseProjectLock(
   id: string,
   note?: string
 ): { ok: true; lock: ProjectLock } | { ok: false; error: string } {
-  if (id.startsWith("legacy-")) {
-    return { ok: false, error: "Không hỗ trợ mở khóa trên tập legacy." };
-  }
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
-  if (!fs.existsSync(projectDir)) {
-    return { ok: false, error: "Không tìm thấy dự án." };
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) {
+    return { ok: false, error: "Project not found." };
   }
   const lockPath = path.join(projectDir, "lock.json");
   const now = new Date().toISOString();
@@ -940,7 +883,7 @@ export function releaseProjectLock(
     executionId: null,
     startedAt: null,
     lastUpdatedAt: now,
-    note: note ?? "Đã xác nhận kết thúc phiên làm việc và mở khóa an toàn.",
+    note: note ?? "Session stopped and unlocked safely.",
   };
   fs.writeFileSync(lockPath, JSON.stringify(nextLock, null, 2), "utf-8");
   return { ok: true, lock: nextLock };
@@ -951,13 +894,13 @@ export function switchProjectAgent(
   newProvider: AgentProvider,
   handoverNote?: string
 ): { ok: true; project: StudioProjectDetail } | { ok: false; conflict: boolean; error: string } {
-  if (id.startsWith("legacy-")) {
-    return { ok: false, conflict: false, error: "Không thể đổi Agent cho tập legacy." };
+  const projectDir = resolveProjectDir(id);
+  if (!projectDir) {
+    return { ok: false, conflict: false, error: "Project not found." };
   }
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
   const reqPath = path.join(projectDir, "request.json");
   if (!fs.existsSync(reqPath)) {
-    return { ok: false, conflict: false, error: "Không tìm thấy dự án." };
+    return { ok: false, conflict: false, error: "Project request.json not found." };
   }
 
   const lock = safeReadJson<ProjectLock>(path.join(projectDir, "lock.json")) ?? createDefaultLock();
@@ -965,7 +908,7 @@ export function switchProjectAgent(
     return {
       ok: false,
       conflict: true,
-      error: `Không thể chuyển Agent khi dự án đang bị khóa bởi ${lock.activeAgent}. Hãy xác nhận kết thúc và mở khóa trước.`,
+      error: `Cannot switch Agent while project is locked by ${lock.activeAgent}. Unlock first.`,
     };
   }
 
@@ -975,6 +918,20 @@ export function switchProjectAgent(
   fs.writeFileSync(reqPath, JSON.stringify(req, null, 2), "utf-8");
 
   const now = new Date().toISOString();
+
+  // Also reassign pending agent-owned steps in status.json to the new Agent
+  const statusPath = path.join(projectDir, "status.json");
+  const existingStatus = safeReadJson<StudioStatus>(statusPath);
+  if (existingStatus && Array.isArray(existingStatus.steps)) {
+    existingStatus.steps = existingStatus.steps.map((s) =>
+      s.owner === "agent" && s.status === "pending"
+        ? { ...s, executor: newProvider }
+        : s
+    );
+    existingStatus.updatedAt = now;
+    fs.writeFileSync(statusPath, JSON.stringify(existingStatus, null, 2), "utf-8");
+  }
+
   const handoverPath = path.join(projectDir, "handover.json");
   const existingHandover = safeReadJson<ProjectHandover>(handoverPath);
   if (existingHandover) {
@@ -988,7 +945,7 @@ export function switchProjectAgent(
   appendAgentHistory(id, {
     executor: newProvider,
     role: "Agent Handover",
-    summary: `Chuyển điều phối từ ${getAgentAdapter(oldProvider).displayName} sang ${getAgentAdapter(newProvider).displayName}${handoverNote ? ` — ${handoverNote}` : ""}`,
+    summary: `Handed off from ${getAgentAdapter(oldProvider).displayName} to ${getAgentAdapter(newProvider).displayName}${handoverNote ? ` — ${handoverNote}` : ""}`,
     checkpoint: existingHandover?.lastCompletedCheckpoint,
     startedAt: now,
     finishedAt: now,
@@ -1002,14 +959,13 @@ export function updateProjectHandover(
   id: string,
   patch: Partial<ProjectHandover>
 ): ProjectHandover | null {
-  if (id.startsWith("legacy-")) return null;
-  const projectDir = path.join(STUDIO_PROJECTS_DIR, id);
-  if (!fs.existsSync(projectDir)) return null;
-  const handoverPath = path.join(projectDir, "handover.json");
-  const detail = readStudioProjectDetail(id);
+  const loc = resolveProjectLocation(id);
+  if (!loc) return null;
+  const handoverPath = path.join(loc.projectDir, "handover.json");
+  const detail = readStudioProjectDetailFromDir(loc.projectDir, loc.topicSlug, loc.topicName);
   const current =
     safeReadJson<ProjectHandover>(handoverPath) ??
-    createDefaultHandover(id, detail?.status.steps ?? createDefaultSteps());
+    createDefaultHandover(id, toRelPath(loc.projectDir), detail?.status.steps ?? createDefaultSteps());
 
   const next: ProjectHandover = {
     ...current,

@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code Entrypoint for VDS Motion Studio
 
-This file is a thin entrypoint for **Claude Code** so it follows the exact same production standards as Google Antigravity, OpenAI Codex, and Generic AI Coding Agents without duplicating rules.
+This file is a thin entrypoint for **Claude Code** so it follows the exact same production standards as Google Antigravity, OpenAI Codex, and Generic AI Agents without duplicating rules.
 
 ## Single Source of Truth
 Before modifying code or producing any video project in `studio-projects/<project-id>/`, read:

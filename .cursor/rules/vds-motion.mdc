@@ -1,0 +1,17 @@
+---
+description: VDS Motion Studio — Shared Agent-Agnostic Production Protocol entrypoint for Cursor
+alwaysApply: true
+---
+
+# VDS Motion Studio — Cursor Entrypoint
+
+This file is a thin entrypoint for **Cursor** pointing to the single source of truth (no duplicated rules):
+
+1. Read [AGENTS.md](../../AGENTS.md) for core project rules, defaults, and visual/audio standards.
+2. Read [docs/production/PRODUCTION_PROTOCOL.md](../../docs/production/PRODUCTION_PROTOCOL.md) for the File-based Local protocol (`request.json`, `status.json`, `handover.json`, `lock.json`, `feedback.md`, `episode.json`).
+3. Read [docs/production/AGENT_CAPABILITIES.md](../../docs/production/AGENT_CAPABILITIES.md) for capability honesty and anti-fabrication rules.
+
+When executing a project in `studio-projects/<topic>/<project-id>/`:
+- Check `lock.json` first; acquire lock with `activeAgent: "cursor"` and never overwrite another Agent's active lock.
+- Resume from `handover.json -> lastCompletedCheckpoint` without redoing already valid artifacts unless `feedback.md` requests revisions.
+- Record `"cursor"` as `executor` in `status.json` and `lastExecutor` in `handover.json`, then unlock `lock.json` upon completion or handover.

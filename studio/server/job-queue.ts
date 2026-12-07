@@ -4,10 +4,10 @@ import { spawn } from "node:child_process";
 import { EventEmitter } from "node:events";
 import type { AspectRatioKey, JobKind, StudioJob } from "./types.js";
 import {
-  STUDIO_PROJECTS_DIR,
   WORKSPACE_ROOT,
   appendAgentHistory,
   getStudioProjectDetail,
+  resolveProjectDir,
   toRelPath,
   updateProjectStepStatus,
 } from "./projects.js";
@@ -114,8 +114,7 @@ export class StudioJobQueue extends EventEmitter {
     }
 
     const episodePath = detail.episodeJsonPath;
-    const isStudio = detail.source === "studio";
-    const studioDir = path.join(STUDIO_PROJECTS_DIR, detail.id);
+    const studioDir = resolveProjectDir(detail.id) ?? path.join(WORKSPACE_ROOT, detail.projectDirRel);
 
     switch (job.kind) {
       case "tts": {
@@ -171,9 +170,7 @@ export class StudioJobQueue extends EventEmitter {
           (job.params?.profiles as AspectRatioKey[] | undefined) ?? detail.aspectRatios;
         const profile = profiles[0] ?? "landscape";
         const args = ["scripts/render-previews.ts", episodePath, `--profile=${profile}`];
-        if (isStudio) {
-          args.push(`--output-dir=${toRelPath(path.join(studioDir, "previews", profile))}`);
-        }
+        args.push(`--output-dir=${toRelPath(path.join(studioDir, "previews", profile))}`);
         return { cmd: "npx", args: ["tsx", ...args], stepId: "previews" };
       }
 
@@ -187,10 +184,8 @@ export class StudioJobQueue extends EventEmitter {
           "--",
           episodePath,
           `--profiles=${profiles.join(",")}`,
+          `--output-dir=${toRelPath(path.join(studioDir, "outputs"))}`,
         ];
-        if (isStudio) {
-          args.push(`--output-dir=${toRelPath(path.join(studioDir, "outputs"))}`);
-        }
         return { cmd: "npm", args, stepId: "render" };
       }
 
@@ -218,9 +213,10 @@ export class StudioJobQueue extends EventEmitter {
       return;
     }
 
-    const logDir = job.projectId.startsWith("legacy-")
-      ? path.join(WORKSPACE_ROOT, "studio", ".logs")
-      : path.join(STUDIO_PROJECTS_DIR, job.projectId, "logs");
+    const projectDir = resolveProjectDir(job.projectId);
+    const logDir = projectDir
+      ? path.join(projectDir, "logs")
+      : path.join(WORKSPACE_ROOT, "studio", ".logs");
     fs.mkdirSync(logDir, { recursive: true });
     const logPath = path.join(logDir, `${job.id}-${job.kind}.log`);
     job.logFile = toRelPath(logPath);

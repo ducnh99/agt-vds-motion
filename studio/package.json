@@ -1,13 +1,13 @@
 {
   "name": "ai-video-studio",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "description": "AI Video Studio — File-based Local Web UI & Backend for VDS Motion Studio",
   "scripts": {
     "dev": "concurrently -k -n SERVER,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:web\"",
     "dev:server": "tsx watch server/index.ts",
-    "dev:web": "vite --port 3001 --strictPort",
+    "dev:web": "vite --port 3001 --strictPort --open",
     "build": "vite build",
     "typecheck": "tsc --noEmit"
   },

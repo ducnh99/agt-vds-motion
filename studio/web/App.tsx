@@ -1,44 +1,73 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import {
   Bot,
+  Check,
+  ChevronDown,
+  ChevronRight,
   Clapperboard,
+  Copy,
+  ExternalLink,
   Film,
+  Folder,
   FolderOpen,
+  FolderPlus,
+  Globe,
+  Info,
   Loader2,
   Lock,
   Moon,
   Plus,
   Radio,
+  Rocket,
   Search,
   Sun,
   Terminal,
   CheckCircle2,
   XCircle,
 } from "lucide-react";
+import pkg from "../package.json";
 import type {
   AgentAdapterInfo,
   StudioJob,
   StudioProjectDetail,
   StudioProjectSummary,
+  StudioTopicFolder,
   VoiceOption,
 } from "../server/types";
 import {
+  createTopic,
   fetchAgents,
   fetchJobs,
+  fetchLibrary,
   fetchProjectDetail,
-  fetchProjects,
   fetchVoices,
-  formatAspectRatioLabel,
-  formatExecutorLabel,
+  openWorkspacePath,
 } from "./api";
-import { CreateProjectForm } from "./components/CreateProjectForm";
-import { ProjectWorkspace } from "./components/ProjectWorkspace";
+import {
+  MESSAGES,
+  formatExecutorI18n,
+  formatRatioI18n,
+  type UiLocale,
+} from "./i18n";
+const CreateProjectForm = lazy(() =>
+  import("./components/CreateProjectForm").then((m) => ({ default: m.CreateProjectForm }))
+);
+const ProjectWorkspace = lazy(() =>
+  import("./components/ProjectWorkspace").then((m) => ({ default: m.ProjectWorkspace }))
+);
 
-type ViewMode = "library" | "create" | "detail" | "jobs";
+type ViewMode = "library" | "create" | "detail" | "jobs" | "setup" | "about";
 type ThemeMode = "light" | "dark";
 
 export const App: React.FC = () => {
-  const [view, setView] = useState<ViewMode>("library");
+  const [view, setView] = useState<ViewMode>("about");
+  const [locale, setLocale] = useState<UiLocale>(() => {
+    try {
+      return localStorage.getItem("vds-motion-locale") === "vi" ? "vi" : "en";
+    } catch {
+      return "en";
+    }
+  });
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       return localStorage.getItem("vds-motion-theme") === "dark" ? "dark" : "light";
@@ -47,14 +76,32 @@ export const App: React.FC = () => {
     }
   });
   const [projects, setProjects] = useState<StudioProjectSummary[]>([]);
+  const [topics, setTopics] = useState<StudioTopicFolder[]>([]);
+  const [collapsedTopics, setCollapsedTopics] = useState<Record<string, boolean>>({});
+  const [creatingTopic, setCreatingTopic] = useState(false);
+  const [newTopicName, setNewTopicName] = useState("");
+  const [savingTopic, setSavingTopic] = useState(false);
+  const [preselectedTopicName, setPreselectedTopicName] = useState<string | undefined>(undefined);
   const [selectedProject, setSelectedProject] = useState<StudioProjectDetail | null>(null);
   const [voices, setVoices] = useState<VoiceOption[]>([]);
   const [agents, setAgents] = useState<AgentAdapterInfo[]>([]);
   const [jobs, setJobs] = useState<StudioJob[]>([]);
   const [sseConnected, setSseConnected] = useState(false);
   const [search, setSearch] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<"all" | "studio" | "legacy">("all");
   const [loading, setLoading] = useState(true);
+  const [copiedSetup, setCopiedSetup] = useState(false);
+
+  const t = MESSAGES[locale];
+  const appVersion = `v${pkg.version}`;
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    try {
+      localStorage.setItem("vds-motion-locale", locale);
+    } catch {
+      // ignore
+    }
+  }, [locale]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -70,15 +117,22 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
+  const reloadLibrary = useCallback(async () => {
+    const lib = await fetchLibrary();
+    setProjects(lib.projects);
+    setTopics(lib.topics);
+  }, []);
+
   const loadInitial = useCallback(async () => {
     try {
-      const [pList, vList, aList, jList] = await Promise.all([
-        fetchProjects(),
+      const [lib, vList, aList, jList] = await Promise.all([
+        fetchLibrary(),
         fetchVoices(),
         fetchAgents(),
         fetchJobs(),
       ]);
-      setProjects(pList);
+      setProjects(lib.projects);
+      setTopics(lib.topics);
       setVoices(vList);
       setAgents(aList);
       setJobs(jList);
@@ -106,7 +160,7 @@ export const App: React.FC = () => {
     es.onerror = () => setSseConnected(false);
 
     es.addEventListener("projects-changed", () => {
-      fetchProjects().then(setProjects).catch(() => {});
+      reloadLibrary().catch(() => {});
       setSelectedProject((curr) => {
         if (curr) {
           fetchProjectDetail(curr.id).then(setSelectedProject).catch(() => {});
@@ -131,7 +185,7 @@ export const App: React.FC = () => {
     });
 
     return () => es.close();
-  }, []);
+  }, [reloadLibrary]);
 
   const openProject = async (id: string) => {
     const detail = await fetchProjectDetail(id);
@@ -139,16 +193,46 @@ export const App: React.FC = () => {
     setView("detail");
   };
 
-  const filteredProjects = useMemo(() => {
+  const openCreateForm = (topicName?: string) => {
+    setPreselectedTopicName(topicName);
+    setView("create");
+  };
+
+  const handleCreateTopic = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTopicName.trim()) return;
+    setSavingTopic(true);
+    try {
+      await createTopic(newTopicName.trim());
+      setNewTopicName("");
+      setCreatingTopic(false);
+      await reloadLibrary();
+    } finally {
+      setSavingTopic(false);
+    }
+  };
+
+  const toggleTopicCollapse = (slug: string) => {
+    setCollapsedTopics((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
+  const filteredTopics = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return projects.filter((p) => {
-      if (sourceFilter !== "all" && p.source !== sourceFilter) return false;
-      if (q && !p.title.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) {
-        return false;
-      }
-      return true;
-    });
-  }, [projects, search, sourceFilter]);
+    if (!q) return topics;
+    return topics
+      .map((folder) => {
+        const folderMatches =
+          folder.name.toLowerCase().includes(q) || folder.slug.toLowerCase().includes(q);
+        const matchingProjects = folderMatches
+          ? folder.projects
+          : folder.projects.filter(
+              (p) => p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)
+            );
+        if (!folderMatches && matchingProjects.length === 0) return null;
+        return { ...folder, projects: matchingProjects };
+      })
+      .filter((f): f is StudioTopicFolder => f !== null);
+  }, [topics, search]);
 
   const runningJobCount = jobs.filter(
     (j) => j.status === "running" || j.status === "queued"
@@ -156,21 +240,29 @@ export const App: React.FC = () => {
 
   const headerTitle =
     view === "create"
-      ? "Tạo Yêu Cầu Sản Xuất Video"
+      ? t.headerCreateTitle
       : view === "jobs"
-        ? "Hàng Đợi Tác Vụ & Live Logs"
-        : view === "detail" && selectedProject
-          ? selectedProject.title
-          : "Thư Viện Dự Án & Video";
+        ? t.headerJobsTitle
+        : view === "setup"
+          ? t.headerSetupTitle
+          : view === "about"
+            ? t.headerAboutTitle
+            : view === "detail" && selectedProject
+              ? selectedProject.title
+              : t.headerLibraryTitle;
 
   const headerSubtitle =
     view === "create"
-      ? "File-based Local • Agent-Agnostic"
+      ? `${appVersion} • File-based Local`
       : view === "jobs"
-        ? `${runningJobCount} tác vụ đang chạy • ${jobs.length} tổng cộng`
-        : view === "detail" && selectedProject
-          ? `${selectedProject.id} • ${selectedProject.durationSec}s`
-          : `${projects.length} dự án & tập phim`;
+        ? t.headerJobsSub(runningJobCount, jobs.length)
+        : view === "setup"
+          ? t.headerSetupSub
+          : view === "about"
+            ? t.headerAboutSub
+            : view === "detail" && selectedProject
+              ? `${selectedProject.topicName} / ${selectedProject.id} • ${selectedProject.durationSec}s`
+              : t.headerLibrarySubTopics(topics.length, projects.length);
 
   return (
     <div className="flex h-screen overflow-hidden bg-slate-100/90 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
@@ -184,30 +276,30 @@ export const App: React.FC = () => {
             <div className="text-sm font-extrabold tracking-tight text-slate-950 dark:text-white">
               VDS Motion
             </div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Agent-Agnostic • Local
+            <div className="font-mono text-[11px] font-semibold text-[#5B21B6] dark:text-violet-400">
+              {appVersion}
             </div>
           </div>
         </div>
 
         <button
-          onClick={() => setView("create")}
-          className="mb-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#6D28D9] py-2.5 text-xs font-bold text-white shadow-md shadow-[#6D28D9]/30 transition hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+          onClick={() => openCreateForm(undefined)}
+          className="mb-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#6D28D9] py-2.5 text-xs font-bold text-white shadow-md shadow-[#6D28D9]/30 transition hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
         >
-          <Plus className="h-4 w-4" /> Tạo Video Mới
+          <Plus className="h-4 w-4" /> {t.newVideoBtn}
         </button>
 
         <nav className="space-y-1">
           <button
             onClick={() => setView("library")}
-            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
+            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
               view === "library" || view === "detail"
                 ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
             }`}
           >
             <span className="flex items-center gap-2">
-              <FolderOpen className="h-4 w-4" /> Thư viện dự án
+              <FolderOpen className="h-4 w-4" /> {t.navLibrary}
             </span>
             <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {projects.length}
@@ -216,20 +308,46 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setView("jobs")}
-            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
+            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
               view === "jobs"
                 ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
             }`}
           >
             <span className="flex items-center gap-2">
-              <Terminal className="h-4 w-4" /> Hàng đợi & Logs
+              <Terminal className="h-4 w-4" /> {t.navJobs}
             </span>
             {runningJobCount > 0 && (
               <span className="flex items-center gap-1 rounded-full bg-[#6D28D9]/15 px-2 py-0.5 text-[10px] font-semibold text-[#5B21B6] dark:bg-[#6D28D9]/20 dark:text-violet-300">
                 <Loader2 className="h-3 w-3 animate-spin" /> {runningJobCount}
               </span>
             )}
+          </button>
+
+          <button
+            onClick={() => setView("setup")}
+            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
+              view === "setup"
+                ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Rocket className="h-4 w-4" /> {t.navSetup}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setView("about")}
+            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
+              view === "about"
+                ? "bg-[#6D28D9]/12 text-[#5B21B6] dark:bg-slate-800/90 dark:text-white"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Info className="h-4 w-4" /> {t.navAbout}
+            </span>
           </button>
         </nav>
 
@@ -238,12 +356,14 @@ export const App: React.FC = () => {
             <Radio
               className={`h-3.5 w-3.5 ${sseConnected ? "text-emerald-500 dark:text-emerald-400" : "text-amber-500 dark:text-amber-400"}`}
             />
-            {sseConnected ? "Đồng bộ file trực tiếp (SSE)" : "Đang kết nối backend..."}
+            {sseConnected ? t.sseConnected : t.sseConnecting}
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-            <strong className="text-slate-800 dark:text-slate-200">VDS Motion • Local</strong>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+            <strong className="text-slate-800 dark:text-slate-200">
+              VDS Motion {appVersion}
+            </strong>
             <br />
-            Hỗ trợ Antigravity, Claude Code, Codex & Generic Agent qua giao thức{" "}
+            {t.sidebarNote}{" "}
             <code className="text-[#5B21B6] dark:text-violet-300">docs/production/</code>.
           </div>
         </div>
@@ -264,7 +384,7 @@ export const App: React.FC = () => {
 
           <div className="flex shrink-0 items-center gap-2.5">
             <div
-              className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold sm:flex ${
+              className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold md:flex ${
                 sseConnected
                   ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
                   : "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
@@ -275,64 +395,317 @@ export const App: React.FC = () => {
                   sseConnected ? "bg-emerald-500" : "bg-amber-500"
                 }`}
               />
-              {sseConnected ? "Live Sync" : "Offline"}
+              {sseConnected ? t.liveSync : t.offline}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-              className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-              title={theme === "light" ? "Chuyển sang Dark Mode" : "Chuyển sang Light Mode"}
-            >
+            {/* Language Select Dropdown */}
+            <div className="relative flex items-center">
+              <Globe className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[#6D28D9] dark:text-violet-400" />
+              <select
+                aria-label="Language"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as UiLocale)}
+                className="cursor-pointer appearance-none rounded-full border border-slate-300 bg-slate-50 py-1.5 pr-9 pl-9 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 focus:border-[#6D28D9] focus:ring-4 focus:ring-[#6D28D9]/15 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <option value="en">{t.langEnOption}</option>
+                <option value="vi">{t.langViOption}</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-slate-500" />
+            </div>
+
+            {/* Theme Select Dropdown */}
+            <div className="relative flex items-center">
               {theme === "light" ? (
-                <>
-                  <Moon className="h-3.5 w-3.5 text-[#6D28D9]" /> Dark
-                </>
+                <Sun className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-amber-500" />
               ) : (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-amber-400" /> Light
-                </>
+                <Moon className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-violet-400" />
               )}
-            </button>
+              <select
+                aria-label="Theme Mode"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value as ThemeMode)}
+                className="cursor-pointer appearance-none rounded-full border border-slate-300 bg-slate-50 py-1.5 pr-9 pl-9 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 focus:border-[#6D28D9] focus:ring-4 focus:ring-[#6D28D9]/15 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <option value="light">{t.themeLightOption}</option>
+                <option value="dark">{t.themeDarkOption}</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-slate-500" />
+            </div>
           </div>
         </header>
 
         {/* Scrollable Main Content */}
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-          {view === "create" && (
-            <CreateProjectForm
-              voices={voices}
-              agents={agents}
-              onCreated={(created) => {
-                setSelectedProject(created);
-                fetchProjects().then(setProjects).catch(() => {});
-                setView("detail");
-              }}
-              onCancel={() => setView("library")}
-            />
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center py-20 text-slate-500 dark:text-slate-400">
+                <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#6D28D9]" /> {t.loadingLibrary}
+              </div>
+            }
+          >
+            {view === "create" && (
+              <CreateProjectForm
+                locale={locale}
+                voices={voices}
+                agents={agents}
+                existingTopics={topics}
+                defaultTopicName={preselectedTopicName}
+                onCreated={(created) => {
+                  setSelectedProject(created);
+                  reloadLibrary().catch(() => {});
+                  setView("detail");
+                }}
+                onCancel={() => setView("library")}
+              />
+            )}
+
+            {view === "detail" && selectedProject && (
+              <ProjectWorkspace
+                locale={locale}
+                project={selectedProject}
+                agents={agents}
+                jobs={jobs}
+                onBack={() => setView("library")}
+                onRefresh={() => refreshSelected(selectedProject.id)}
+                onProjectUpdated={(updated) => {
+                  setSelectedProject(updated);
+                  reloadLibrary().catch(() => {});
+                }}
+              />
+            )}
+          </Suspense>
+
+          {view === "about" && (
+            <div className="mx-auto max-w-4xl space-y-6 pb-8">
+              {/* Hero Card */}
+              <section className="overflow-hidden rounded-3xl border border-[#6D28D9]/25 bg-gradient-to-br from-[#6D28D9]/10 via-white to-fuchsia-500/8 p-7 shadow-sm dark:border-[#6D28D9]/35 dark:from-[#6D28D9]/20 dark:via-slate-900 dark:to-fuchsia-700/10">
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6D28D9] to-fuchsia-700 text-white shadow-lg shadow-[#6D28D9]/30">
+                    <Clapperboard className="h-7 w-7" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h2 className="text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+                        VDS Motion
+                      </h2>
+                      <span className="rounded-full bg-[#6D28D9]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#5B21B6] dark:bg-[#6D28D9]/30 dark:text-violet-300">
+                        {appVersion}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-sm font-semibold text-[#5B21B6] dark:text-violet-300">
+                      {t.aboutHeroTitle}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {t.aboutHeroDesc}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openCreateForm(undefined)}
+                    className="flex cursor-pointer items-center gap-2 rounded-full bg-[#6D28D9] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#6D28D9]/25 transition hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+                  >
+                    <Plus className="h-4 w-4" /> {t.newVideoBtn}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setView("setup")}
+                    className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    <Rocket className="h-4 w-4 text-[#6D28D9]" /> {t.navSetup}
+                  </button>
+                </div>
+              </section>
+
+              {/* How It Works */}
+              <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+                <h3 className="mb-4 text-base font-extrabold text-slate-950 dark:text-white">
+                  {t.aboutHowTitle}
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {[
+                    { num: "1", title: t.aboutHow1Title, desc: t.aboutHow1Desc },
+                    { num: "2", title: t.aboutHow2Title, desc: t.aboutHow2Desc },
+                    { num: "3", title: t.aboutHow3Title, desc: t.aboutHow3Desc },
+                  ].map((step) => (
+                    <div
+                      key={step.num}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/60"
+                    >
+                      <span className="mb-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-extrabold text-white">
+                        {step.num}
+                      </span>
+                      <h4 className="text-sm font-bold text-slate-950 dark:text-white">
+                        {step.title.replace(/^\d+\.\s*/, "")}
+                      </h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                        {step.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Highlights */}
+              <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+                <h3 className="mb-4 text-base font-extrabold text-slate-950 dark:text-white">
+                  {t.aboutHighlightsTitle}
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    { title: t.aboutFeat1Title, desc: t.aboutFeat1Desc },
+                    { title: t.aboutFeat2Title, desc: t.aboutFeat2Desc },
+                    { title: t.aboutFeat3Title, desc: t.aboutFeat3Desc },
+                    { title: t.aboutFeat4Title, desc: t.aboutFeat4Desc },
+                  ].map((feat) => (
+                    <div
+                      key={feat.title}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60"
+                    >
+                      <h4 className="text-sm font-bold text-[#5B21B6] dark:text-violet-300">
+                        {feat.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
           )}
 
-          {view === "detail" && selectedProject && (
-            <ProjectWorkspace
-              project={selectedProject}
-              agents={agents}
-              jobs={jobs}
-              onBack={() => setView("library")}
-              onRefresh={() => refreshSelected(selectedProject.id)}
-            />
+          {view === "setup" && (
+            <div className="mx-auto max-w-4xl space-y-6 pb-8">
+              {/* Step 1 */}
+              <section className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+                <div className="flex items-center gap-3.5 border-b border-slate-200/80 bg-slate-50/90 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-sm font-extrabold text-white shadow-sm shadow-[#6D28D9]/30">
+                    1
+                  </span>
+                  <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+                    {t.setupStep1Title.replace(/^1\.\s*/, "")}
+                  </h3>
+                </div>
+                <div className="p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {t.setupStep1Desc}
+                </div>
+              </section>
+
+              {/* Step 2: Copy SETUP.md Prompt */}
+              <section className="overflow-hidden rounded-3xl border border-[#6D28D9]/30 bg-white shadow-sm shadow-[#6D28D9]/10 dark:border-[#6D28D9]/40 dark:bg-slate-900/80">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-[#6D28D9]/6 px-6 py-4 dark:border-slate-800 dark:bg-[#6D28D9]/15">
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-sm font-extrabold text-white shadow-sm shadow-[#6D28D9]/30">
+                      2
+                    </span>
+                    <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+                      {t.setupStep2Title.replace(/^2\.\s*/, "")}
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openWorkspacePath("SETUP.md").catch(() => {})}
+                      className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#6D28D9] hover:text-[#5B21B6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" /> SETUP.md
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(t.setupPromptText);
+                          setCopiedSetup(true);
+                          setTimeout(() => setCopiedSetup(false), 2000);
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                      className="flex cursor-pointer items-center gap-1.5 rounded-full bg-[#6D28D9] px-4 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+                    >
+                      {copiedSetup ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" /> {t.copiedBtn}
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" /> {t.setupCopyPromptBtn}
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="space-y-4 p-6">
+                  <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    {t.setupStep2Desc}
+                  </p>
+                  <pre className="whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
+                    {t.setupPromptText}
+                  </pre>
+                </div>
+              </section>
+
+              {/* Step 3 */}
+              <section className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-slate-50/90 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-sm font-extrabold text-white shadow-sm shadow-[#6D28D9]/30">
+                      3
+                    </span>
+                    <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+                      {t.setupStep3Title.replace(/^3\.\s*/, "")}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openCreateForm(undefined)}
+                    className="flex cursor-pointer items-center gap-1.5 rounded-full bg-[#6D28D9] px-4 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> {t.newVideoBtn}
+                  </button>
+                </div>
+                <div className="p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {t.setupStep3Desc}
+                </div>
+              </section>
+
+              {/* Supported AI Agents Reference */}
+              <section className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
+                  <Bot className="h-4 w-4 text-[#6D28D9]" /> {t.setupAgentsTitle}
+                </h3>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {agents.map((ag) => (
+                    <div
+                      key={ag.provider}
+                      className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60"
+                    >
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">
+                        {ag.displayName}
+                      </div>
+                      <div className="mt-1 font-mono text-[11px] text-[#5B21B6] dark:text-violet-300">
+                        {ag.instructionEntrypoint}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
           )}
 
           {view === "jobs" && (
             <div className="mx-auto max-w-4xl space-y-4">
               {jobs.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-                  Chưa có tác vụ cục bộ nào (TTS, QA, Preview, Render) trong phiên làm việc này.
+                <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+                  {t.noJobsYet}
                 </div>
               ) : (
                 jobs.map((job) => (
                   <div
                     key={job.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
+                    className="rounded-3xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
                   >
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -351,7 +724,7 @@ export const App: React.FC = () => {
                               {job.label}
                             </span>
                             <span className="rounded bg-[#6D28D9]/12 px-2 py-0.5 font-mono text-[10px] text-[#5B21B6] dark:bg-[#6D28D9]/15 dark:text-violet-300">
-                              {formatExecutorLabel(job.executor)}
+                              {formatExecutorI18n(job.executor, locale)}
                             </span>
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -369,8 +742,8 @@ export const App: React.FC = () => {
                         style={{ width: `${job.progress}%` }}
                       />
                     </div>
-                    <pre className="max-h-48 overflow-auto rounded-xl bg-slate-900 p-3 font-mono text-[11px] text-slate-200 dark:bg-slate-950 dark:text-slate-300">
-                      {job.recentLines.slice(-20).join("\n") || "Đang chờ..."}
+                    <pre className="max-h-48 overflow-auto rounded-2xl bg-slate-900 p-3 font-mono text-[11px] text-slate-200 dark:bg-slate-950 dark:text-slate-300">
+                      {job.recentLines.slice(-20).join("\n") || t.waitingLog}
                     </pre>
                   </div>
                 ))
@@ -380,127 +753,261 @@ export const App: React.FC = () => {
 
           {view === "library" && (
             <div className="space-y-6">
+              {/* Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Quản lý các yêu cầu mới trong{" "}
-                  <code className="rounded bg-violet-50 px-1.5 py-0.5 text-[#5B21B6] dark:bg-transparent dark:p-0 dark:text-violet-300">
-                    studio-projects/
-                  </code>{" "}
-                  và các tập phim tài liệu đã sản xuất.
-                </p>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                  <span>{t.libraryIntroPrefix}</span>
+                  <code className="rounded bg-violet-50 px-1.5 py-0.5 text-xs font-semibold text-[#5B21B6] dark:bg-slate-800 dark:text-violet-300">
+                    studio-projects/&lt;topic&gt;/&lt;video&gt;/
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => openWorkspacePath("studio-projects").catch(() => {})}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-2xs transition hover:border-[#6D28D9] hover:text-[#5B21B6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  >
+                    <ExternalLink className="h-3 w-3" /> {t.openFolderBtn}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
                   <div className="relative">
                     <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400 dark:text-slate-500" />
                     <input
                       type="text"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Tìm dự án..."
+                      placeholder={t.searchPlaceholder}
                       className="rounded-full border border-slate-300 bg-white py-2 pr-4 pl-9 text-xs text-slate-950 placeholder-slate-400 shadow-2xs transition focus:border-[#6D28D9] focus:ring-4 focus:ring-[#6D28D9]/15 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
                     />
                   </div>
-                  {(["all", "studio", "legacy"] as const).map((f) => (
-                    <button
-                      key={f}
-                      onClick={() => setSourceFilter(f)}
-                      className={`rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                        sourceFilter === f
-                          ? "bg-[#6D28D9] text-white shadow-sm shadow-[#6D28D9]/25"
-                          : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                      }`}
-                    >
-                      {f === "all" ? "Tất cả" : f === "studio" ? "Studio Mới" : "Tập đã tạo"}
-                    </button>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setCreatingTopic((v) => !v)}
+                    className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#6D28D9]/35 bg-white px-4 py-2 text-xs font-bold text-[#5B21B6] shadow-2xs transition hover:bg-[#6D28D9]/8 dark:border-[#6D28D9]/50 dark:bg-slate-900 dark:text-violet-300 dark:hover:bg-slate-800"
+                  >
+                    <FolderPlus className="h-4 w-4" /> {t.newTopicBtn}
+                  </button>
                 </div>
               </div>
 
+              {/* Inline Create Topic Folder Form */}
+              {creatingTopic && (
+                <form
+                  onSubmit={handleCreateTopic}
+                  className="flex flex-wrap items-center gap-3 rounded-3xl border border-[#6D28D9]/30 bg-white p-4 shadow-sm dark:bg-slate-900"
+                >
+                  <FolderPlus className="h-5 w-5 shrink-0 text-[#6D28D9] dark:text-violet-400" />
+                  <input
+                    type="text"
+                    value={newTopicName}
+                    onChange={(e) => setNewTopicName(e.target.value)}
+                    placeholder={t.newTopicPlaceholder}
+                    className="min-w-[240px] flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-4 py-2 text-sm text-slate-950 placeholder-slate-400 focus:border-[#6D28D9] focus:bg-white focus:ring-4 focus:ring-[#6D28D9]/15 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                    autoFocus
+                    required
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingTopic}
+                    className="cursor-pointer rounded-full bg-[#6D28D9] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#5B21B6] disabled:opacity-50"
+                  >
+                    {t.createTopicSubmit}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreatingTopic(false);
+                      setNewTopicName("");
+                    }}
+                    className="cursor-pointer rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  >
+                    {t.cancelBtn}
+                  </button>
+                </form>
+              )}
+
               {loading ? (
                 <div className="flex items-center justify-center py-20 text-slate-500 dark:text-slate-400">
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#6D28D9]" /> Đang tải thư viện...
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#6D28D9]" /> {t.loadingLibrary}
+                </div>
+              ) : filteredTopics.length === 0 ? (
+                <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-none">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/10 text-[#6D28D9] dark:bg-[#6D28D9]/20 dark:text-violet-300">
+                    <Film className="h-7 w-7" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-950 dark:text-white">
+                    {search.trim() ? t.emptySearchTitle : t.emptyLibraryTitle}
+                  </h3>
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {search.trim() ? t.emptySearchDesc : t.emptyLibraryDesc}
+                  </p>
+                  {!search.trim() && (
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                      <button
+                        onClick={() => setCreatingTopic(true)}
+                        className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                      >
+                        <FolderPlus className="h-4 w-4 text-[#6D28D9]" /> {t.newTopicBtn}
+                      </button>
+                      <button
+                        onClick={() => openCreateForm(undefined)}
+                        className="flex cursor-pointer items-center gap-2 rounded-full bg-[#6D28D9] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-[#6D28D9]/25 transition hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+                      >
+                        <Plus className="h-4 w-4" /> {t.newVideoBtn}
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {filteredProjects.map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => openProject(p.id)}
-                      className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white text-left shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-[#6D28D9]/60 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none dark:hover:bg-slate-900"
-                    >
-                      <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
-                        {p.thumbnailUrl ? (
-                          <img
-                            src={p.thumbnailUrl}
-                            alt={p.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-slate-300 dark:text-slate-700">
-                            <Film className="h-10 w-10" />
-                          </div>
-                        )}
-                        <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-md ${
-                              p.source === "studio"
-                                ? "bg-[#6D28D9]/90 text-white"
-                                : "bg-slate-950/75 text-amber-300"
-                            }`}
+                <div className="space-y-5">
+                  {filteredTopics.map((folder) => {
+                    const isCollapsed = Boolean(collapsedTopics[folder.slug]);
+                    return (
+                      <section
+                        key={folder.slug}
+                        className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-none"
+                      >
+                        {/* Topic Folder Header */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-slate-50/90 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                          <button
+                            type="button"
+                            onClick={() => toggleTopicCollapse(folder.slug)}
+                            className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
                           >
-                            {p.source === "studio" ? "Studio" : "Sẵn có"}
-                          </span>
-                          <span className="rounded-full bg-slate-950/75 px-2 py-0.5 font-mono text-[10px] text-slate-100 backdrop-blur-md">
-                            {p.durationSec}s
-                          </span>
-                          {p.lockState === "locked" && (
-                            <span className="flex items-center gap-1 rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-bold text-slate-950">
-                              <Lock className="h-2.5 w-2.5" /> Locked
+                            {isCollapsed ? (
+                              <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+                            )}
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#6D28D9]/12 text-[#6D28D9] dark:bg-[#6D28D9]/25 dark:text-violet-300">
+                              {isCollapsed ? (
+                                <Folder className="h-4.5 w-4.5" />
+                              ) : (
+                                <FolderOpen className="h-4.5 w-4.5" />
+                              )}
                             </span>
-                          )}
-                        </div>
-                        {p.videoCount > 0 && (
-                          <span className="absolute right-2.5 bottom-2.5 rounded-md bg-emerald-500/95 px-2 py-0.5 text-[10px] font-bold text-white">
-                            {p.videoCount} MP4
-                          </span>
-                        )}
-                      </div>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="truncate text-sm font-bold text-slate-950 dark:text-white">
+                                  {folder.name}
+                                </h3>
+                                <span className="rounded-full bg-[#6D28D9]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#5B21B6] dark:bg-[#6D28D9]/25 dark:text-violet-300">
+                                  {t.topicVideoCount(folder.projects.length)}
+                                </span>
+                              </div>
+                              <div className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                studio-projects/{folder.slug}/
+                              </div>
+                            </div>
+                          </button>
 
-                      <div className="flex flex-1 flex-col p-4">
-                        <h3 className="line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-[#5B21B6] dark:text-white dark:group-hover:text-violet-300">
-                          {p.title}
-                        </h3>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          <span className="flex items-center gap-1 rounded bg-[#6D28D9]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#5B21B6] dark:bg-violet-500/15 dark:text-violet-300">
-                            <Bot className="h-2.5 w-2.5" /> {formatExecutorLabel(p.agentProvider)}
-                          </span>
-                          {p.aspectRatios.map((r) => (
-                            <span
-                              key={r}
-                              className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          <div className="flex shrink-0 items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openWorkspacePath(`studio-projects/${folder.slug}`).catch(() => {})
+                              }
+                              className="flex cursor-pointer items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#6D28D9] hover:text-[#5B21B6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
-                              {formatAspectRatioLabel(r)}
-                            </span>
-                          ))}
+                              <ExternalLink className="h-3.5 w-3.5" /> {t.openFolderBtn}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openCreateForm(folder.name)}
+                              className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#6D28D9] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:bg-[#5B21B6] dark:hover:bg-[#7C3AED]"
+                            >
+                              <Plus className="h-3.5 w-3.5" /> {t.addVideoToTopic}
+                            </button>
+                          </div>
                         </div>
 
-                        <div className="mt-auto pt-4">
-                          <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                            <span>Tiến độ</span>
-                            <span className="font-mono font-semibold text-[#5B21B6] dark:text-violet-400">
-                              {p.progressPercent}%
-                            </span>
+                        {/* Videos inside Topic Folder */}
+                        {!isCollapsed && (
+                          <div className="p-5">
+                            {folder.projects.length === 0 ? (
+                              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-8 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
+                                {t.emptyTopicDesc}
+                              </div>
+                            ) : (
+                              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                                {folder.projects.map((p) => (
+                                  <button
+                                    key={p.id}
+                                    onClick={() => openProject(p.id)}
+                                    className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/50 text-left transition hover:-translate-y-0.5 hover:border-[#6D28D9]/60 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-900"
+                                  >
+                                    <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+                                      {p.thumbnailUrl ? (
+                                        <img
+                                          src={p.thumbnailUrl}
+                                          alt={p.title}
+                                          loading="lazy"
+                                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                                        />
+                                      ) : (
+                                        <div className="flex h-full w-full items-center justify-center text-slate-300 dark:text-slate-700">
+                                          <Film className="h-9 w-9" />
+                                        </div>
+                                      )}
+                                      <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                                        <span className="rounded-full bg-slate-950/75 px-2.5 py-0.5 font-mono text-[10px] text-slate-100 backdrop-blur-md">
+                                          {p.durationSec}s
+                                        </span>
+                                        {p.lockState === "locked" && (
+                                          <span className="flex items-center gap-1 rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-bold text-slate-950">
+                                            <Lock className="h-2.5 w-2.5" /> {t.lockedBadge}
+                                          </span>
+                                        )}
+                                      </div>
+                                      {p.videoCount > 0 && (
+                                        <span className="absolute right-2.5 bottom-2.5 rounded-full bg-emerald-500/95 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                                          {p.videoCount} MP4
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    <div className="flex flex-1 flex-col p-4">
+                                      <h4 className="line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-[#5B21B6] dark:text-white dark:group-hover:text-violet-300">
+                                        {p.title}
+                                      </h4>
+                                      <div className="mt-2 flex flex-wrap gap-1.5">
+                                        <span className="flex items-center gap-1 rounded-full bg-[#6D28D9]/10 px-2 py-0.5 text-[10px] font-semibold text-[#5B21B6] dark:bg-violet-500/15 dark:text-violet-300">
+                                          <Bot className="h-2.5 w-2.5" />{" "}
+                                          {formatExecutorI18n(p.agentProvider, locale)}
+                                        </span>
+                                        {p.aspectRatios.map((r) => (
+                                          <span
+                                            key={r}
+                                            className="rounded-full bg-slate-200/70 px-2 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                          >
+                                            {formatRatioI18n(r, locale)}
+                                          </span>
+                                        ))}
+                                      </div>
+
+                                      <div className="mt-auto pt-4">
+                                        <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                                          <span>{t.progressLabel}</span>
+                                          <span className="font-mono font-bold text-[#5B21B6] dark:text-violet-400">
+                                            {p.progressPercent}%
+                                          </span>
+                                        </div>
+                                        <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                                          <div
+                                            className="h-full rounded-full bg-[#6D28D9]"
+                                            style={{ width: `${p.progressPercent}%` }}
+                                          />
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                          <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                            <div
-                              className="h-full rounded-full bg-[#6D28D9]"
-                              style={{ width: `${p.progressPercent}%` }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  ))}
+                        )}
+                      </section>
+                    );
+                  })}
                 </div>
               )}
             </div>

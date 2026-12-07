@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawn } from "node:child_process";
 import express from "express";
 import cors from "cors";
 import chokidar from "chokidar";
@@ -9,8 +10,10 @@ import {
   WORKSPACE_ROOT,
   acquireProjectLock,
   createStudioProject,
+  createTopicFolder,
   getStudioProjectDetail,
   listAllProjects,
+  listTopicFolders,
   makeMediaUrls,
   releaseProjectLock,
   saveProjectFeedback,
@@ -24,8 +27,13 @@ import type { ExecutorId, JobKind, VoiceOption } from "./types.js";
 
 const PORT = Number(process.env.STUDIO_PORT ?? 3002);
 const app = express();
+app.set("etag", false);
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
+app.use("/api", (_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+  next();
+});
 
 const jobQueue = new StudioJobQueue();
 const sseClients = new Set<express.Response>();
@@ -45,7 +53,7 @@ fs.mkdirSync(STUDIO_PROJECTS_DIR, { recursive: true });
 let watchTimer: NodeJS.Timeout | null = null;
 const watcher = chokidar.watch(STUDIO_PROJECTS_DIR, {
   ignoreInitial: true,
-  depth: 3,
+  depth: 4,
 });
 watcher.on("all", (_eventName, changedPath) => {
   if (watchTimer) clearTimeout(watchTimer);
@@ -82,54 +90,85 @@ app.get("/api/voices", (_req, res) => {
   };
 
   const voices: VoiceOption[] = [
-    {
-      id: "Thanh Bình",
-      label: "Thanh Bình — Nam Miền Bắc (Khuyên dùng)",
-      provider: "vieneu-tts",
-      region: "Miền Bắc",
-      gender: "Nam",
-      recommended: true,
-      sampleUrl: findSample("thanh-binh"),
-    },
-    {
-      id: "Hải Đăng",
-      label: "Hải Đăng — Nam Miền Bắc",
-      provider: "vieneu-tts",
-      region: "Miền Bắc",
-      gender: "Nam",
-      sampleUrl: findSample("hải đăng"),
-    },
-    {
-      id: "Phạm Tuyền",
-      label: "Phạm Tuyền — Nam Miền Bắc",
-      provider: "vieneu-tts",
-      region: "Miền Bắc",
-      gender: "Nam",
-      sampleUrl: findSample("pham-tuyen"),
-    },
-    {
-      id: "Thiện Minh",
-      label: "Thiện Minh — Nam Miền Bắc",
-      provider: "vieneu-tts",
-      region: "Miền Bắc",
-      gender: "Nam",
-      sampleUrl: findSample("thiện minh"),
-    },
-    {
-      id: "Thiện Tâm Đức",
-      label: "Thiện Tâm Đức — Nam Miền Bắc",
-      provider: "vieneu-tts",
-      region: "Miền Bắc",
-      gender: "Nam",
-      sampleUrl: findSample("thien-tam-duc"),
-    },
+    { id: "Thanh Bình", label: "Thanh Bình — Nam · Bắc · Kể chuyện (Mặc định)", provider: "vieneu-tts", region: "Bắc", gender: "Nam", recommended: true, sampleUrl: findSample("thanh-binh") },
+    { id: "Thiện Minh", label: "Thiện Minh — Nam · Bắc · Kể chuyện", provider: "vieneu-tts", region: "Bắc", gender: "Nam", sampleUrl: findSample("thiện minh") },
+    { id: "Thiền Tâm Đức", label: "Thiền Tâm Đức — Nam · Bắc · Kể chuyện", provider: "vieneu-tts", region: "Bắc", gender: "Nam", sampleUrl: findSample("thien-tam-duc") },
+    { id: "Hải Đăng", label: "Hải Đăng — Nam · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nam", sampleUrl: findSample("hải đăng") },
+    { id: "Phạm Tuyên", label: "Phạm Tuyên — Nam · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nam", sampleUrl: findSample("pham-tuyen") },
+    { id: "Minh Đức", label: "Minh Đức — Nam · Bắc · Tin tức", provider: "vieneu-tts", region: "Bắc", gender: "Nam" },
+    { id: "Xuân Vĩnh", label: "Xuân Vĩnh — Nam · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nam" },
+    { id: "Quốc Tuấn", label: "Quốc Tuấn — Nam · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nam" },
+    { id: "Adam bựa", label: "Adam bựa — Nam · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nam", sampleUrl: findSample("adam bựa") },
+    { id: "Trúc Ly", label: "Trúc Ly — Nữ · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Mai Anh", label: "Mai Anh — Nữ · Bắc · Tin tức", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Ngọc Huyền", label: "Ngọc Huyền — Nữ · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Ngọc Linh", label: "Ngọc Linh — Nữ · Bắc · Kể chuyện", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Đoan Trang", label: "Đoan Trang — Nữ · Bắc · Tự nhiên", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Quỳnh Anh", label: "Quỳnh Anh — Nữ · Bắc · Đọc truyện", provider: "vieneu-tts", region: "Bắc", gender: "Nữ" },
+    { id: "Quang Sơn", label: "Quang Sơn — Nam · Trung · Tự nhiên", provider: "vieneu-tts", region: "Trung", gender: "Nam" },
+    { id: "Ngọc Trân", label: "Ngọc Trân — Nữ · Trung · Tự nhiên", provider: "vieneu-tts", region: "Trung", gender: "Nữ" },
+    { id: "Thái Sơn", label: "Thái Sơn — Nam · Nam · Kể chuyện", provider: "vieneu-tts", region: "Nam", gender: "Nam" },
+    { id: "Minh Triết", label: "Minh Triết — Nam · Nam · Tin tức", provider: "vieneu-tts", region: "Nam", gender: "Nam" },
+    { id: "Đức Trí", label: "Đức Trí — Nam · Nam · Đọc truyện", provider: "vieneu-tts", region: "Nam", gender: "Nam" },
+    { id: "Adam", label: "Adam — Nam · Nam · Tự nhiên", provider: "vieneu-tts", region: "Nam", gender: "Nam" },
+    { id: "Thùy Dung", label: "Thùy Dung — Nữ · Nam · Tin tức", provider: "vieneu-tts", region: "Nam", gender: "Nữ" },
+    { id: "Thục Đoan", label: "Thục Đoan — Nữ · Nam · Kể chuyện", provider: "vieneu-tts", region: "Nam", gender: "Nữ" },
+    { id: "Mỹ Duyên", label: "Mỹ Duyên — Nữ · Nam · Đọc truyện", provider: "vieneu-tts", region: "Nam", gender: "Nữ" },
+    { id: "Kim Thanh", label: "Kim Thanh — Nữ · Nam · Đọc truyện", provider: "vieneu-tts", region: "Nam", gender: "Nữ" },
   ];
   res.json({ voices });
 });
 
+// Open a workspace folder/path directly in OS File Explorer
+app.post("/api/open-path", (req, res) => {
+  const rel = typeof req.body?.path === "string" ? req.body.path.trim() : "";
+  const abs = resolveSafeWorkspacePath(rel);
+  if (!abs) {
+    res.status(400).json({ error: "Invalid or restricted workspace path." });
+    return;
+  }
+  if (!fs.existsSync(abs)) {
+    fs.mkdirSync(abs, { recursive: true });
+  }
+  const targetDir = fs.statSync(abs).isDirectory() ? abs : path.dirname(abs);
+  try {
+    if (process.platform === "win32") {
+      const child = spawn("explorer.exe", [targetDir], { detached: true, stdio: "ignore" });
+      child.unref();
+    } else if (process.platform === "darwin") {
+      const child = spawn("open", [targetDir], { detached: true, stdio: "ignore" });
+      child.unref();
+    } else {
+      const child = spawn("xdg-open", [targetDir], { detached: true, stdio: "ignore" });
+      child.unref();
+    }
+    res.json({ ok: true, openedPath: targetDir });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
 app.get("/api/projects", (_req, res) => {
   try {
-    res.json({ projects: listAllProjects() });
+    res.json({
+      projects: listAllProjects(),
+      topics: listTopicFolders(),
+    });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.post("/api/topics", (req, res) => {
+  try {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    if (!name) {
+      res.status(400).json({ error: "Topic folder name is required." });
+      return;
+    }
+    const topic = createTopicFolder(name);
+    broadcastSSE("projects-changed", { topicSlug: topic.slug, action: "topic-created" });
+    res.status(201).json({ topic });
   } catch (err) {
     res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
   }
@@ -315,7 +354,15 @@ app.get("/api/events", (req, res) => {
   });
 });
 
-const ALLOWED_ROOTS = ["studio-projects", "output", "public", "episodes", "studio/.logs"];
+const ALLOWED_ROOTS = [
+  "studio-projects",
+  "output",
+  "public",
+  "episodes",
+  "studio/.logs",
+  "SETUP.md",
+  "docs",
+];
 
 function resolveSafeWorkspacePath(relPath: string): string | null {
   if (!relPath || relPath.includes("..")) return null;

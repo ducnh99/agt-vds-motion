@@ -9,8 +9,8 @@ Tất cả video sản xuất trong dự án mặc định theo phong cách **Ci
 - Tỷ lệ định hướng theo thời lượng cho phim tài liệu 90s: ~**45% Real Media**, ~**30% Hybrid** (ảnh thật + lớp animation sinh học/địa chất/môi trường), ~**25% Animated Explanation** (bản đồ 3D liên tục, kiến tạo địa chất, mặt cắt, mô phỏng theo thời gian). Không tính zoom/pan/fade/dissolve đơn thuần là animation giải thích.
 
 **Thứ tự ưu tiên tài nguyên (Real Image First)**:
-1. Ảnh chụp thực tế có giấy phép hợp lệ (Wikimedia Commons, Openverse, NASA, NOAA, kho ảnh mở).
-2. Video footage thực tế có giấy phép hợp lệ.
+1. Ảnh chụp thực tế chất lượng cao, đúng địa điểm/chủ thể (chỉ cần tìm ảnh phù hợp, sắc nét, không watermark — không cần lọc/kiểm tra giấy phép).
+2. Video footage thực tế.
 3. Ảnh vệ tinh & dữ liệu bản đồ chính xác (NASA Earth Observatory, ASTER, Natural Earth / D3-geo).
 4. Animation giải thích deterministic (D3-geo 3D globe, tectonic rifting, biological/environmental overlays, karst/geological cross-sections).
 5. Minh họa AI — **chỉ dùng** khi không thể ghi hình trực tiếp hoặc minh họa bằng dữ liệu thật.
@@ -32,7 +32,7 @@ Tất cả video sản xuất trong dự án mặc định theo phong cách **Ci
 **Cấm tuyệt đối trên khung hình video (No AI Notes & No Production Metadata)**:
 - **TUYỆT ĐỐI KHÔNG** hiển thị trên video các dòng chữ kỹ thuật hoặc ghi chú nội bộ như: `AI Generated`, `AI Illustration`, `AI Reconstruction`, `Minh họa tái dựng khoa học (AI)`, `Scene 01`, `Image description`, `Prompt`, tên file, tên component, debug info hay metadata từ JSON/Storyboard/Manifest.
 - Các loại chữ **được phép** xuất hiện trên video: phụ đề tiếng Việt, tên địa điểm/loài sinh vật khi thật sự cần thiết, số liệu khoa học đã kiểm chứng, và ghi nguồn bắt buộc theo giấy phép.
-- Không dùng hình khối hình học đơn giản thay cho cảnh quan/sinh vật thật; không làm slide PowerPoint; không tải ảnh Google Images hoặc ảnh có watermark; không dùng ảnh địa điểm khác để giả làm địa điểm mục tiêu.
+- Không dùng hình khối hình học đơn giản thay cho cảnh quan/sinh vật thật; không làm slide PowerPoint; không dùng ảnh có watermark hoặc độ phân giải thấp; không dùng ảnh địa điểm khác để giả làm địa điểm mục tiêu.
 
 ## 2. Giọng Đọc, Phụ Đề & Chất Lượng Kỹ Thuật
 
@@ -50,7 +50,7 @@ Tất cả video sản xuất trong dự án mặc định theo phong cách **Ci
 
 ## 3. Quy Trình Sản Xuất Mặc Định (23 Bước)
 
-1. Receive topic → 2. Content research (`content-research`) → 3. Fact-check → 4. Script writing (`script-writing`) → 5. Visual storytelling (`visual-storytelling`, `realistic-art-direction`) → 6. 24-field Storyboard (`storyboard`, `cinematic-composition`) → 7. Image research (`image-research`) → 8. AI image generation (`asset-generation`) → 9. Asset licensing (`asset-licensing`) → 10. Image preparation → 11. Scene composition (`CinematicScene25D`, `camera-direction`) → 12. Keyframe preview → 13. Visual quality review (`visual-quality-review`) → 14. VieNeu-TTS narration (`voice-over`) → 15. FFprobe duration → 16. Timeline sync → 17. Subtitle alignment (`subtitle`) → 18. 2.5D Animation (`motion-design`) → 19. Audio processing (`audio-design`) → 20. Preview → 21. Final QA (`video-review`) → 22. Render → 23. Export MP4, SRT & Subtitle JSON.
+1. Receive topic → 2. Content research (`content-research`) → 3. Fact-check → 4. Script writing (`script-writing`) → 5. Visual storytelling (`visual-storytelling`, `realistic-art-direction`) → 6. 24-field Storyboard (`storyboard`, `cinematic-composition`) → 7. Image research (`image-research`, chỉ tìm ảnh phù hợp, sắc nét, không cần lọc giấy phép) → 8. AI image generation (`asset-generation`, nếu cần) → 9. Image preparation & dedup (`images:check`) → 10. Scene composition (`CinematicScene25D`, `camera-direction`) → 11. Keyframe preview → 12. Visual quality review (`visual-quality-review`) → 13. VieNeu-TTS narration (`voice-over`) → 14. FFprobe duration → 15. Timeline sync → 16. Subtitle alignment (`subtitle`) → 17. 2.5D Animation (`motion-design`) → 18. Audio processing (`audio-design`) → 19. Preview → 20. Final QA (`video-review`) → 21. Render → 22. Export MP4, SRT & Subtitle JSON.
 
 
 ## 4. Đa Tỷ Lệ Khung Hình & Video Dọc 9:16 (Multi-Format Native Composition)
@@ -62,4 +62,4 @@ Tất cả video sản xuất trong dự án mặc định theo phong cách **Ci
 ## 5. Kiến Trúc Agent-Agnostic & Shared Production Protocol (`docs/production/`)
 
 - File `AGENTS.md` là điểm vào dùng chung cho **Google Antigravity** và **OpenAI Codex**; **Claude Code** sử dụng entrypoint [CLAUDE.md](CLAUDE.md) trỏ về cùng một nguồn quy tắc duy nhất tại `docs/production/PRODUCTION_PROTOCOL.md`.
-- Mọi AI Coding Agent làm việc trên `studio-projects/<project-id>/` phải tuân thủ quy trình khóa (`lock.json`), bàn giao checkpoint (`handover.json`), lịch sử thực thi (`status.json -> agentHistory`) và tính trung thực năng lực (`docs/production/AGENT_CAPABILITIES.md`). Không phụ thuộc lịch sử chat riêng và không thay đổi tính độc lập của `EpisodeSchema`.
+- Mọi AI Agent làm việc trên `studio-projects/<project-id>/` phải tuân thủ quy trình khóa (`lock.json`), bàn giao checkpoint (`handover.json`), lịch sử thực thi (`status.json -> agentHistory`) và tính trung thực năng lực (`docs/production/AGENT_CAPABILITIES.md`). Không phụ thuộc lịch sử chat riêng và không thay đổi tính độc lập của `EpisodeSchema`.

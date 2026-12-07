@@ -104,3 +104,13 @@ export {
   CinematicScene25D,
   type CinematicScene25DProps,
 } from "./CinematicScene25D";
+export {
+  useSteppedFrame,
+  LineBoilFilter,
+  FrameSequenceSprite,
+  CelShadedStage,
+  type SteppedFrameInfo,
+  type LineBoilFilterProps,
+  type FrameSequenceSpriteProps,
+  type CelShadedStageProps,
+} from "./FrameAnimation";

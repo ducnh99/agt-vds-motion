@@ -2,49 +2,64 @@ import type {
   AgentAdapterInfo,
   AgentProvider,
   AspectRatioKey,
-  ExecutorId,
   JobKind,
   PacingMode,
-  ProjectHandover,
-  ProjectLock,
   StudioJob,
   StudioProjectDetail,
   StudioProjectSummary,
+  StudioTopicFolder,
   SubtitleMode,
   VoiceOption,
 } from "../server/types";
 
 export async function fetchAgents(): Promise<AgentAdapterInfo[]> {
-  const res = await fetch("/api/agents");
-  if (!res.ok) throw new Error("Không thể tải danh sách AI Agent");
+  const res = await fetch("/api/agents", { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load AI Agents");
   const data = await res.json();
   return data.agents ?? [];
 }
 
-export async function fetchProjects(): Promise<StudioProjectSummary[]> {
-  const res = await fetch("/api/projects");
-  if (!res.ok) throw new Error("Không thể tải danh sách dự án");
+export async function fetchLibrary(): Promise<{
+  projects: StudioProjectSummary[];
+  topics: StudioTopicFolder[];
+}> {
+  const res = await fetch("/api/projects", { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load project library");
   const data = await res.json();
-  return data.projects ?? [];
+  return {
+    projects: data.projects ?? [],
+    topics: data.topics ?? [],
+  };
+}
+
+export async function createTopic(name: string): Promise<StudioTopicFolder> {
+  const res = await fetch("/api/topics", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error ?? "Failed to create topic folder");
+  return data.topic;
 }
 
 export async function fetchProjectDetail(id: string): Promise<StudioProjectDetail> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(id)}`);
-  if (!res.ok) throw new Error("Không thể tải chi tiết dự án");
+  const res = await fetch(`/api/projects/${encodeURIComponent(id)}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load project details");
   const data = await res.json();
   return data.project;
 }
 
 export async function fetchVoices(): Promise<VoiceOption[]> {
-  const res = await fetch("/api/voices");
-  if (!res.ok) throw new Error("Không thể tải danh sách giọng đọc");
+  const res = await fetch("/api/voices", { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load voice list");
   const data = await res.json();
   return data.voices ?? [];
 }
 
 export async function fetchJobs(): Promise<StudioJob[]> {
-  const res = await fetch("/api/jobs");
-  if (!res.ok) throw new Error("Không thể tải hàng đợi tác vụ");
+  const res = await fetch("/api/jobs", { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to load job queue");
   const data = await res.json();
   return data.jobs ?? [];
 }
@@ -72,7 +87,7 @@ export async function createProject(payload: {
     body: JSON.stringify(payload),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Tạo dự án thất bại");
+  if (!res.ok) throw new Error(data.error ?? "Failed to create project");
   return data.project;
 }
 
@@ -84,34 +99,8 @@ export async function saveFeedback(projectId: string, markdown: string): Promise
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    throw new Error(data.error ?? "Lưu ghi chú thất bại");
+    throw new Error(data.error ?? "Failed to save feedback");
   }
-}
-
-export async function acquireLock(
-  projectId: string,
-  activeAgent: ExecutorId,
-  note?: string
-): Promise<ProjectLock> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/lock`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ activeAgent, note }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Không thể khóa dự án");
-  return data.lock;
-}
-
-export async function releaseLock(projectId: string, note?: string): Promise<ProjectLock> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/unlock`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ note }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Không thể mở khóa dự án");
-  return data.lock;
 }
 
 export async function switchAgent(
@@ -125,22 +114,8 @@ export async function switchAgent(
     body: JSON.stringify({ provider, handoverNote }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Không thể chuyển AI Agent");
+  if (!res.ok) throw new Error(data.error ?? "Failed to switch AI Agent");
   return data.project;
-}
-
-export async function saveHandover(
-  projectId: string,
-  patch: Partial<ProjectHandover>
-): Promise<ProjectHandover> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/handover`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(patch),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Không thể cập nhật handover.json");
-  return data.handover;
 }
 
 export async function triggerJob(
@@ -154,13 +129,25 @@ export async function triggerJob(
     body: JSON.stringify({ kind, ...params }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? "Không thể khởi chạy tác vụ");
+  if (!res.ok) throw new Error(data.error ?? "Failed to start job");
   return data.job;
 }
 
+export async function openWorkspacePath(relPath: string): Promise<void> {
+  const res = await fetch("/api/open-path", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path: relPath }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error ?? "Failed to open folder");
+  }
+}
+
 export async function fetchLogContent(relPath: string): Promise<string> {
-  const res = await fetch(`/api/logs?path=${encodeURIComponent(relPath)}`);
-  if (!res.ok) throw new Error("Không thể đọc tệp log");
+  const res = await fetch(`/api/logs?path=${encodeURIComponent(relPath)}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to read log file");
   const data = await res.json();
   return data.content ?? "";
 }
@@ -169,30 +156,4 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-export function formatAspectRatioLabel(ratio: AspectRatioKey): string {
-  if (ratio === "landscape") return "16:9 Ngang";
-  if (ratio === "portrait") return "9:16 Dọc";
-  return "1:1 Vuông";
-}
-
-export function formatExecutorLabel(executor?: ExecutorId | null): string {
-  if (!executor) return "Chưa phân công";
-  switch (executor) {
-    case "antigravity":
-      return "Antigravity";
-    case "claude-code":
-      return "Claude Code";
-    case "codex":
-      return "OpenAI Codex";
-    case "generic":
-      return "Generic Agent";
-    case "local-engine":
-      return "Local Engine";
-    case "user":
-      return "Người dùng";
-    default:
-      return executor;
-  }
 }

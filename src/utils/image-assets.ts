@@ -31,8 +31,8 @@ export const ImageAssetMetadataSchema = z.object({
   description: z.string().min(1),
   category: ImageAssetCategorySchema,
   sourceUrl: z.string().optional(),
-  author: z.string().min(1),
-  license: z.string().min(1),
+  author: z.string().default("unknown"),
+  license: z.string().default("unspecified"),
   attribution: z.string().default(""),
   resolution: z.string().min(1), // e.g. "1920x1080"
   fileFormat: z.enum(["png", "webp", "jpg", "jpeg", "svg"]),

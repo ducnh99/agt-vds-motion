@@ -4,7 +4,13 @@ export type SubtitleMode = "none" | "minimal" | "standard" | "keyword";
 export type StepStatus = "pending" | "in_progress" | "done" | "failed" | "skipped";
 export type StepOwner = "agent" | "local" | "user";
 
-export type AgentProvider = "antigravity" | "claude-code" | "codex" | "generic";
+export type AgentProvider =
+  | "antigravity"
+  | "claude-code"
+  | "codex"
+  | "cursor"
+  | "meta-muse"
+  | "generic";
 export type ExecutorId = AgentProvider | "local-engine" | "user";
 
 export interface AgentConfig {
@@ -112,6 +118,9 @@ export interface StudioProjectSummary {
   id: string;
   title: string;
   topic: string;
+  topicSlug: string;
+  topicName: string;
+  projectDirRel: string;
   source: "studio" | "legacy";
   createdAt: string;
   updatedAt: string;
@@ -131,6 +140,14 @@ export interface StudioProjectSummary {
   previewCount: number;
   hasEpisodeJson: boolean;
   episodeJsonPath?: string;
+}
+
+export interface StudioTopicFolder {
+  slug: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  projects: StudioProjectSummary[];
 }
 
 export interface StudioProjectDetail extends StudioProjectSummary {

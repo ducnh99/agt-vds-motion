@@ -11,6 +11,9 @@ import {
   Layers,
   Bot,
   ArrowLeft,
+  ChevronDown,
+  FolderOpen,
+  ExternalLink,
 } from "lucide-react";
 import type {
   AgentAdapterInfo,
@@ -18,42 +21,54 @@ import type {
   AspectRatioKey,
   PacingMode,
   StudioProjectDetail,
+  StudioTopicFolder,
   SubtitleMode,
   VoiceOption,
 } from "../../server/types";
-import { createProject } from "../api";
+import { createProject, openWorkspacePath } from "../api";
+import { MESSAGES, type UiLocale } from "../i18n";
 
 interface Props {
+  locale: UiLocale;
   voices: VoiceOption[];
   agents: AgentAdapterInfo[];
+  existingTopics: StudioTopicFolder[];
+  defaultTopicName?: string;
   onCreated: (project: StudioProjectDetail) => void;
   onCancel: () => void;
 }
 
-const STYLE_OPTIONS = [
-  "Cinematic Hybrid Animated Documentary",
-  "Cinematic Realistic Nature Documentary",
-  "Science & Space Animated Documentary",
-  "History & Civilization Documentary",
-];
-
 const DURATION_PRESETS = [30, 60, 90, 120, 180];
+const NEW_TOPIC_SENTINEL = "__new__";
 
 export const CreateProjectForm: React.FC<Props> = ({
+  locale,
   voices,
   agents,
+  existingTopics,
+  defaultTopicName,
   onCreated,
   onCancel,
 }) => {
+  const t = MESSAGES[locale];
+  const matchedExisting = defaultTopicName
+    ? existingTopics.find((f) => f.name === defaultTopicName)
+    : undefined;
+
+  const [selectedTopicOption, setSelectedTopicOption] = useState<string>(
+    matchedExisting ? matchedExisting.name : NEW_TOPIC_SENTINEL
+  );
+  const [newTopicInput, setNewTopicInput] = useState<string>(
+    matchedExisting ? "" : (defaultTopicName ?? "")
+  );
   const [topic, setTopic] = useState("");
   const [prompt, setPrompt] = useState("");
-  const [series, setSeries] = useState("Những địa điểm kỳ lạ trên Trái Đất");
   const [durationSec, setDurationSec] = useState<number>(90);
   const [language, setLanguage] = useState("vi");
   const [voiceId, setVoiceId] = useState("Thanh Bình");
   const [speakingRate, setSpeakingRate] = useState<number>(0.95);
-  const [visualStyle, setVisualStyle] = useState(STYLE_OPTIONS[0]);
-  const [pacingMode, setPacingMode] = useState<PacingMode>("slow");
+  const [visualStyle, setVisualStyle] = useState(t.visualStyles[0].value);
+  const [pacingMode, setPacingMode] = useState<PacingMode>("balanced");
   const [enableSubtitles, setEnableSubtitles] = useState(true);
   const [subtitleMode, setSubtitleMode] = useState<SubtitleMode>("minimal");
   const [aspectRatios, setAspectRatios] = useState<AspectRatioKey[]>(["landscape", "portrait"]);
@@ -63,6 +78,7 @@ export const CreateProjectForm: React.FC<Props> = ({
   const [error, setError] = useState<string | null>(null);
 
   const selectedVoice = voices.find((v) => v.id === voiceId);
+  const isCreatingNewTopic = selectedTopicOption === NEW_TOPIC_SENTINEL;
 
   const toggleRatio = (ratio: AspectRatioKey) => {
     setAspectRatios((prev) => {
@@ -77,16 +93,24 @@ export const CreateProjectForm: React.FC<Props> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!topic.trim()) {
-      setError("Vui lòng nhập chủ đề video.");
+      setError(t.topicRequiredError);
       return;
     }
+    if (!prompt.trim()) {
+      setError(t.promptRequiredError);
+      return;
+    }
+    const resolvedTopicFolder = isCreatingNewTopic
+      ? newTopicInput.trim() || undefined
+      : selectedTopicOption;
+
     setSubmitting(true);
     setError(null);
     try {
       const project = await createProject({
         topic: topic.trim(),
-        prompt: prompt.trim() || topic.trim(),
-        series: series.trim() || undefined,
+        prompt: prompt.trim(),
+        series: resolvedTopicFolder,
         durationSec,
         language,
         voiceProvider: "vieneu-tts",
@@ -102,7 +126,7 @@ export const CreateProjectForm: React.FC<Props> = ({
       });
       onCreated(project);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Đã xảy ra lỗi khi tạo dự án.");
+      setError(err instanceof Error ? err.message : t.createErrorFallback);
     } finally {
       setSubmitting(false);
     }
@@ -112,31 +136,26 @@ export const CreateProjectForm: React.FC<Props> = ({
     "overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/5 transition dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none";
   const sectionHeader =
     "flex items-center justify-between gap-3 border-b border-slate-200/80 bg-slate-50/90 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/40";
+  const sectionNumBadge =
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-base font-extrabold text-white shadow-sm shadow-[#6D28D9]/30";
+  const sectionHeading =
+    "flex items-center gap-2 text-base font-extrabold tracking-tight text-slate-950 sm:text-lg dark:text-white";
   const sectionBody = "p-6";
   const labelClass = "mb-2 block text-sm font-semibold text-slate-900 dark:text-slate-100";
   const inputClass =
     "w-full rounded-2xl border border-slate-300 bg-slate-50/70 px-4 py-3 text-sm text-slate-950 placeholder-slate-400 transition focus:border-[#6D28D9] focus:bg-white focus:ring-4 focus:ring-[#6D28D9]/15 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500 dark:focus:bg-slate-950";
+  const selectClass = `${inputClass} cursor-pointer appearance-none pr-12 font-medium`;
 
   return (
     <div className="mx-auto max-w-4xl pb-10">
-      {/* Intro Banner */}
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#6D28D9]/20 bg-gradient-to-r from-[#6D28D9]/8 via-white to-fuchsia-500/8 px-6 py-4 shadow-xs dark:border-[#6D28D9]/30 dark:from-[#6D28D9]/15 dark:via-slate-900 dark:to-fuchsia-600/10">
-        <div className="min-w-0">
-          <div className="text-sm font-bold text-slate-950 dark:text-white">
-            Khởi tạo hồ sơ sản xuất chuẩn File-based Local
-          </div>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-            Tự động sinh <code className="rounded-md bg-white px-1.5 py-0.5 font-semibold text-[#5B21B6] shadow-2xs dark:bg-slate-800 dark:text-violet-300">request.json</code>,{" "}
-            <code className="rounded-md bg-white px-1.5 py-0.5 font-semibold text-[#5B21B6] shadow-2xs dark:bg-slate-800 dark:text-violet-300">handover.json</code> và{" "}
-            <code className="rounded-md bg-white px-1.5 py-0.5 font-semibold text-[#5B21B6] shadow-2xs dark:bg-slate-800 dark:text-violet-300">lock.json</code> tương thích mọi AI Agent.
-          </p>
-        </div>
+      {/* Compact Back Action */}
+      <div className="mb-5 flex items-center justify-end">
         <button
           type="button"
           onClick={onCancel}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Quay lại thư viện
+          <ArrowLeft className="h-3.5 w-3.5" /> {t.backToLibrary}
         </button>
       </div>
 
@@ -147,160 +166,140 @@ export const CreateProjectForm: React.FC<Props> = ({
       )}
 
       <form onSubmit={handleSubmit} className="space-y-7">
-        {/* SECTION 01: AI Production Agent */}
+        {/* SECTION 1: AI Production Agent */}
         <section className={sectionCard}>
           <div className={sectionHeader}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-bold text-white shadow-sm shadow-[#6D28D9]/30">
-                01
-              </span>
-              <div>
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-white">
-                  <Bot className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> AI Production Agent
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Chọn Agent điều phối ban đầu (có thể bàn giao sang Agent khác bất cứ lúc nào)
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <span className={sectionNumBadge}>1</span>
+              <h2 className={sectionHeading}>
+                <Bot className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" /> {t.sec01Title}
+              </h2>
             </div>
-            <span className="hidden rounded-full bg-slate-200/80 px-3 py-1 text-[11px] font-semibold text-slate-700 sm:inline-block dark:bg-slate-800 dark:text-slate-300">
-              Manual Trigger
-            </span>
           </div>
 
           <div className={sectionBody}>
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              {agents.map((ag) => {
-                const selected = agentProvider === ag.provider;
-                return (
-                  <button
-                    key={ag.provider}
-                    type="button"
-                    onClick={() => setAgentProvider(ag.provider)}
-                    className={`flex flex-col items-start rounded-2xl border-2 p-4 text-left transition ${
-                      selected
-                        ? "border-[#6D28D9] bg-[#6D28D9]/[0.07] text-slate-950 shadow-sm shadow-[#6D28D9]/10 dark:bg-[#6D28D9]/20 dark:text-white"
-                        : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:border-slate-700"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <span className="text-sm font-bold">{ag.displayName}</span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                          ag.verificationStatus === "tested"
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
-                            : "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                        }`}
-                      >
-                        {ag.verificationStatus === "tested" ? "Đã kiểm thử" : "Chuẩn tương thích"}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 font-mono text-[11px] font-medium text-[#5B21B6] dark:text-violet-300">
-                      {ag.instructionEntrypoint}
-                    </div>
-                    <div className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {ag.description}
-                    </div>
-                  </button>
-                );
-              })}
+            <label className={labelClass}>{t.selectAgentLabel}</label>
+            <div className="relative">
+              <select
+                value={agentProvider}
+                onChange={(e) => setAgentProvider(e.target.value as AgentProvider)}
+                className={selectClass}
+              >
+                {agents.map((ag) => (
+                  <option key={ag.provider} value={ag.provider}>
+                    {ag.displayName}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
             </div>
           </div>
         </section>
 
-        {/* SECTION 02: Content & Prompt */}
+        {/* SECTION 2: Content, Topic Folder Select & Required Prompt */}
         <section className={sectionCard}>
           <div className={sectionHeader}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-bold text-white shadow-sm shadow-[#6D28D9]/30">
-                02
-              </span>
-              <div>
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-white">
-                  <Sparkles className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Nội dung & Ý tưởng kịch bản
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Chủ đề chính, góc nhìn khoa học/địa lý và ghi chú riêng cho AI Agent
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <span className={sectionNumBadge}>2</span>
+              <h2 className={sectionHeading}>
+                <Sparkles className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" /> {t.sec02Title}
+              </h2>
             </div>
           </div>
 
           <div className={sectionBody}>
             <div className="grid gap-5">
+              {/* Parent Topic Folder Select + Optional New Folder Input */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <FolderOpen className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" />{" "}
+                    {t.topicFolderLabel}
+                  </label>
+                  <div className="relative">
+                    <select
+                      value={selectedTopicOption}
+                      onChange={(e) => setSelectedTopicOption(e.target.value)}
+                      className={selectClass}
+                    >
+                      <option value={NEW_TOPIC_SENTINEL}>{t.createNewTopicOption}</option>
+                      {existingTopics.map((f) => (
+                        <option key={f.slug} value={f.name}>
+                          {f.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  </div>
+                </div>
+
+                {isCreatingNewTopic && (
+                  <div>
+                    <label className={labelClass}>{t.newTopicInputLabel}</label>
+                    <input
+                      type="text"
+                      value={newTopicInput}
+                      onChange={(e) => setNewTopicInput(e.target.value)}
+                      placeholder={t.topicFolderPlaceholder}
+                      className={inputClass}
+                    />
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className={labelClass}>
-                  Chủ đề video <span className="text-rose-600">*</span>
+                  {t.topicLabel} <span className="text-rose-600">*</span>
                 </label>
                 <input
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  placeholder="Ví dụ: Vùng trũng Danakil – Nơi nóng và khắc nghiệt nhất Trái Đất"
+                  placeholder={t.topicPlaceholder}
                   className={inputClass}
                   required
                 />
               </div>
 
               <div>
-                <label className={labelClass}>Prompt chi tiết / Góc tiếp cận mong muốn</label>
+                <label className={labelClass}>
+                  {t.promptLabel} <span className="text-rose-600">*</span>
+                </label>
                 <textarea
                   rows={4}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  placeholder="Mô tả những điểm khoa học/lịch sử/địa lý cần nhấn mạnh, hiện tượng cần minh họa bằng animation giải thích, hoặc thông điệp kết thúc..."
+                  placeholder={t.promptPlaceholder}
                   className={inputClass}
+                  required
                 />
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className={labelClass}>
-                    Tên Series{" "}
-                    <span className="text-xs font-normal text-slate-500">
-                      (chỉ lưu metadata, không hiện lên video)
-                    </span>
-                  </label>
-                  <input
-                    type="text"
-                    value={series}
-                    onChange={(e) => setSeries(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Ghi chú thêm cho AI Agent</label>
-                  <input
-                    type="text"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Ví dụ: Ưu tiên ảnh vệ tinh NASA, không dùng hình ảnh gây sợ..."
-                    className={inputClass}
-                  />
-                </div>
+              <div>
+                <label className={labelClass}>{t.notesLabel}</label>
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder={t.notesPlaceholder}
+                  className={inputClass}
+                />
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 03: Aspect Ratios */}
+        {/* SECTION 3: Aspect Ratios */}
         <section className={sectionCard}>
           <div className={sectionHeader}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-bold text-white shadow-sm shadow-[#6D28D9]/30">
-                03
-              </span>
-              <div>
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-white">
-                  <Layers className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Định dạng & Tỷ lệ khung hình
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Có thể chọn nhiều tỷ lệ cùng lúc — hệ thống render native từ chung một Episode JSON
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <span className={sectionNumBadge}>3</span>
+              <h2 className={sectionHeading}>
+                <Layers className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" /> {t.sec03Title}
+              </h2>
             </div>
             <span className="rounded-full bg-[#6D28D9]/12 px-3 py-1 font-mono text-xs font-bold text-[#5B21B6] dark:bg-[#6D28D9]/25 dark:text-violet-300">
-              Đã chọn: {aspectRatios.length}
+              {t.selectedCount(aspectRatios.length)}
             </span>
           </div>
 
@@ -310,21 +309,21 @@ export const CreateProjectForm: React.FC<Props> = ({
                 [
                   {
                     key: "landscape" as const,
-                    title: "16:9 Ngang",
+                    title: t.ratioLandscapeTitle,
                     res: "1920 × 1080",
-                    desc: "YouTube, Phim tài liệu chuẩn",
+                    desc: t.ratioLandscapeDesc,
                   },
                   {
                     key: "portrait" as const,
-                    title: "9:16 Dọc",
+                    title: t.ratioPortraitTitle,
                     res: "1080 × 1920",
-                    desc: "TikTok, YouTube Shorts, Reels",
+                    desc: t.ratioPortraitDesc,
                   },
                   {
                     key: "square" as const,
-                    title: "1:1 Vuông",
+                    title: t.ratioSquareTitle,
                     res: "1080 × 1080",
-                    desc: "Facebook Feed, Instagram",
+                    desc: t.ratioSquareDesc,
                   },
                 ]
               ).map((item) => {
@@ -334,7 +333,7 @@ export const CreateProjectForm: React.FC<Props> = ({
                     key={item.key}
                     type="button"
                     onClick={() => toggleRatio(item.key)}
-                    className={`flex flex-col items-start rounded-2xl border-2 p-4 text-left transition ${
+                    className={`flex cursor-pointer flex-col items-start rounded-2xl border-2 p-4 text-left transition ${
                       selected
                         ? "border-[#6D28D9] bg-[#6D28D9]/[0.07] text-slate-950 shadow-sm shadow-[#6D28D9]/10 dark:bg-[#6D28D9]/20 dark:text-white"
                         : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:border-slate-700"
@@ -365,37 +364,39 @@ export const CreateProjectForm: React.FC<Props> = ({
           </div>
         </section>
 
-        {/* SECTION 04: Duration, Style, Pacing & Language */}
+        {/* SECTION 4: Duration, Style, Pacing & Language */}
         <section className={sectionCard}>
           <div className={sectionHeader}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-bold text-white shadow-sm shadow-[#6D28D9]/30">
-                04
-              </span>
-              <div>
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-white">
-                  <Film className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Thời lượng, Phong cách & Nhịp độ
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Cấu hình ngôn ngữ, định hướng mỹ thuật và tốc độ chuyển cảnh
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <span className={sectionNumBadge}>4</span>
+              <h2 className={sectionHeading}>
+                <Film className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" /> {t.sec04Title}
+              </h2>
             </div>
           </div>
 
           <div className={sectionBody}>
             <div className="grid gap-6 sm:grid-cols-2">
+              {/* Duration: Input ON TOP, Quick Presets BELOW */}
               <div>
                 <label className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  <Clock className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Thời lượng mục tiêu (giây)
+                  <Clock className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> {t.durationLabel}
                 </label>
-                <div className="mb-2.5 flex flex-wrap gap-2">
+                <input
+                  type="number"
+                  min={15}
+                  max={600}
+                  value={durationSec}
+                  onChange={(e) => setDurationSec(Number(e.target.value))}
+                  className={inputClass}
+                />
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {DURATION_PRESETS.map((sec) => (
                     <button
                       key={sec}
                       type="button"
                       onClick={() => setDurationSec(sec)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                         durationSec === sec
                           ? "bg-[#6D28D9] text-white shadow-sm shadow-[#6D28D9]/30"
                           : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
@@ -405,62 +406,60 @@ export const CreateProjectForm: React.FC<Props> = ({
                     </button>
                   ))}
                 </div>
-                <input
-                  type="number"
-                  min={15}
-                  max={600}
-                  value={durationSec}
-                  onChange={(e) => setDurationSec(Number(e.target.value))}
-                  className={inputClass}
-                />
               </div>
 
               <div>
                 <label className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  <Languages className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Ngôn ngữ thuyết minh
+                  <Languages className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> {t.languageLabel}
                 </label>
-                <select
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                  className={inputClass}
-                >
-                  <option value="vi">Tiếng Việt (vi-VN)</option>
-                  <option value="en">English (en-US)</option>
-                </select>
+                <div className="relative">
+                  <select
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    className={selectClass}
+                  >
+                    <option value="vi">Tiếng Việt (vi-VN)</option>
+                    <option value="en">English (en-US)</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                </div>
               </div>
 
               <div>
-                <label className={labelClass}>Phong cách mỹ thuật</label>
-                <select
-                  value={visualStyle}
-                  onChange={(e) => setVisualStyle(e.target.value)}
-                  className={inputClass}
-                >
-                  {STYLE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                <label className={labelClass}>{t.visualStyleLabel}</label>
+                <div className="relative">
+                  <select
+                    value={visualStyle}
+                    onChange={(e) => setVisualStyle(e.target.value)}
+                    className={selectClass}
+                  >
+                    {t.visualStyles.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                </div>
               </div>
 
               <div>
                 <label className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  <Gauge className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Nhịp độ dựng phim
+                  <Gauge className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> {t.pacingLabel}
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
                   {(
                     [
-                      { key: "slow" as const, label: "Slow", sub: "Tài liệu chậm" },
-                      { key: "balanced" as const, label: "Balanced", sub: "Cân bằng" },
-                      { key: "fast" as const, label: "Fast", sub: "Nhanh" },
+                      { key: "slow" as const, label: t.pacingSlowTitle, sub: t.pacingSlowSub },
+                      { key: "balanced" as const, label: t.pacingBalancedTitle, sub: t.pacingBalancedSub },
+                      { key: "fast" as const, label: t.pacingFastTitle, sub: t.pacingFastSub },
                     ]
                   ).map((p) => (
                     <button
                       key={p.key}
                       type="button"
                       onClick={() => setPacingMode(p.key)}
-                      className={`rounded-2xl border-2 px-3 py-2.5 text-center transition ${
+                      className={`cursor-pointer rounded-2xl border-2 px-3 py-2.5 text-center transition ${
                         pacingMode === p.key
                           ? "border-[#6D28D9] bg-[#6D28D9]/[0.08] text-slate-950 dark:bg-[#6D28D9]/20 dark:text-white"
                           : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-slate-700"
@@ -476,21 +475,14 @@ export const CreateProjectForm: React.FC<Props> = ({
           </div>
         </section>
 
-        {/* SECTION 05: Voice & Subtitles */}
+        {/* SECTION 5: Voice & Subtitles */}
         <section className={sectionCard}>
           <div className={sectionHeader}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6D28D9] font-mono text-xs font-bold text-white shadow-sm shadow-[#6D28D9]/30">
-                05
-              </span>
-              <div>
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-white">
-                  <Volume2 className="h-4 w-4 text-[#6D28D9] dark:text-violet-400" /> Giọng đọc & Phụ đề
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Giọng nam miền Bắc VieNeu-TTS offline kèm cấu hình phụ đề burn-in + SRT
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <span className={sectionNumBadge}>5</span>
+              <h2 className={sectionHeading}>
+                <Volume2 className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" /> {t.sec05Title}
+              </h2>
             </div>
           </div>
 
@@ -498,30 +490,33 @@ export const CreateProjectForm: React.FC<Props> = ({
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
                 <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5B21B6] dark:text-violet-400">
-                  <Volume2 className="h-3.5 w-3.5" /> Giọng đọc VieNeu-TTS Local
+                  <Volume2 className="h-3.5 w-3.5" /> {t.voiceHeader} ({voices.length})
                 </label>
-                <select
-                  value={voiceId}
-                  onChange={(e) => setVoiceId(e.target.value)}
-                  className={inputClass}
-                >
-                  {voices.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {v.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    value={voiceId}
+                    onChange={(e) => setVoiceId(e.target.value)}
+                    className={selectClass}
+                  >
+                    {voices.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                </div>
 
                 <div className="mt-3.5 flex items-center gap-2">
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Tốc độ:
+                    {t.speedLabel}
                   </span>
                   {[0.9, 0.95, 1.0].map((rate) => (
                     <button
                       key={rate}
                       type="button"
                       onClick={() => setSpeakingRate(rate)}
-                      className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition ${
                         speakingRate === rate
                           ? "bg-[#6D28D9] text-white"
                           : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -535,7 +530,7 @@ export const CreateProjectForm: React.FC<Props> = ({
                 {selectedVoice?.sampleUrl && (
                   <div className="mt-3.5 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
                     <div className="mb-1.5 text-xs text-slate-600 dark:text-slate-400">
-                      Nghe thử mẫu giọng{" "}
+                      {t.voiceSamplePrefix}{" "}
                       <strong className="text-slate-950 dark:text-white">{selectedVoice.id}</strong> (0.95x):
                     </div>
                     <audio controls src={selectedVoice.sampleUrl} className="h-8 w-full" />
@@ -545,11 +540,11 @@ export const CreateProjectForm: React.FC<Props> = ({
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
                 <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5B21B6] dark:text-violet-400">
-                  <Subtitles className="h-3.5 w-3.5" /> Phụ đề tiếng Việt
+                  <Subtitles className="h-3.5 w-3.5" /> {t.subtitleHeader}
                 </label>
                 <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-slate-300 bg-white px-4 py-3.5 transition hover:border-[#6D28D9]/60 dark:border-slate-700 dark:bg-slate-900">
                   <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Bật phụ đề burn-in + xuất SRT/JSON
+                    {t.subtitleToggleLabel}
                   </span>
                   <input
                     type="checkbox"
@@ -562,17 +557,20 @@ export const CreateProjectForm: React.FC<Props> = ({
                 {enableSubtitles && (
                   <div className="mt-3.5">
                     <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Chế độ hiển thị
+                      {t.subtitleModeLabel}
                     </label>
-                    <select
-                      value={subtitleMode}
-                      onChange={(e) => setSubtitleMode(e.target.value as SubtitleMode)}
-                      className={inputClass}
-                    >
-                      <option value="minimal">Minimal (Khuyên dùng — tối đa 2 dòng gọn)</option>
-                      <option value="standard">Standard</option>
-                      <option value="keyword">Keyword Highlight</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={subtitleMode}
+                        onChange={(e) => setSubtitleMode(e.target.value as SubtitleMode)}
+                        className={selectClass}
+                      >
+                        <option value="minimal">{t.subtitleMinimal}</option>
+                        <option value="standard">{t.subtitleStandard}</option>
+                        <option value="keyword">{t.subtitleKeyword}</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    </div>
                   </div>
                 )}
               </div>
@@ -582,24 +580,34 @@ export const CreateProjectForm: React.FC<Props> = ({
 
         {/* Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200/90 bg-white px-6 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-            Sẵn sàng tạo dự án mới trong <code className="font-semibold text-[#5B21B6] dark:text-violet-300">studio-projects/</code>
-          </span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+            <span>{t.readyToCreatePrefix}</span>
+            <code className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-[#5B21B6] dark:bg-slate-800 dark:text-violet-300">
+              studio-projects/
+            </code>
+            <button
+              type="button"
+              onClick={() => openWorkspacePath("studio-projects").catch(() => {})}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-[#6D28D9] hover:text-[#5B21B6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <ExternalLink className="h-3 w-3" /> {t.openFolderBtn}
+            </button>
+          </div>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="cursor-pointer rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              Hủy
+              {t.cancelBtn}
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 rounded-full bg-[#6D28D9] px-7 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#6D28D9]/30 transition hover:bg-[#5B21B6] disabled:opacity-50 dark:hover:bg-[#7C3AED]"
+              className="flex cursor-pointer items-center gap-2 rounded-full bg-[#6D28D9] px-7 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#6D28D9]/30 transition hover:bg-[#5B21B6] disabled:opacity-50 dark:hover:bg-[#7C3AED]"
             >
               <Sparkles className="h-4 w-4" />
-              {submitting ? "Đang tạo dự án..." : "Tạo Yêu Cầu Sản Xuất"}
+              {submitting ? t.creatingBtn : t.createSubmitBtn}
             </button>
           </div>
         </div>

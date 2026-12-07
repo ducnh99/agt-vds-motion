@@ -1,6 +1,6 @@
 # VDS Motion — Agent-Executable Setup Guide
 
-Tài liệu này được thiết kế để **bất kỳ AI Coding Agent nào** (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, hoặc **Generic AI Coding Agent**) có thể đọc trực tiếp và tự động cài đặt toàn bộ môi trường chạy **VDS Motion** + **Video Production Engine** cho người dùng mới tải mã nguồn về.
+Tài liệu này được thiết kế để **bất kỳ AI Agent nào** (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, hoặc **Generic AI Agent**) có thể đọc trực tiếp và tự động cài đặt toàn bộ môi trường chạy **VDS Motion** + **Video Production Engine** cho người dùng mới tải mã nguồn về.
 
 ---
 
@@ -99,25 +99,29 @@ npm --prefix studio run build
 ---
 
 ### Bước 6 — Khởi Chạy VDS Motion & Xác Minh
-Khởi chạy bằng 1 lệnh duy nhất:
+Khởi chạy bằng 1 lệnh duy nhất (tự động mở trình duyệt tại `http://localhost:3001`):
 ```bash
-npm run studio:app
+npm start
 ```
+Hoặc người dùng chỉ cần **nhấp đúp (double-click)** trực tiếp vào file khởi chạy ở thư mục gốc:
+- **Windows**: `START.bat`
+- **macOS**: `START.command`
+- **Linux / Git Bash**: `./start.sh`
 - **Web UI (VDS Motion)**: `http://localhost:3001`
 - **Local Backend API**: `http://localhost:3002` (kiểm tra nhanh `GET http://127.0.0.1:3002/api/health` trả về `{"ok": true, ...}`).
 
 ---
 
-## Hướng Dẫn Kết Nối Theo Từng AI Coding Agent
+## Hướng Dẫn Kết Nối Theo Từng AI Agent
 
 Không cần API key hay cấu hình mạng bổ sung — mọi AI Agent giao tiếp với **VDS Motion** thông qua hệ thống file trong `studio-projects/<project-id>/`:
 
-| AI Coding Agent | Entrypoint tự động đọc | Ghi chú sử dụng |
+| AI Agent | Entrypoint tự động đọc | Ghi chú sử dụng |
 | --- | --- | --- |
 | **Google Antigravity** *(mặc định)* | `AGENTS.md` + `.agents/skills/*` | Mở thư mục dự án trong Antigravity. Trên web VDS Motion, tạo dự án → bấm **Copy hướng dẫn cho Antigravity** → dán vào chat. |
 | **Claude Code** | `CLAUDE.md` → `AGENTS.md` + `docs/production/PRODUCTION_PROTOCOL.md` | Chạy `claude` tại thư mục gốc dự án. Trên web VDS Motion chọn Agent **Claude Code** → copy hướng dẫn dán vào chat. |
 | **OpenAI Codex** | `AGENTS.md` + `docs/production/PRODUCTION_PROTOCOL.md` | Mở dự án bằng Codex CLI/App. Trên web VDS Motion chọn Agent **OpenAI Codex** → copy hướng dẫn dán vào chat. |
-| **AI Coding Agent khác** | `docs/production/PRODUCTION_PROTOCOL.md` | Chọn **Other AI Coding Agent** trên web VDS Motion → copy hướng dẫn (đã đính kèm sẵn đường dẫn protocol & file dự án) dán vào chat. |
+| **AI Agent khác** | `docs/production/PRODUCTION_PROTOCOL.md` | Chọn **Other AI Agent** trên web VDS Motion → copy hướng dẫn (đã đính kèm sẵn đường dẫn protocol & file dự án) dán vào chat. |
 
 ---
 
@@ -126,5 +130,5 @@ Không cần API key hay cấu hình mạng bổ sung — mọi AI Agent giao ti
 Sau khi hoàn tất 6 bước, AI Agent hãy báo cáo ngắn gọn cho người dùng:
 1. Phiên bản thực tế của **Node.js**, **npm**, **FFmpeg / FFprobe**, **Python** và **VieNeu-TTS**.
 2. Kết quả chạy `typecheck`, `validate:episodes`, `test`, và `studio build`.
-3. Xác nhận **VDS Motion** đã sẵn sàng tại `http://localhost:3001` (chạy bằng `npm run studio:app`).
+3. Xác nhận **VDS Motion** đã sẵn sàng tại `http://localhost:3001` (chạy bằng `npm start`).
 4. Các bước còn thiếu (nếu có) cần người dùng tự thao tác.

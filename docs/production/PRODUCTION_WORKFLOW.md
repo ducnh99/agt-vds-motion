@@ -1,6 +1,6 @@
 # Shared Production Workflow & Checkpoints
 
-All AI Coding Agents and the Local Engine follow the same 10-checkpoint pipeline:
+All AI Agents and the Local Engine follow the same 10-checkpoint pipeline:
 
 | # | Step ID | Checkpoint | Default Owner | Expected Artifacts |
 | --- | --- | --- | --- | --- |

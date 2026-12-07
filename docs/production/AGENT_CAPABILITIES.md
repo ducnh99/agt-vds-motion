@@ -1,6 +1,6 @@
 # AI Agent Capabilities & Honesty Matrix
 
-Do **not** assume every AI Coding Agent has identical tools. Before executing a step, each Agent must evaluate its available capabilities:
+Do **not** assume every AI Agent has identical tools. Before executing a step, each Agent must evaluate its available capabilities:
 
 | Capability | Needed For | If Missing |
 | --- | --- | --- |
