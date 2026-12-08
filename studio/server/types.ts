@@ -1,3 +1,4 @@
+import type { ReferenceImage } from '../shared/reference-images.js';
 export type AspectRatioKey = "landscape" | "portrait" | "square";
 export type PacingMode = "slow" | "balanced" | "fast";
 export type SubtitleMode = "none" | "minimal" | "standard" | "keyword";
@@ -65,6 +66,7 @@ export interface ProjectHandover {
 }
 
 export interface StudioRequest {
+  referenceImages?: ReferenceImage[];
   id: string;
   topic: string;
   prompt: string;

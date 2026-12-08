@@ -21,7 +21,11 @@ Bao gồm 14 skills chính thức:
 - `remotion-license`
 - `remotion-upgrade`
 
-## 2. Bộ 20 Custom Agent Skills
+## 2. Bộ Custom Agent Skills
+
+### Hoạt hình minh họa không thêm model
+
+`illustrated-animation` phối hợp thiết kế nhân vật nhất quán, bối cảnh SVG nhiều lớp, chuyển động theo tư thế và duyệt cảnh mẫu. Áp dụng cho Motion Comic / Cel; xem `docs/production/ILLUSTRATION_WORKFLOW.md` và thư viện `src/components/illustration/`.
 
 ### Nhóm Nội Dung, Kịch Bản & Kể Chuyện Thị Giác
 | Skill | Vai trò chính |

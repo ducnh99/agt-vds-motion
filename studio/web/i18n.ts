@@ -1,4 +1,6 @@
 import type { AspectRatioKey, ExecutorId, StudioProjectDetail } from "../server/types";
+import { illustrationGuidance } from '../shared/illustration-guidance';
+import { referenceImageGuidance } from '../shared/reference-images';
 
 export type UiLocale = "en" | "vi";
 
@@ -819,6 +821,8 @@ export function buildLocalizedAgentInstruction(
         `- Yêu cầu bắt buộc: Kiểm tra lock.json (khóa với activeAgent="${adapter.provider}"), tiếp tục từ checkpoint ${project.handover.lastCompletedCheckpoint}, tuân thủ ${protocolPath} & docs/production/AGENT_CAPABILITIES.md (không tạo dữ liệu/log giả nếu thiếu capability), cập nhật status.json (executor="${adapter.provider}"), handover.json và mở khóa lock.json khi hoàn tất hoặc bàn giao cho Local Engine.`
       );
     }
+    lines.push(...illustrationGuidance(project.request.visualStyle, 'vi'));
+    lines.push(...referenceImageGuidance(project.request.referenceImages, 'vi'));
     return lines.join("\n");
   }
 
@@ -851,5 +855,7 @@ export function buildLocalizedAgentInstruction(
       `- Mandatory Rules: Check lock.json (acquire lock with activeAgent="${adapter.provider}"), resume from checkpoint ${project.handover.lastCompletedCheckpoint}, follow ${protocolPath} & docs/production/AGENT_CAPABILITIES.md (never fabricate data or logs if a capability is missing), update status.json (executor="${adapter.provider}") & handover.json, and unlock lock.json upon completion or handover to Local Engine.`
     );
   }
+  linesEn.push(...illustrationGuidance(project.request.visualStyle, 'en'));
+  linesEn.push(...referenceImageGuidance(project.request.referenceImages, 'en'));
   return linesEn.join("\n");
 }

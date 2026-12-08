@@ -25,6 +25,7 @@ import { isValidAgentProvider, listAgentAdapters } from "./agent-adapters.js";
 import { StudioJobQueue } from "./job-queue.js";
 import type { ExecutorId, JobKind, VoiceOption } from "./types.js";
 import { beginUpdate, checkRelease, updaterState, updateInProgress } from './updates.js';
+import { referenceUpload, uploadedFiles, validateReferenceUploads, cleanupReferenceUploads } from './reference-images.js';
 
 const PORT = Number(process.env.STUDIO_PORT ?? 3002);
 const app = express();
@@ -91,6 +92,9 @@ watcher.on("all", (_eventName, changedPath) => {
     });
   }, 250);
 });
+// Push updater changes instead of asking every idle browser to poll status forever.
+const updateWatcher = chokidar.watch(path.join(WORKSPACE_ROOT, '.updates/state.json'), { ignoreInitial: true });
+updateWatcher.on('all', () => broadcastSSE('update-status', updaterState()));
 
 app.get("/api/health", (_req, res) => {
   res.json({
@@ -203,9 +207,18 @@ app.post("/api/topics", (req, res) => {
   }
 });
 
-app.post("/api/projects", (req, res) => {
+const receiveReferences = referenceUpload(WORKSPACE_ROOT);
+app.post('/api/projects', (req, res, next) => {
+  receiveReferences(req, res, error => {
+    if (error) {
+      cleanupReferenceUploads(uploadedFiles(req.files));
+      res.status(400).json({ error: error instanceof Error ? error.message : String(error) }); return;
+    }
+    next();
+  });
+}, async (req, res) => {
   try {
-    const body = req.body ?? {};
+    const body = req.is('multipart/form-data') ? JSON.parse(req.body?.payload ?? '{}') : (req.body ?? {});
     if (!body.topic || typeof body.topic !== "string" || !body.topic.trim()) {
       res.status(400).json({ error: "Vui lòng nhập chủ đề video." });
       return;
@@ -216,7 +229,9 @@ app.post("/api/projects", (req, res) => {
         ? body.agent.provider
         : "antigravity";
 
+    const referenceUploads = await validateReferenceUploads(uploadedFiles(req.files));
     const project = createStudioProject({
+      referenceUploads,
       topic: body.topic,
       prompt: typeof body.prompt === "string" && body.prompt.trim() ? body.prompt : body.topic,
       series: typeof body.series === "string" ? body.series : undefined,
@@ -240,7 +255,9 @@ app.post("/api/projects", (req, res) => {
     broadcastSSE("projects-changed", { projectId: project.id, action: "created" });
     res.status(201).json({ project });
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  } finally {
+    cleanupReferenceUploads(uploadedFiles(req.files));
   }
 });
 

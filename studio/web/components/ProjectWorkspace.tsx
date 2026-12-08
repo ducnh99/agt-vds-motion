@@ -331,6 +331,14 @@ export const ProjectWorkspace: React.FC<Props> = ({
       {activeTab === "overview" && (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
+            {!!project.request.referenceImages?.length && <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="mb-3 flex items-center gap-2 text-sm font-bold"><ImageIcon className="h-4 w-4" />{locale === 'vi' ? 'Ảnh tham chiếu' : 'Reference images'} ({project.request.referenceImages.length})</h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{project.request.referenceImages.map(image => <a key={image.id} href={`/api/media?path=${encodeURIComponent(image.path)}`} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-slate-200 p-2 dark:border-slate-700">
+                <img src={`/api/media?path=${encodeURIComponent(image.path)}`} alt={image.name} loading="lazy" className="h-28 w-full rounded-lg object-contain" />
+                <p className="mt-2 truncate text-xs" title={image.name}>{image.name}</p>
+                <p className="mt-1 text-[10px] text-slate-500">{image.width} × {image.height} · {formatBytes(image.sizeBytes)}</p>
+              </a>)}</div>
+            </section>}
             {/* Dynamic Agent Instruction */}
             <div className="rounded-3xl border border-[#6D28D9]/30 bg-[#6D28D9]/5 p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

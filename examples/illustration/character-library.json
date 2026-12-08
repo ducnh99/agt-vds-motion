@@ -1,0 +1,14 @@
+{
+  "characters": [{
+    "id": "explorer-01",
+    "component": "src/components/illustration/StorybookCharacter.tsx",
+    "identity": "Young adult explorer, swept brown hair, amber field jacket, green scarf, dark teal trousers, brown hiking boots, canvas backpack",
+    "designViewBox": [0, 0, 560, 760],
+    "invariants": ["facial proportions", "hair silhouette", "costume", "body proportions", "palette"],
+    "poses": ["rest", "point", "welcome"],
+    "expressions": ["curious", "delighted", "thoughtful"],
+    "mouthShapes": ["rest", "open", "round"],
+    "pivots": { "head": [270, 275], "leftShoulder": [217, 309], "rightShoulder": [325, 310] },
+    "notes": "Original starter. Customize for other roles; mouth shapes require actual audio timing."
+  }]
+}

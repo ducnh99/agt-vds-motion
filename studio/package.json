@@ -1,6 +1,6 @@
 {
   "name": "ai-video-studio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "description": "AI Video Studio — File-based Local Web UI & Backend for VDS Motion Studio",
@@ -15,7 +15,9 @@
     "chokidar": "^4.0.3",
     "cors": "^2.8.5",
     "express": "^5.1.0",
+    "image-size": "^2.3.0",
     "lucide-react": "^0.511.0",
+    "multer": "^2.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "vds-motion-studio": "file:.."
@@ -24,6 +26,7 @@
     "@tailwindcss/vite": "^4.1.4",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.1",
+    "@types/multer": "^2.3.0",
     "@types/node": "^22.15.3",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",

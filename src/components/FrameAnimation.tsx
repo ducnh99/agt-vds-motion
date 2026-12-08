@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { useResponsiveLayout } from "../config/responsive";
 
@@ -33,7 +33,7 @@ export function useSteppedFrame(
 
 export interface LineBoilFilterProps {
   id?: string;
-  /** Displacement scale in px (1.2 - 2.5 gives subtle organic hand-drawn line boil). */
+  /** Local displacement scale; start around 0.3–0.6 and review at actual output size. */
   intensity?: number;
   /** How many times per second the hand-drawn line jitter updates (default 8 FPS). */
   boilFps?: number;
@@ -47,7 +47,7 @@ export interface LineBoilFilterProps {
  */
 export const LineBoilFilter: React.FC<LineBoilFilterProps> = ({
   id = "vds-line-boil",
-  intensity = 1.8,
+  intensity = 0.45,
   boilFps = 8,
   baseFrequency = 0.025,
 }) => {
@@ -104,7 +104,7 @@ export const FrameSequenceSprite: React.FC<FrameSequenceSpriteProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  if (frames.length === 0) return null;
+  if (frames.length === 0 || frame < startFrame) return null;
 
   const localFrame = Math.max(0, frame - startFrame);
   const rawIndex = Math.floor((localFrame * celFps) / Math.max(1, fps));
@@ -140,8 +140,10 @@ export const FrameSequenceSprite: React.FC<FrameSequenceSpriteProps> = ({
 
 export interface CelShadedStageProps {
   background?: string;
-  /** Subtle animated paper grain overlay for hand-drawn cel aesthetic. */
+  /** Subtle static paper grain; opt into seed animation separately after visual review. */
   paperGrain?: boolean;
+  /** Off by default: changing a full-frame turbulence seed can cause distracting flicker. */
+  animatePaperGrain?: boolean;
   /** Optional storybook/comic panel border inset (respects responsive aspect ratio). */
   panelBorder?: boolean;
   borderColor?: string;
@@ -155,13 +157,15 @@ export interface CelShadedStageProps {
 export const CelShadedStage: React.FC<CelShadedStageProps> = ({
   background = "#FAF6EE",
   paperGrain = true,
+  animatePaperGrain = false,
   panelBorder = false,
   borderColor = "#1E293B",
   children,
 }) => {
   const { isPortrait } = useResponsiveLayout();
   const { stepIndex } = useSteppedFrame(8);
-  const grainSeed = (stepIndex % 12) + 1;
+  const grainSeed = animatePaperGrain ? (stepIndex % 12) + 1 : 3;
+  const grainId = `paper-${useId().replace(/:/g, '')}`;
   const inset = isPortrait ? 28 : 36;
 
   return (
@@ -176,11 +180,11 @@ export const CelShadedStage: React.FC<CelShadedStageProps> = ({
             width: "100%",
             height: "100%",
             pointerEvents: "none",
-            opacity: 0.06,
+            opacity: 0.025,
             mixBlendMode: "multiply",
           }}
         >
-          <filter id="vds-paper-grain">
+          <filter id={grainId}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.75"
@@ -188,7 +192,7 @@ export const CelShadedStage: React.FC<CelShadedStageProps> = ({
               seed={grainSeed}
             />
           </filter>
-          <rect width="100%" height="100%" filter="url(#vds-paper-grain)" />
+          <rect width="100%" height="100%" filter={`url(#${grainId})`} />
         </svg>
       )}
 

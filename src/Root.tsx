@@ -1,5 +1,6 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { IllustrationShowcase, CharacterDesignSheet, illustrationShowcaseSchema } from './compositions/IllustrationShowcase';
 import sunlightEpisodeJson from "../episodes/sunlight-to-earth.json";
 import sunlightV2EpisodeJson from "../episodes/sunlight-to-earth-v2.json";
 import sunlightV3EpisodeJson from "../episodes/sunlight-to-earth-v3.json";
@@ -26,6 +27,13 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      <Folder name="Illustration-Library">
+        <Composition id="StorybookActingLandscape" component={IllustrationShowcase} schema={illustrationShowcaseSchema} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ motionMode: 'smooth' as const }} />
+        <Composition id="StorybookActingPortrait" component={IllustrationShowcase} schema={illustrationShowcaseSchema} width={1080} height={1920} fps={30} durationInFrames={360} defaultProps={{ motionMode: 'smooth' as const }} />
+        <Composition id="StorybookActingSquare" component={IllustrationShowcase} schema={illustrationShowcaseSchema} width={1080} height={1080} fps={30} durationInFrames={360} defaultProps={{ motionMode: 'smooth' as const }} />
+        <Composition id="CelActingLandscape" component={IllustrationShowcase} schema={illustrationShowcaseSchema} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ motionMode: 'cel' as const }} />
+        <Still id="CharacterDesignSheet" component={CharacterDesignSheet} width={1920} height={1080} />
+      </Folder>
       <Composition
         id="SolarSystemDemo"
         component={SolarSystemDemo}

@@ -11,6 +11,7 @@ This document is the **single source of truth** for any AI Agent (**Google Antig
 | File / Folder | Owner | Purpose |
 | --- | --- | --- |
 | `request.json` | Studio UI | User specifications (topic, prompt, duration, language, voice, style, pacing, subtitles, aspect ratios, `agent: { provider, triggerMode }`). |
+| `reference-images/` | User (via Studio UI) | Optional uploaded visual references. `request.json -> referenceImages` records original name, safe local path, type and dimensions. Inspect these before storyboarding; never upload them to external services automatically. |
 | `status.json` | Agent & Local Engine | Live 10-step progress, `executor` per step, overall status, `agentHistory`. |
 | `handover.json` | Agent | Structured checkpoint & handover state so another Agent can resume without prior chat history. |
 | `lock.json` | Studio / Agent | Concurrency lock (`lockState`, `activeAgent`, `executionId`, `startedAt`, `lastUpdatedAt`). |

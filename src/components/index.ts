@@ -91,6 +91,8 @@ export {
   type IllustrationLayerSpec,
 } from "./LayeredIllustration";
 export { DetailedSun, type DetailedSunProps } from "./DetailedSun";
+export { StorybookCharacter, type StorybookCharacterProps, type CharacterExpression, type CharacterPose } from './illustration/StorybookCharacter';
+export { StorybookEnvironment } from './illustration/StorybookEnvironment';
 export { DetailedEarth, type DetailedEarthProps } from "./DetailedEarth";
 export {
   LightBeamSequence,

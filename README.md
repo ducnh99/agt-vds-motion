@@ -1,4 +1,4 @@
-# VDS Motion (`v0.0.1`)
+# VDS Motion (`v0.0.2`)
 
 **VDS Motion** is a local, agent-agnostic 2D animated video production studio built on **Remotion**, **React**, **TypeScript**, **FFmpeg**, and offline **VieNeu-TTS**.
 
@@ -23,6 +23,8 @@ VDS Motion opens automatically at **`http://localhost:3001`** (Local Backend API
 ---
 
 ## Key Features
+- **Reference Images**: Attach multiple PNG/JPEG/WebP images to video requests; local paths are included in the Agent prompt. The Agent must support visual inspection; no image model installation is required.
+- **Remembered Agent Choice**: The create form keeps the user's Agent selection in localStorage.
 - **Agent-Agnostic File-Based Protocol**: Shared rules in `docs/production/PRODUCTION_PROTOCOL.md` with thin entrypoints for Antigravity (`AGENTS.md` + `.agents/skills/`), Claude (`CLAUDE.md`), Codex (`AGENTS.md`), and Cursor (`.cursor/rules/vds-motion.mdc`).
 - **2-Level Topic Library**: Organize videos cleanly by Topic Folders (`studio-projects/<topic>/<video>/`) with 1-click OS folder open.
 - **Cinematic Hybrid & 2D Frame-by-Frame Styles**: Supports real photography + deterministic explanatory animations AND 12fps hand-drawn cel animation (`useSteppedFrame`, `LineBoilFilter`, `FrameSequenceSprite`, `CelShadedStage`).

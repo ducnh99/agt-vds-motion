@@ -1,4 +1,6 @@
 import type { AgentAdapterInfo, AgentProvider, ExecutorId, ProjectHandover } from "./types.js";
+import { illustrationGuidance } from '../shared/illustration-guidance.js';
+import { referenceImageGuidance, type ReferenceImage } from '../shared/reference-images.js';
 
 export interface AgentPromptContext {
   projectId: string;
@@ -7,6 +9,8 @@ export interface AgentPromptContext {
   episodeJsonPath?: string;
   handover: ProjectHandover;
   pendingStepLabels: string[];
+  visualStyle?: string;
+  referenceImages?: ReferenceImage[];
 }
 
 export interface AgentAdapter extends AgentAdapterInfo {
@@ -63,6 +67,8 @@ function buildStandardPrompt(
     );
   }
 
+  lines.push(...illustrationGuidance(ctx.visualStyle, 'vi'));
+  lines.push(...referenceImageGuidance(ctx.referenceImages, 'vi'));
   return lines.join("\n");
 }
 

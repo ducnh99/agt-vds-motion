@@ -1,0 +1,11 @@
+{
+  "style": "illustrated-storybook",
+  "referenceComposition": "StorybookActingLandscape",
+  "palette": { "ink": "#3A3437", "coat": "#C9994D", "scarf": "#356D65", "skin": "#DDA77F", "sky": "#91B9B7", "foliage": "#557C65", "light": "#FFF1C7" },
+  "lineTreatment": "Clean organic contours, thicker silhouette, thinner internal detail; optional line boil only after review",
+  "lighting": "Warm light from upper right, cool foliage shadows",
+  "composition": "Actor on left bank observes butterfly above river; foreground ferns frame the view",
+  "motion": "Held observation, slow pointing gesture, settle; gaze follows subject",
+  "memory": { "previewScale": 0.5, "concurrency": 1, "fullFrameAnimatedFilters": false },
+  "reviewStatus": "example-only-not-project-approval"
+}

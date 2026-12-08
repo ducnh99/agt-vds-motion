@@ -80,11 +80,14 @@ export async function createProject(payload: {
   aspectRatios: AspectRatioKey[];
   agentProvider: AgentProvider;
   notes?: string;
-}): Promise<StudioProjectDetail> {
+}, referenceImages: File[] = []): Promise<StudioProjectDetail> {
+  const multipart = new FormData();
+  multipart.append('payload', JSON.stringify(payload));
+  for (const file of referenceImages) multipart.append('referenceImages', file);
   const res = await fetch("/api/projects", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    headers: referenceImages.length ? undefined : { "Content-Type": "application/json" },
+    body: referenceImages.length ? multipart : JSON.stringify(payload),
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error ?? "Failed to create project");

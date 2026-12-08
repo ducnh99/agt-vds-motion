@@ -18,6 +18,7 @@ import type {
   SubtitleMode,
 } from "./types.js";
 import { getAgentAdapter, isValidAgentProvider } from "./agent-adapters.js";
+import { persistReferenceImages, type ValidatedReference } from './reference-images.js';
 
 export const WORKSPACE_ROOT = path.resolve(process.cwd(), "..");
 export const STUDIO_PROJECTS_DIR = path.join(WORKSPACE_ROOT, "studio-projects");
@@ -286,6 +287,7 @@ function collectMediaFromDir(dir: string): {
   const subtitles: MediaFileEntry[] = [];
 
   for (const f of files) {
+    if (path.relative(dir, f).split(path.sep)[0] === 'reference-images') continue;
     const lower = f.toLowerCase();
     const base = path.basename(lower);
     if (base.endsWith(".mp4")) {
@@ -390,6 +392,7 @@ export function createTopicFolder(name: string): StudioTopicFolder {
 }
 
 export function createStudioProject(input: {
+  referenceUploads?: ValidatedReference[];
   topic: string;
   prompt: string;
   series?: string;
@@ -449,6 +452,7 @@ export function createStudioProject(input: {
       triggerMode: "manual",
     },
     notes: input.notes?.trim() || undefined,
+    referenceImages: persistReferenceImages(projectDir, projectDirRel, input.referenceUploads ?? []),
     createdAt: now,
   };
 
@@ -572,6 +576,8 @@ function readStudioProjectDetailFromDir(
     projectId: id,
     projectDirRel,
     isLegacy: false,
+    visualStyle: request.visualStyle,
+    referenceImages: request.referenceImages,
     episodeJsonPath: episodeJson ? toRelPath(episodeJsonFile) : undefined,
     handover,
     pendingStepLabels,

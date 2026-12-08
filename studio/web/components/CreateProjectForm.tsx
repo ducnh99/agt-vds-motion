@@ -27,6 +27,9 @@ import type {
 } from "../../server/types";
 import { createProject, openWorkspacePath } from "../api";
 import { MESSAGES, type UiLocale } from "../i18n";
+import { isIllustratedStyle } from '../../shared/illustration-guidance';
+import { readAgentPreference, saveAgentPreference } from '../agent-preference';
+import { ReferenceImageInput } from './ReferenceImageInput';
 
 interface Props {
   locale: UiLocale;
@@ -72,7 +75,8 @@ export const CreateProjectForm: React.FC<Props> = ({
   const [enableSubtitles, setEnableSubtitles] = useState(true);
   const [subtitleMode, setSubtitleMode] = useState<SubtitleMode>("minimal");
   const [aspectRatios, setAspectRatios] = useState<AspectRatioKey[]>(["landscape", "portrait"]);
-  const [agentProvider, setAgentProvider] = useState<AgentProvider>("antigravity");
+  const [agentProvider, setAgentProvider] = useState<AgentProvider>(readAgentPreference);
+  const [referenceImages, setReferenceImages] = useState<File[]>([]);
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,7 +127,7 @@ export const CreateProjectForm: React.FC<Props> = ({
         aspectRatios,
         agentProvider,
         notes: notes.trim() || undefined,
-      });
+      }, referenceImages);
       onCreated(project);
     } catch (err) {
       setError(err instanceof Error ? err.message : t.createErrorFallback);
@@ -182,7 +186,10 @@ export const CreateProjectForm: React.FC<Props> = ({
             <div className="relative">
               <select
                 value={agentProvider}
-                onChange={(e) => setAgentProvider(e.target.value as AgentProvider)}
+                onChange={(e) => {
+                  const provider = e.target.value as AgentProvider;
+                  setAgentProvider(provider); saveAgentPreference(provider);
+                }}
                 className={selectClass}
               >
                 {agents.map((ag) => (
@@ -275,6 +282,9 @@ export const CreateProjectForm: React.FC<Props> = ({
                 />
               </div>
 
+              <div>
+                <ReferenceImageInput files={referenceImages} onChange={setReferenceImages} disabled={submitting} vi={locale === 'vi'} />
+              </div>
               <div>
                 <label className={labelClass}>{t.notesLabel}</label>
                 <textarea
@@ -441,6 +451,9 @@ export const CreateProjectForm: React.FC<Props> = ({
                   </select>
                   <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
                 </div>
+                {isIllustratedStyle(visualStyle) && <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  {locale === 'vi' ? 'Nhân vật nhất quán, chuyển động theo tư thế và tranh nhiều lớp. Agent sẽ làm cảnh mẫu trước khi mở rộng toàn phim; không cần cài thêm model.' : 'Consistent characters, pose-based acting and layered illustration. The Agent reviews a sample scene before expanding the film; no additional model installation required.'}
+                </p>}
               </div>
 
               <div>

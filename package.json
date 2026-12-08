@@ -1,6 +1,6 @@
 {
   "name": "vds-motion-studio",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Professional 2D Educational Motion Graphics & Automated Video Production Studio built with Remotion, React, TypeScript, SVG, D3.js, TopoJSON, and Zod.",
   "type": "module",
@@ -22,6 +22,7 @@
     "vieneu:voices": ".venv-vieneu/Scripts/python.exe scripts/vieneu_worker.py --list-voices",
     "vieneu:samples": ".venv-vieneu/Scripts/python.exe scripts/vieneu_worker.py --samples output/voice-samples",
     "preview:v3": "tsx scripts/render-v3-previews.ts",
+    "preview:illustration": "tsx scripts/preview-illustration.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts",
     "test": "vitest run",

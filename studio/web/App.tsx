@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { UpdateScreen, UPDATE_ACTIVE, type UpdateStatus } from './components/UpdateScreen';
 import pkg from "../package.json";
+import { createProjectSelection } from './project-selection';
 import type {
   AgentAdapterInfo,
   StudioJob,
@@ -84,6 +85,7 @@ export const App: React.FC = () => {
   const [savingTopic, setSavingTopic] = useState(false);
   const [preselectedTopicName, setPreselectedTopicName] = useState<string | undefined>(undefined);
   const [selectedProject, setSelectedProject] = useState<StudioProjectDetail | null>(null);
+  const projectSelection = useMemo(() => createProjectSelection(fetchProjectDetail, setSelectedProject), []);
   const [voices, setVoices] = useState<VoiceOption[]>([]);
   const [agents, setAgents] = useState<AgentAdapterInfo[]>([]);
   const [jobs, setJobs] = useState<StudioJob[]>([]);
@@ -123,8 +125,16 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     void checkUpdates();
+  }, [checkUpdates]);
+
+  const updateActive = UPDATE_ACTIVE.includes(updateInfo?.state.phase ?? '');
+  useEffect(() => {
+    if (!updateActive) return;
     let stopped = false;
+    let inFlight = false;
     const poll = async () => {
+      if (inFlight) return;
+      inFlight = true;
       try {
         const response = await fetch('/api/updates/status');
         if (!response.ok) throw new Error('Update status unavailable');
@@ -135,10 +145,11 @@ export const App: React.FC = () => {
         if (UPDATE_ACTIVE.includes(data.state.phase)) setView('update');
         if (data.state.phase === 'completed' && data.currentVersion !== pkg.version) window.location.reload();
       } catch { if (!stopped) setUpdateDisconnected(true); }
+      finally { inFlight = false; }
     };
     const timer = setInterval(() => void poll(), 2000);
     return () => { stopped = true; clearInterval(timer); };
-  }, [checkUpdates]);
+  }, [updateActive]);
 
   const t = MESSAGES[locale];
   const appVersion = `v${updateInfo?.currentVersion ?? pkg.version}`;
@@ -192,12 +203,11 @@ export const App: React.FC = () => {
 
   const refreshSelected = useCallback(async (id: string) => {
     try {
-      const detail = await fetchProjectDetail(id);
-      setSelectedProject(detail);
+      await projectSelection.refresh(id);
     } catch {
       // ignore
     }
-  }, []);
+  }, [projectSelection]);
 
   useEffect(() => {
     loadInitial();
@@ -207,15 +217,18 @@ export const App: React.FC = () => {
     const es = new EventSource("/api/events");
     es.addEventListener("connected", () => setSseConnected(true));
     es.onerror = () => setSseConnected(false);
+    es.addEventListener('update-status', event => {
+      try {
+        const data = JSON.parse((event as MessageEvent).data) as UpdateStatus;
+        setUpdateInfo(info => ({ ...info, ...data }));
+        if (UPDATE_ACTIVE.includes(data.state.phase)) setView('update');
+      } catch { /* Ignore malformed events. */ }
+    });
 
     es.addEventListener("projects-changed", () => {
       reloadLibrary().catch(() => {});
-      setSelectedProject((curr) => {
-        if (curr) {
-          fetchProjectDetail(curr.id).then(setSelectedProject).catch(() => {});
-        }
-        return curr;
-      });
+      const id = projectSelection.currentId();
+      if (id) void refreshSelected(id);
     });
 
     es.addEventListener("job-updated", (ev) => {
@@ -233,16 +246,18 @@ export const App: React.FC = () => {
       }
     });
 
-    return () => es.close();
-  }, [reloadLibrary]);
+    return () => {
+      es.close();
+      projectSelection.invalidate();
+    };
+  }, [reloadLibrary, refreshSelected, projectSelection]);
 
   const openProject = async (id: string) => {
-    const detail = await fetchProjectDetail(id);
-    setSelectedProject(detail);
-    setView("detail");
+    if (await projectSelection.open(id)) setView("detail");
   };
 
   const openCreateForm = (topicName?: string) => {
+    projectSelection.select(null);
     setPreselectedTopicName(topicName);
     setView("create");
   };
@@ -486,7 +501,7 @@ export const App: React.FC = () => {
                 existingTopics={topics}
                 defaultTopicName={preselectedTopicName}
                 onCreated={(created) => {
-                  setSelectedProject(created);
+                  projectSelection.select(created);
                   reloadLibrary().catch(() => {});
                   setView("detail");
                 }}
@@ -496,6 +511,7 @@ export const App: React.FC = () => {
 
             {view === "detail" && selectedProject && (
               <ProjectWorkspace
+                key={selectedProject.id}
                 locale={locale}
                 project={selectedProject}
                 agents={agents}
@@ -503,7 +519,7 @@ export const App: React.FC = () => {
                 onBack={() => setView("library")}
                 onRefresh={() => refreshSelected(selectedProject.id)}
                 onProjectUpdated={(updated) => {
-                  setSelectedProject(updated);
+                  projectSelection.updateCurrent(updated);
                   reloadLibrary().catch(() => {});
                 }}
               />
